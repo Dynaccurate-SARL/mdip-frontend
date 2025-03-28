@@ -1,20 +1,21 @@
 "use client"
 import logo from "@assets/logo-sargasso.png"
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
+import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet"
 
 export default function FixedHeader() {
   const [isScrolled, setIsScrolled] = useState(false)
+  const [isSheetOpen, setIsSheetOpen] = useState(false)
 
-  useEffect(() => {
+  // Handle scroll effect
+  useState(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10)
     }
-
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
@@ -26,14 +27,14 @@ export default function FixedHeader() {
       }`}
     >
       <div className="container mx-auto flex items-center justify-between h-16 px-4 md:px-6">
-          <Image
-            src={logo}
-            alt="NGI Sargasso Logo"
-            width={180}
-            height={50}
-            className="object-contain h-8 w-auto sm:h-10 md:h-auto"
-            priority
-          />
+        <Image
+          src={logo}
+          alt="NGI Sargasso Logo"
+          width={180}
+          height={50}
+          className="object-contain h-8 w-auto sm:h-10 md:h-auto"
+          priority
+        />
 
         <nav className="hidden md:flex items-center gap-6">
           <Link href="/" className="text-sm font-medium hover:text-primary">
@@ -41,12 +42,12 @@ export default function FixedHeader() {
           </Link>
           <Link href="/admin">
             <Button size="sm" className="bg-[#46318B] hover:bg-[#46318B]/90 text-white">
-                Admin Area
+              Admin Area
             </Button>
           </Link>
         </nav>
 
-        <Sheet>
+        <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
           <SheetTrigger asChild className="md:hidden">
             <Button variant="ghost" size="icon" className="focus:outline-none">
               <Menu className="h-5 w-5" />
@@ -54,22 +55,23 @@ export default function FixedHeader() {
             </Button>
           </SheetTrigger>
           <SheetContent side="right" className="w-[80%] sm:w-[350px]">
-            <div className="mt-6 mb-8">
-              <Image
-                src="/images/logo-ngi-sargasso.png"
-                alt="NGI Sargasso Logo"
-                width={150}
-                height={40}
-                className="object-contain"
-              />
-            </div>
-            <nav className="flex flex-col gap-4 mt-8">
-              <Link href="/" className="text-sm font-medium hover:text-primary">
+            <SheetTitle className="sr-only">Menu</SheetTitle>
+            <nav className="flex flex-col gap-4 mt-8 p-4">
+              <Link 
+                href="/" 
+                className="text-sm font-medium hover:text-primary"
+                onClick={() => setIsSheetOpen(false)}
+              >
                 Home
-              </Link>     
-              <Button size="sm" className="w-full bg-[#46318B] hover:bg-[#46318B]/90 text-white">
-                Admin Area
-              </Button>
+              </Link>  
+              <Link 
+                href="/admin"
+                onClick={() => setIsSheetOpen(false)}
+              >  
+                <Button size="sm" className="w-1/2 bg-[#46318B] hover:bg-[#46318B]/90 text-white">
+                  Admin Area
+                </Button>
+              </Link> 
             </nav>
           </SheetContent>
         </Sheet>
@@ -78,4 +80,3 @@ export default function FixedHeader() {
     </header>
   )
 }
-
