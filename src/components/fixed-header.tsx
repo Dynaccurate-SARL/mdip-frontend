@@ -1,6 +1,6 @@
 "use client"
 import logo from "@assets/logo-sargasso.png"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { Menu } from "lucide-react"
@@ -12,7 +12,7 @@ export default function FixedHeader() {
   const [isSheetOpen, setIsSheetOpen] = useState(false)
 
   // Handle scroll effect
-  useState(() => {
+  useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10)
     }
