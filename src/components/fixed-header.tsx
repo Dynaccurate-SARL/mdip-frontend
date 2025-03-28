@@ -1,5 +1,5 @@
 "use client"
-
+import logo from "@assets/logo-sargasso.png"
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
@@ -25,18 +25,15 @@ export default function FixedHeader() {
         isScrolled ? "bg-background/95 backdrop-blur-sm" : "bg-background"
       }`}
     >
-      <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#46318B] to-[#009DA7]"></div>
-      <div className="container flex items-center justify-between h-16 px-4 md:px-6">
-        <Link href="/" className="flex items-center gap-2">
+      <div className="container mx-auto flex items-center justify-between h-16 px-4 md:px-6">
           <Image
-            src="/logo-sargasso.png"
+            src={logo}
             alt="NGI Sargasso Logo"
             width={180}
             height={50}
             className="object-contain h-8 w-auto sm:h-10 md:h-auto"
             priority
           />
-        </Link>
 
         <nav className="hidden md:flex items-center gap-6">
           <Link href="/" className="text-sm font-medium hover:text-primary">
@@ -77,6 +74,7 @@ export default function FixedHeader() {
           </SheetContent>
         </Sheet>
       </div>
+      <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#46318B] to-[#009DA7]"></div>
     </header>
   )
 }
