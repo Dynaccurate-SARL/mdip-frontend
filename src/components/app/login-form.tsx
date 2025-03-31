@@ -70,7 +70,7 @@ export default function LoginForm() {
         </form>
       </CardContent>
       <CardFooter className="flex flex-col gap-3 px-4 sm:px-6 pb-6">
-        <Link href="/admin/dashboard" className="w-full">
+        <Link href="/admin" className="w-full">
           <Button
             className="w-full bg-[#009DA7] hover:bg-[#009DA7]/90 text-white h-10 sm:h-11 text-sm sm:text-base"
             // onClick={handleSubmit}

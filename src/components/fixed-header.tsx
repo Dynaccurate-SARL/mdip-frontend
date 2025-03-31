@@ -40,7 +40,7 @@ export default function FixedHeader() {
           <Link href="/" className="text-sm font-medium hover:text-primary">
             Home
           </Link>
-          <Link href="/admin">
+          <Link href="/login">
             <Button size="sm" className="bg-[#46318B] hover:bg-[#46318B]/90 text-white">
               Admin Area
             </Button>
@@ -65,7 +65,7 @@ export default function FixedHeader() {
                 Home
               </Link>  
               <Link 
-                href="/admin"
+                href="/login"
                 onClick={() => setIsSheetOpen(false)}
               >  
                 <Button size="sm" className="w-1/2 bg-[#46318B] hover:bg-[#46318B]/90 text-white">
