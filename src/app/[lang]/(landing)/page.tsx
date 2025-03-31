@@ -1,9 +1,12 @@
-import Image from "next/image";
+import { Seo } from "@/components/seo";
 
 export default function Home() {
   return (
-    <div className="flex items-center justify-center w-screen h-screen">
-      Home 
-    </div>
+    <>
+      <Seo title="Home" />
+      <div className="flex items-center justify-center w-screen h-screen">
+        Home
+      </div>
+    </>
   );
 }

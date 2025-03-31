@@ -3,12 +3,12 @@ export function Seo({
   description,
 }: {
   title: string;
-  description: string;
+  description?: string;
 }) {
   return (
     <head>
       <title>{title}</title>
-      <meta name="description" content={description} />
+      {description && <meta name="description" content={description} />}
     </head>
   );
 }

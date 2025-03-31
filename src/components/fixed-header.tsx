@@ -41,7 +41,7 @@ export default function FixedHeader() {
             Home
           </Link>
           <Link href="/login">
-            <Button size="sm" className="bg-[#46318B] hover:bg-[#46318B]/90 text-white">
+            <Button size="sm" className="bg-indigo-700 hover:bg-indigo-700/90 text-white">
               Admin Area
             </Button>
           </Link>
@@ -68,7 +68,7 @@ export default function FixedHeader() {
                 href="/login"
                 onClick={() => setIsSheetOpen(false)}
               >  
-                <Button size="sm" className="w-1/2 bg-[#46318B] hover:bg-[#46318B]/90 text-white">
+                <Button size="sm" className="w-1/2 bg-indigo-700 hover:bg-indigo-700/90 text-white">
                   Admin Area
                 </Button>
               </Link> 
@@ -76,7 +76,7 @@ export default function FixedHeader() {
           </SheetContent>
         </Sheet>
       </div>
-      <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#46318B] to-[#009DA7]"></div>
+      <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-indigo-700 to-cyan-700"></div>
     </header>
   )
 }

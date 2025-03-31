@@ -1,33 +1,42 @@
-"use client"
-import type React from "react"
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import Link from "next/link"
-import { Label } from "@/components/ui/label"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { LockKeyhole, User } from "lucide-react"
+"use client";
+import type React from "react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import Link from "next/link";
+import { Label } from "@/components/ui/label";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { LockKeyhole, User } from "lucide-react";
 
 export default function LoginForm() {
-  const [username, setUsername] = useState("")
-  const [password, setPassword] = useState("")
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
+    e.preventDefault();
 
     // Handle login logic here
-    console.log("Login attempt with:", { username, password })
-  }
+    console.log("Login attempt with:", { username, password });
+  };
 
   const handleForgotPassword = () => {
     // Handle forgot password logic here
-    console.log("Forgot password clicked")
-  }
+    console.log("Forgot password clicked");
+  };
 
   return (
     <Card className="w-full max-w-md mx-auto shadow-lg">
       <CardHeader className="space-y-1 px-4 sm:px-6">
-        <CardTitle className="text-xl sm:text-2xl font-bold text-center text-[#46318B]">Login</CardTitle>
+        <CardTitle className="text-xl sm:text-2xl font-bold text-center text-indigo-700">
+          Login
+        </CardTitle>
         <CardDescription className="text-center text-sm sm:text-base">
           Enter your credentials to access the admin panel
         </CardDescription>
@@ -72,7 +81,7 @@ export default function LoginForm() {
       <CardFooter className="flex flex-col gap-3 px-4 sm:px-6 pb-6">
         <Link href="/admin" className="w-full">
           <Button
-            className="w-full bg-[#009DA7] hover:bg-[#009DA7]/90 text-white h-10 sm:h-11 text-sm sm:text-base"
+            className="w-full bg-cyan-700 hover:bg-cyan-700/90 text-white h-10 sm:h-11 text-sm sm:text-base"
             // onClick={handleSubmit}
           >
             Login
@@ -81,12 +90,11 @@ export default function LoginForm() {
         <button
           type="button"
           onClick={handleForgotPassword}
-          className="text-xs sm:text-sm text-[#46318B] hover:underline self-center mt-1 touch-manipulation"
+          className="text-xs sm:text-sm text-indigo-700 hover:underline self-center mt-1 touch-manipulation"
         >
           Forgot Password?
         </button>
       </CardFooter>
     </Card>
-  )
+  );
 }
-
