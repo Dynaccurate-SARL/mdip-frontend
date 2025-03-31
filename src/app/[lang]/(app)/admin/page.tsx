@@ -1,10 +1,10 @@
 import { Seo } from "@/components/seo";
 
-export default function Admin() {
+export default function AdminPage() {
   return (
     <>
-      <Seo title="Admin page" description="admin page" />
-      <div>admin routes</div>
+      <Seo title="Admin" />
+      <div className="flex items-center justify-center w-screen">Admin</div>
     </>
   );
 }

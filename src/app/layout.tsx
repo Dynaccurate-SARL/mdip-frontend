@@ -1,19 +1,15 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import "./globals.css";
 import ProvidersWrapper from "@/providers";
 import { cookies } from "next/headers";
 import { Locale } from "@/locale/i18n-config";
 import getDictionary from "@/locale/dictionary";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const montserrat = Montserrat({
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  variable: "--font-montserrat",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 async function getLocaleCookie() {
@@ -32,9 +28,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${montserrat.variable} antialiased`}>
         <ProvidersWrapper dictionary={dictionary}>{children}</ProvidersWrapper>
       </body>
     </html>
