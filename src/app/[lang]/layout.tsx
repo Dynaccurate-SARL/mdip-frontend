@@ -8,8 +8,10 @@ export default function MainLayout({
   return (
     <>
       <FixedHeader />
-      <main className="bg-neutral-100 min-h-[calc(100vh-4rem)]">
-        {children}
+      <main className="bg-neutral-200 min-h-[calc(100vh-4rem)]">
+        <div className="container bg-neutral-100 p-2 mx-auto border-x-1 shadow-md">
+          {children}
+        </div>
       </main>
     </>
   );

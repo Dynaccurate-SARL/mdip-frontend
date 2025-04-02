@@ -1,5 +1,5 @@
 import FixedHeader from "@/components/fixed-header";
-import LoginForm from "@/app/[lang]/(app)/login/login-form";
+import LoginForm from "@/components/app/login-form";
 import { Seo } from "@/components/seo";
 
 export default function AdminPage() {
