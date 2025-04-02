@@ -1,3 +1,5 @@
+import Head from "next/head";
+
 export function Seo({
   title,
   description,
@@ -6,9 +8,9 @@ export function Seo({
   description?: string;
 }) {
   return (
-    <head>
+    <Head>
       <title>{title}</title>
       {description && <meta name="description" content={description} />}
-    </head>
+    </Head>
   );
 }

@@ -1,4 +1,3 @@
-import FixedHeader from "@/components/fixed-header";
 import LoginForm from "@/components/app/login-form";
 import { Seo } from "@/components/seo";
 

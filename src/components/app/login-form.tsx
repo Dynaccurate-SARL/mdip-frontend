@@ -54,7 +54,7 @@ export default function LoginForm() {
                 placeholder="Enter your username"
                 className="pl-10 h-10 sm:h-11 text-sm sm:text-base"
                 value={username}
-                onChange={(e: any) => setUsername(e.target.value)}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setUsername(e.target.value)}
                 required
               />
             </div>
@@ -71,7 +71,7 @@ export default function LoginForm() {
                 placeholder="Enter your password"
                 className="pl-10 h-10 sm:h-11 text-sm sm:text-base"
                 value={password}
-                onChange={(e: any) => setPassword(e.target.value)}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
                 required
               />
             </div>
