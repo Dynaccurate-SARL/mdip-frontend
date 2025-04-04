@@ -35,12 +35,12 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     const id = useId();
 
     const hiddenClass = props.hidden ? "hidden" : "";
-    const errorHighlight = props.helper ? "ring-red-600 border-red-600" : "";
+    const errorHighlight = props.helper ? "ring-red-600" : "";
 
     return (
       <div
         className={twMerge(
-          "flex flex-col w-full",
+          "flex flex-col w-full mb-2",
           props.className,
           hiddenClass
         )}
@@ -91,8 +91,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
               id={id}
               ref={ref}
               className={twMerge(
-                "block border disabled:bg-transparent border-gray-300 rounded text-gray-900" +
-                  "focus:ring-blue-600 focus:border-blue-600 w-full h-[38px] px-2.5",
+                "bg-indigo-50 block border disabled:bg-transparent border-gray-300 rounded text-gray-900" +
+                  "focus:ring-indigo-700 focus:border-indigo-700 w-full h-[38px] px-2.5",
                 inputclassname,
                 errorHighlight
               )}

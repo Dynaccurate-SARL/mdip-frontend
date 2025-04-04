@@ -17,7 +17,7 @@ const createZodSchema = () =>
     }),
     notes: z.string().optional(),
     version: z.string().optional(),
-    file: z.any(), // improve
+    file: z.instanceof(File, { message: "Required" }),
   });
 
 type CatalogCreateFormSchema = z.infer<
@@ -54,14 +54,24 @@ export default function CreateDrugCatalog() {
         <form onSubmit={handleSubmit(createCatalog)} className="w-full md:w-full lg:w-1/2">
           <PageTitle>Create a drug catalog</PageTitle>
           <div className="flex flex-col gap-2">
-            <Input
-              helper={errors.name?.message}
-              label="Name"
-              {...register("name")}
-              defaultValue={""}
-            />
+            <div className="flex gap-x-3">
+              <Input
+                className="w-2/3"
+                helper={errors.name?.message}
+                label="Name*"
+                {...register("name")}
+                defaultValue={""}
+              />
+              <Input
+                className="w-1/3"
+                helper={errors.version?.message}
+                label="Version"
+                {...register("version")}
+                defaultValue={""}
+              />
+            </div>
             <SelectHookForm
-              label="Country"
+              label="Country*"
               helper={errors.country?.message}
               name={"country"}
               control={control}
@@ -71,22 +81,16 @@ export default function CreateDrugCatalog() {
             <TextInput
               label="Notes"
               {...register("notes")}
-              className="w-9"
-            />
-            <Input
-              helper={errors.version?.message}
-              label="Version"
-              {...register("version")}
-              defaultValue={""}
             />
             <DocumentUpload
               onChange={(uploadedFileData) => {
                 setValue("file", uploadedFileData);
               }}
+              helper={errors.file?.message}
             />
             <Button
               type="submit"
-              className="h-9 w-1/4 mt-5 ml-auto mr-0"
+              className="bg-indigo-700 hover:bg-indigo-700/90 text-white h-9 w-1/4 mt-5 ml-auto mr-0"
               disabled={isSubmitting}
             >
               Create

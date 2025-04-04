@@ -71,10 +71,14 @@ export default function SelectHookForm<
 
 
   const styles: StylesConfig<TOptions> = {
-    control: (baseStyles) => ({
+    control: (baseStyles, state) => ({
       ...baseStyles,
-      borderColor: "",
-      backgroundColor: "",
+      backgroundColor: "#EEF2FF",
+      borderColor: state.isFocused ? "#4F46E5" : baseStyles.borderColor, 
+      boxShadow: state.isFocused ? "0 0 0 1px #4F46E5" : baseStyles.boxShadow, 
+      "&:hover": {
+        borderColor: "#4F46E5",
+      },
     }),
     menu: (baseStyles) => ({
       ...baseStyles,
@@ -85,9 +89,9 @@ export default function SelectHookForm<
   const classNames = {
     control: () =>
       helper
-        ? "border border-red-600 rounded bg-white"
-        : "border border-gray-300 rounded bg-white",
-    menu: () => "bg-white",
+        ? "border border-red-600 rounded bg-indigo-50"
+        : "border border-gray-300 rounded bg-indigo-50",
+    menu: () => "bg-indigo-50",
   };
 
   return (
