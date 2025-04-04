@@ -1,3 +1,102 @@
+"use client"
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { PageTitle } from "@/components/ui/custom-texts";
+import SelectHookForm, { selectOptionZodSchema } from "@/components/ui/controlled-select";
+import { useForm } from "react-hook-form";
+import Input from "@/components/ui/label-error-input";
+import TextInput from "@/components/ui/text-input";
+import DocumentUpload from "@/components/ui/doc-upload";
+import { Button } from "@/components/ui/button";
+
+const createZodSchema = () =>
+  z.object({
+    name: z.string().trim().min(1, "Required"),
+    country: selectOptionZodSchema({
+      message: "Required",
+    }),
+    notes: z.string().optional(),
+    version: z.string().optional(),
+    file: z.instanceof(File, { message: "Required" }),
+  });
+
+type CatalogCreateFormSchema = z.infer<
+  ReturnType<typeof createZodSchema>
+>;
+
 export default function CreateDrugCatalog() {
-  return <>Create drug catalog</>;
-}
+  const {
+    register,
+    handleSubmit,
+    control,
+    setValue,
+    formState: { errors, isSubmitting },
+  } = useForm<CatalogCreateFormSchema>({
+    reValidateMode: "onChange",
+    resolver: zodResolver(createZodSchema()),
+  });
+
+  const countryOptions = [
+    { label: "Belgium", value: "Belgium" },
+    { label: "Canada", value: "Canada" },
+    { label: "England", value: "England" },
+    { label: "France", value: "France" },
+    { label: "N/A", value: "N/A" },
+  ]
+
+  async function createCatalog() {
+    console.log('')
+  }
+
+    return (
+      <div className="flex w-full justify-center">
+        <form onSubmit={handleSubmit(createCatalog)} className="w-full max-w-2xl">
+          <PageTitle>Create a drug catalog</PageTitle>
+          <div className="flex flex-col gap-2">
+            <div className="flex flex-col sm:flex-row gap-x-3">
+              <Input
+                className="w-full sm:w-2/3"
+                helper={errors.name?.message}
+                label="Name*"
+                {...register("name")}
+                defaultValue={""}
+              />
+              <Input
+                className="w-full sm:w-1/3"
+                helper={errors.version?.message}
+                label="Version"
+                {...register("version")}
+                defaultValue={""}
+              />
+            </div>
+            <SelectHookForm
+              label="Country*"
+              helper={errors.country?.message}
+              name={"country"}
+              control={control}
+              options={countryOptions}
+              rules={{ required: true }}
+            />
+            <TextInput
+              label="Notes"
+              {...register("notes")}
+            />
+            <DocumentUpload
+              onChange={(uploadedFileData) => {
+                setValue("file", uploadedFileData);
+              }}
+              helper={errors.file?.message}
+            />
+            <Button
+              type="submit"
+              className="bg-indigo-700 hover:bg-indigo-700/90 text-white h-9 w-full sm:w-1/4 mt-5 ml-auto mr-0"
+              disabled={isSubmitting}
+            >
+              Create
+            </Button>
+          </div>
+
+        </form>
+      </div>
+    );
+  }

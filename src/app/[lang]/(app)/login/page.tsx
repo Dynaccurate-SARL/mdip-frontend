@@ -2,10 +2,8 @@ import LoginForm from "@/components/app/login-form";
 
 export default function AdminPage() {
   return (
-    <>
-      <div className="flex items-center justify-center w-full h-full">
-        <LoginForm />
-      </div>
-    </>
+    <div className="flex w-full h-full justify-center items-center">
+      <LoginForm />
+    </div>
   );
 }

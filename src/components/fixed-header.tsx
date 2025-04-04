@@ -26,13 +26,13 @@ export default function FixedHeader() {
         isScrolled ? "bg-background/95 backdrop-blur-sm" : "bg-background"
       }`}
     >
-      <div className="container mx-auto flex items-center justify-between h-16 px-4 md:px-6">
+      <div className="max-w-[95vw] md:max-w-[90vw] lg:max-w-[90vw] mx-auto flex items-center justify-between h-16 px-4">
         <Image
           src={logo}
           alt="NGI Sargasso Logo"
           width={180}
           height={50}
-          className="object-contain h-8 w-auto sm:h-10 md:h-auto"
+          className="object-contain h-8"
           priority
         />
 
@@ -50,7 +50,7 @@ export default function FixedHeader() {
         <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
           <SheetTrigger asChild className="md:hidden">
             <Button variant="ghost" size="icon" className="focus:outline-none">
-              <Menu className="h-5 w-5" />
+              <Menu className="h-10 w-10" />
               <span className="sr-only">Toggle menu</span>
             </Button>
           </SheetTrigger>
