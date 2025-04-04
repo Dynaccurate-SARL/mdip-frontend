@@ -23,7 +23,6 @@ export default function DocumentUpload({ onChange, helper }: DocumentUploadProps
         "text/xml": [".xml"] 
     },
   });
-  const errorHighlight = helper ? "ring-red-600 border-red-600" : "";
 
   useEffect(() => {
     if (acceptedFiles.length > 0) {
@@ -72,15 +71,11 @@ export default function DocumentUpload({ onChange, helper }: DocumentUploadProps
           </section>
         </div>
         {helper?.trim() && (
-          <p
-            className={"text-sm mt-1 font-medium text-red-500"}
-          >
+          <p className={"text-sm mt-1 font-medium text-red-500"}>
             {helper.trim()}
           </p>
-          )}
+        )}
       </div>
-
-
     </>
   );
 }

@@ -30,7 +30,6 @@ export default function CreateDrugCatalog() {
     handleSubmit,
     control,
     setValue,
-    reset,
     formState: { errors, isSubmitting },
   } = useForm<CatalogCreateFormSchema>({
     reValidateMode: "onChange",
@@ -45,7 +44,7 @@ export default function CreateDrugCatalog() {
     { label: "N/A", value: "N/A" },
   ]
 
-  async function createCatalog(formData: CatalogCreateFormSchema) {
+  async function createCatalog() {
     console.log('')
   }
 

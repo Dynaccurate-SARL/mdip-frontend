@@ -62,7 +62,6 @@ export default function SelectHookForm<
 }: CreatableSelectProps<TFieldValues, TOptions>) {
   const id = useId();
 
-  const [isLoading, setIsLoading] = useState(false);
   const [options, setOptions] = useState<TOptions[]>(props.options || []);
 
   useEffect(() => {
