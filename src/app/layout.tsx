@@ -28,7 +28,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
-      <body className={`${montserrat.variable} antialiased`}>
+      <body className={`${montserrat.variable} antialiased bg-neutral-200`}>
         <ProvidersWrapper dictionary={dictionary}>{children}</ProvidersWrapper>
       </body>
     </html>
