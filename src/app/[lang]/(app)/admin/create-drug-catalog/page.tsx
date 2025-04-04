@@ -49,20 +49,20 @@ export default function CreateDrugCatalog() {
   }
 
     return (
-      <div className="flex w-full">
-        <form onSubmit={handleSubmit(createCatalog)} className="w-full md:w-full lg:w-1/2">
+      <div className="flex w-full justify-center">
+        <form onSubmit={handleSubmit(createCatalog)} className="w-full max-w-2xl">
           <PageTitle>Create a drug catalog</PageTitle>
           <div className="flex flex-col gap-2">
-            <div className="flex gap-x-3">
+            <div className="flex flex-col sm:flex-row gap-x-3">
               <Input
-                className="w-2/3"
+                className="w-full sm:w-2/3"
                 helper={errors.name?.message}
                 label="Name*"
                 {...register("name")}
                 defaultValue={""}
               />
               <Input
-                className="w-1/3"
+                className="w-full sm:w-1/3"
                 helper={errors.version?.message}
                 label="Version"
                 {...register("version")}
@@ -89,7 +89,7 @@ export default function CreateDrugCatalog() {
             />
             <Button
               type="submit"
-              className="bg-indigo-700 hover:bg-indigo-700/90 text-white h-9 w-1/4 mt-5 ml-auto mr-0"
+              className="bg-indigo-700 hover:bg-indigo-700/90 text-white h-9 w-full sm:w-1/4 mt-5 ml-auto mr-0"
               disabled={isSubmitting}
             >
               Create
