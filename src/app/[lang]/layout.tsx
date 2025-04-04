@@ -8,8 +8,8 @@ export default function MainLayout({
   return (
     <>
       <FixedHeader />
-      <main className="bg-neutral-200 overflow-hidden h-[calc(100vh-4rem)] mt-16">
-        <div className="container h-full w-full bg-white mx-auto shadow-md py-4 px-6">
+      <main className="bg-neutral-200 overflow-y-auto h-[calc(100vh-4rem)] mt-16">
+        <div className="max-w-[90vw] min-h-full bg-white mx-auto shadow-md py-4 px-6">
           {children}
         </div>
       </main>
