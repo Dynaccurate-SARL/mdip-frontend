@@ -97,7 +97,7 @@ export default function SelectHookForm<
     <div className="flex flex-col w-full">
       <label
         htmlFor={id}
-        className={`block leading-4 ${props.minLabel ? 'text-sm' : 'text-md'} text-gray-900 pb-2`}
+        className={`block ${props.minLabel ? 'text-sm' : 'text-base'} leading-4 font-medium text-gray-900 pb-2`}
       >
         {label}
       </label>
