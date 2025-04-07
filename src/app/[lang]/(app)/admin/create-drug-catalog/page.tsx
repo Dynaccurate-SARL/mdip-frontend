@@ -86,6 +86,15 @@ export default function CreateDrugCatalog() {
                 setValue("file", uploadedFileData);
               }}
               helper={errors.file?.message}
+              fileTypes={{
+                "application/json": [".json"],
+                "text/csv": [".csv"],
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
+                "text/plain": [".txt"],
+                "application/xml": [".xml"],
+                "text/xml": [".xml"] 
+              }}
+              filesText=".json, .csv, .xlsx, .txt, .xml"
             />
             <Button
               type="submit"
