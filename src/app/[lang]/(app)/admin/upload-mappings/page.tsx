@@ -16,7 +16,13 @@ const uploadZodSchema = () =>
       message: "Required",
     }),
     file: z.instanceof(File, { message: "Required" }),
-  });
+  })
+  .refine((data) => {
+    return data.drug_catalog_1.value !== data.drug_catalog_2.value;
+  }, {
+    message: "Catalog 1 and 2 should not have the same value",
+    path: ["drug_catalog_2"],
+  })
 
 type UploadMappingsFormSchema = z.infer<
   ReturnType<typeof uploadZodSchema>
@@ -38,9 +44,11 @@ export default function UploadMappings() {
     { label: "Catalog B", value: "Catalog B" },
     { label: "Catalog C", value: "Catalog C" },
   ]
+  //provisory
 
   async function uploadMapping() {
     console.log('')
+    // service will be added when there is a route
   }
 
   return (
@@ -69,6 +77,11 @@ export default function UploadMappings() {
               setValue("file", uploadedFileData);
             }}
             helper={errors.file?.message}
+            fileTypes={{
+              "text/csv": [".csv"],
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
+            }}
+            filesText=".csv, .xlsx"
           />
           <Button
             type="submit"
