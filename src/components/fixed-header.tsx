@@ -11,6 +11,28 @@ export default function FixedHeader() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isSheetOpen, setIsSheetOpen] = useState(false)
 
+  const MenuItem: React.FC<{ 
+    href: string; 
+    children: React.ReactNode; 
+    className?: string 
+  }> = ({ href, children, className }) => (
+    <Link href={href} className={className} onClick={() => setIsSheetOpen(false)}>
+      {children}
+    </Link>
+  );
+  
+  const menuItems = [
+    { href: "/login", label: "Admin Area", isButton: true },
+    { href: "/", label: "Home" },
+    { href: "#", label: "About Us" },
+    { href: "#", label: "Pharmacogenomics" },
+    { href: "#", label: "Technologies" },
+    { href: "#", label: "Medication Search" },
+  ];
+
+  const menuItemStyle = "text-sm font-medium text-gray-700 hover:text-gray-900"
+  const buttonItemStyle = "text-sm font-medium text-gray-700 hover:text-gray-900 flex items-center gap-2"
+
   // Handle scroll effect
   useEffect(() => {
     const handleScroll = () => {
@@ -27,28 +49,19 @@ export default function FixedHeader() {
       }`}
     >
       <div className="max-w-[95vw] md:max-w-[90vw] lg:max-w-[90vw] mx-auto flex items-center justify-between h-16 px-4">
-        <Image
-          src={logo}
-          alt="NGI Sargasso Logo"
-          width={180}
-          height={50}
-          className="object-contain h-8"
-          priority
-        />
-
-        <nav className="hidden md:flex items-center gap-6">
-          <Link href="/" className="text-sm font-medium hover:text-primary">
-            Home
-          </Link>
-          <Link href="/login">
-            <Button size="sm" className="bg-indigo-700 hover:bg-indigo-700/90 text-white">
-              Admin Area
-            </Button>
-          </Link>
-        </nav>
+        <Link href="/">
+          <Image
+            src={logo}
+            alt="NGI Sargasso Logo"
+            width={180}
+            height={50}
+            className="object-contain h-8"
+            priority
+          />
+        </Link>
 
         <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-          <SheetTrigger asChild className="md:hidden">
+          <SheetTrigger asChild>
             <Button variant="ghost" size="icon" className="focus:outline-none">
               <Menu className="h-10 w-10" />
               <span className="sr-only">Toggle menu</span>
@@ -57,21 +70,17 @@ export default function FixedHeader() {
           <SheetContent side="right" className="w-[80%] sm:w-[350px]">
             <SheetTitle className="sr-only">Menu</SheetTitle>
             <nav className="flex flex-col gap-4 mt-8 p-4">
-              <Link 
-                href="/" 
-                className="text-sm font-medium hover:text-primary"
-                onClick={() => setIsSheetOpen(false)}
-              >
-                Home
-              </Link>  
-              <Link 
-                href="/login"
-                onClick={() => setIsSheetOpen(false)}
-              >  
-                <Button size="sm" className="w-1/2 bg-indigo-700 hover:bg-indigo-700/90 text-white">
-                  Admin Area
-                </Button>
-              </Link> 
+              {menuItems.map((item, index) => item.isButton ? (
+                <MenuItem key={index} href={item.href}>
+                  <Button size="sm" className={buttonItemStyle}>
+                    {item.label}
+                  </Button>
+                </MenuItem>
+              ) : (
+                <MenuItem key={index} href={item.href} className={menuItemStyle}>
+                  {item.label}
+                </MenuItem>
+              ))}
             </nav>
           </SheetContent>
         </Sheet>
