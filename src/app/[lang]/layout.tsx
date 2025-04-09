@@ -1,4 +1,5 @@
 import FixedHeader from "@/components/fixed-header";
+import Footer from "@/components/footer";
 
 export default function MainLayout({
   children,
@@ -8,9 +9,12 @@ export default function MainLayout({
   return (
     <>
       <FixedHeader />
-      <main className="bg-neutral-50 xl:mx-20 shadow-md py-4 px-6 justify-center overflow-y-auto h-[calc(100vh-4rem)] mt-[4rem]">
+      <main
+        className="bg-white xl:mx-20 py-4 px-6 justify-center mt-[4rem] pb-[30px] min-h-screen"
+      >
         {children}
       </main>
+      <Footer />
     </>
   );
 }
