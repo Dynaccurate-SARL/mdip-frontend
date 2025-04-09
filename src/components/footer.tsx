@@ -11,7 +11,6 @@ export default function Footer() {
           <Image
             src={eu}
             alt="Funded by the European Union"
-     
           />
         </div>
         <div className="flex flex-col text-xs text-left gap-y-1 w-4/5">

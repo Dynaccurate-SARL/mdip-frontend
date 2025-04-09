@@ -11,7 +11,7 @@ import Image from "next/image";
 export default function Home() {
   return (
     // all provisory
-    <div className=" w-full overflow-hidden gap-y-4">
+    <div className="gap-y-4">
 
       {/*  */}
 
