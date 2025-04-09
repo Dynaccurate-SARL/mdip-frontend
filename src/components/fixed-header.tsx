@@ -2,6 +2,9 @@
 import logoSargasso from "@assets/logo-sargasso.png"
 import logoPillCheck from "@assets/logo-pillcheck.svg"
 import logoDynaccurate from "@assets/logo-dynaccurate.png"
+import logoSargassoSmall from "@assets/logo-sargasso-small.png"
+import logoPillCheckSmall from "@assets/logo-pillcheck-small.svg"
+import logoDynaccurateSmall from "@assets/logo-dynaccurate-small.png"
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
@@ -10,47 +13,56 @@ import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet"
 
 export default function FixedHeader() {
-  const [isScrolled, setIsScrolled] = useState(false)
   const [isSheetOpen, setIsSheetOpen] = useState(false)
-
-  // Handle scroll effect
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10)
-    }
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-background/95 backdrop-blur-sm" : "bg-background"
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white"
     >
       <div className="max-w-[95vw] md:max-w-[90vw] lg:max-w-[90vw] mx-auto flex items-center justify-between h-16 px-4">
-        <div className="flex h-16 items-center">
-        <Image
-          src={logoDynaccurate}
-          alt="Dynaccurate Logo"
-          width={180}
-          className="object-contain h-8"
-          priority
-        />
-        <Image
-          src={logoPillCheck}
-          alt="Pillcheck Logo"
-          width={180}
-          className="object-contain h-8"
-          priority
-        />
-        <Image
-          src={logoSargasso}
-          alt="Sargasso Logo"
-          width={180}
-          className="object-contain h-8"
-          priority
-        />
+        <div className="flex h-16 items-center justify-start">
+          <Image
+            src={logoDynaccurateSmall}
+            alt="Dynaccurate Logo"
+            width={35}
+            className="object-contain h-8 sm:hidden"
+            priority
+          />
+          <Image
+            src={logoDynaccurate}
+            alt="Dynaccurate Logo"
+            width={180}
+            className="object-contain h-8 hidden sm:block"
+            priority
+          />
+          <Image
+            src={logoPillCheckSmall}
+            alt="Pillcheck Logo"
+            width={50}
+            className="object-contain h-8 sm:hidden"
+            priority
+          />
+          <Image
+            src={logoPillCheck}
+            alt="Pillcheck Logo"
+            width={180}
+            className="object-contain h-8 hidden sm:block"
+            priority
+          />
+          <Image
+            src={logoSargassoSmall}
+            alt="Sargasso Logo"
+            width={50}
+            className="object-contain h-8 sm:hidden"
+            priority
+          />
+          <Image
+            src={logoSargasso}
+            alt="Sargasso Logo"
+            width={180}
+            className="object-contain h-8 hidden sm:block"
+            priority
+          />
         </div>
 
         <nav className="hidden md:flex items-center gap-6">
