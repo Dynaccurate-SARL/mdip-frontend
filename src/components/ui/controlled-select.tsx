@@ -133,7 +133,7 @@ export default function SelectHookForm<
         }
       />
 
-      <p className="block mb-2 text-sm font-medium text-red-500">{helper}</p>
+      <p className="block mb-2 mt-1 text-sm font-medium text-red-500">{helper}</p>
     </div>
   );
 }
