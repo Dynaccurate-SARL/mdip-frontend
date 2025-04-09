@@ -1,5 +1,7 @@
 "use client"
-import logo from "@assets/logo-sargasso.png"
+import logoSargasso from "@assets/logo-sargasso.png"
+import logoPillCheck from "@assets/logo-pillcheck.svg"
+import logoDynaccurate from "@assets/logo-dynaccurate.png"
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
@@ -27,14 +29,32 @@ export default function FixedHeader() {
       }`}
     >
       <div className="max-w-[95vw] md:max-w-[90vw] lg:max-w-[90vw] mx-auto flex items-center justify-between h-16 px-4">
+        <div className="flex h-16 items-center">
         <Image
-          src={logo}
-          alt="NGI Sargasso Logo"
+          src={logoDynaccurate}
+          alt="Dynaccurate Logo"
           width={180}
-          height={50}
           className="object-contain h-8"
           priority
         />
+        <Image
+          src={logoPillCheck}
+          alt="Pillcheck Logo"
+          width={180}
+          className="object-contain h-8"
+          priority
+        />
+        <Image
+          src={logoSargasso}
+          alt="Sargasso Logo"
+          width={180}
+          className="object-contain h-8"
+          priority
+        />
+        </div>
+
+
+
 
         <nav className="hidden md:flex items-center gap-6">
           <Link href="/" className="text-sm font-medium hover:text-primary">
