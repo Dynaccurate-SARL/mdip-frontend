@@ -3,6 +3,11 @@
 
 @custom-variant dark (&:is(.dark *));
 
+.text-xxs {
+  font-size: 0.625rem; /* 10px */
+  line-height: 0.75rem;
+}
+
 /*
 @theme inline {
   --color-background: var(--background);
