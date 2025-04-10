@@ -15,25 +15,35 @@ export default function Home() {
       <div>
         <PageTitle>Medications Data Interoperability Project</PageTitle>
 
-        <div className="flex flex-col">
-          <div className="text-justify">
-            The Medications Data Interoperability Project (MDIP) is funded project 
-            conducted by Dynaccurate and Pillcheck to create a large scale database of linked 
-            medications sourced from the EU, Canada, UK and USA which will flag medications 
-            associated with potential pharmacogenomic impacts
+        <div className="flex flex-col md:flex-row gap-x-8">
+          <div className="flex flex-col text-justify gap-y-2 w-full lg:w-1/3">
+            <p>
+              The Medications Data Interoperability Project (MDIP) is funded project 
+              conducted by Dynaccurate and Pillcheck to create a large scale database of linked 
+              medications sourced from the EU, Canada, UK and USA which will flag medications 
+              associated with potential pharmacogenomic impacts.
+            </p>
+            <p>
+              Our project began in January 2025 and we are already gathering medications data from 
+              across the target countries in the EU, UK, USA and Canada. Behind the scenes we are 
+              building up our medications database, which will be released here in a user-friendly, 
+              searchable website. For now, while we build our technology, we will be posting updates 
+              here for all stakeholders.  We will also be expanding this website, so feel free to check back here regularly.
+            </p>
           </div>
           <Image
             src={pharmacy}
             alt="pharmacy"
-            className="mt-2"
+            className="object-contain mt-2 w-full lg:w-2/3 hidden lg:block"
           />
+          {/* improve classname */}
         </div>
       </div>
 
       <div>
         <PageTitle>Our objectives</PageTitle>
         
-        <div className="flex flex-wrap gap-x-8 md:flex-nowrap">
+        <div className="flex flex-wrap gap-x-12 md:flex-nowrap">
           <BasicCard className="min-w-[225x] mt-4 md:mt-0">
             <Image
               src={provisoryImage1}
@@ -95,46 +105,35 @@ export default function Home() {
 
       <div className="lg:flex lg:gap-x-4">
         <ContactUs />
-        <BasicCard
-          className="mt-4 lg:mt-0 w-full lg:w-1/2 border p-8 flex flex-col text-justify items-center justify-center"
+        <div className="bg-white rounded-lg w-full lg:w-1/2 mt-4 lg:mt-0 p-4 border">
+          <PageTitle>Catch up on our latest posts</PageTitle>
+            <div className="w-full overflow-x-auto bg-red-300">
+              <Image
+                src={provisoryImage4}
+                alt=""
+              />
+            </div>
+        </div>
+      </div>
+
+      <BasicCard
+          className="mt-4 lg:mt-0 w-full flex flex-col text-justify items-center justify-center"
         >
-          <div className="flex flex-col gap-y-4">
-            <div>
+          <div className="flex flex-col gap-y-4 md:flex-row md:gap-x-4">
+            <div className="flex items-center bg-blue-50 rounded-lg p-4 w-full md:w-1/2">
               The NGI Sargasso project accelerates development of human-centric and trustworthy internet 
               solutions that embody openness, inclusivity, and sustainability.
             </div>
-            <div>
+            <div className="flex items-center bg-blue-50 rounded-lg p-4 w-full md:w-1/2">
               Projects cover: Trust, Data sovereignty, Digital identity, 
               Internet architecture & renovation, Decentralized technology, 
               Interoperability & standardization and New internet technology
             </div>
-            <div>
-              Our project began in January 2025 and we are already gathering medications data from 
-              across the target countries in the EU, UK, USA and Canada. Behind the scenes we are 
-              building up our medications database, which will be released here in a user-friendly, 
-              searchable website. For now, while we build our technology, we will be posting updates 
-              here for all stakeholders.  We will also be expanding this website, so feel free to check back here regularly.
-            </div>
-            <div>
-              Make sure to follow us on our social media channels too, and reach out to us with any 
-              queries via our contact form below.
-            </div>
           </div>
 
-        </BasicCard>
+      </BasicCard>
 
-      </div>
 
-      <div>
-        <PageTitle>Catch up on our latest posts</PageTitle>
-
-        <div className="w-[90%]">
-          <Image
-            src={provisoryImage4}
-            alt=""
-          />
-        </div>
-      </div>
     </div>
 
   );
