@@ -31,7 +31,7 @@ export default function FixedHeader() {
   ];
 
   const menuItemStyle = "text-sm font-medium text-gray-700 hover:text-gray-900"
-  const buttonItemStyle = "text-sm font-medium text-gray-700 hover:text-gray-900 flex items-center gap-2"
+  const buttonItemStyle = "bg-indigo-700 hover:bg-indigo-700/90 text-white"
 
   // Handle scroll effect
   useEffect(() => {
