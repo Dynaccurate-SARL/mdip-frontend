@@ -16,7 +16,7 @@ export default function Home() {
         <PageTitle>Medications Data Interoperability Project</PageTitle>
 
         <div className="flex flex-col md:flex-row gap-x-8">
-          <div className="flex flex-col text-justify gap-y-2 w-full lg:w-1/3">
+          <div className="flex flex-col text-justify gap-y-2 w-full lg:w-1/2 text-sm md:text-base lg:text-lg">
             <p>
               The Medications Data Interoperability Project (MDIP) is funded project 
               conducted by Dynaccurate and Pillcheck to create a large scale database of linked 
@@ -34,7 +34,7 @@ export default function Home() {
           <Image
             src={pharmacy}
             alt="pharmacy"
-            className="object-contain mt-2 w-full lg:w-2/3 hidden lg:block"
+            className="object-contain mt-2 w-full lg:w-1/2 hidden lg:block"
           />
           {/* improve classname */}
         </div>
