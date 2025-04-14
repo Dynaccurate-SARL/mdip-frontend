@@ -15,7 +15,7 @@ const TextInput = forwardRef<HTMLTextAreaElement, TextInputProps>(
       <div className="grid w-full">
         <label
           htmlFor={id}
-          className="block text-base leading-4 font-medium text-gray-900 pb-2"
+          className="block text-sm md:text-base lg:text-lg leading-4 font-medium text-gray-900 pb-2"
         >
           {label}
         </label>

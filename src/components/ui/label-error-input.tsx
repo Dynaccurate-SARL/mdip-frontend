@@ -50,7 +50,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             <label
               htmlFor={id}
               className={twMerge(
-                "block text-base leading-4 font-medium text-gray-900 pb-2",
+                "block leading-4 font-medium text-gray-900 pb-2 text-sm md:text-base lg:text-lg",
                 props.labelClassName
               )}
             >
