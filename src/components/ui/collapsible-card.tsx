@@ -3,6 +3,8 @@ import React, { useState } from "react";
 import Button from "./button2";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { twMerge } from "tailwind-merge";
+import { JSONTree } from 'react-json-tree';
+import fakeJSON from "../../app/[lang]/(landing)/medication-search/fakeJSON.json"
 
 type Medication = {
   id: number;
@@ -21,7 +23,28 @@ const CollapsibleItem: React.FC<CollapsibleItemProps> = ({
   onToggle,
   defaultOpen = false,
 }) => {
+
   const [isItemOpen, setIsItemOpen] = useState(!!defaultOpen);
+
+  const theme = {
+    scheme: 'monokai',
+    author: 'wimer hazenberg (http://www.monokai.nl)',
+    base00: '#FFFFFF', // background
+    base02: '#49483e',
+    base03: '#75715e',
+    base04: '#a59f85',
+    base05: '#f8f8f2',
+    base06: '#f5f4f1',
+    base07: '#f9f8f5',
+    base08: '#f92672',
+    base09: '#fd971f',
+    base0A: '#f4bf75',
+    base0B: '#0a0a0a', // value
+    base0C: '#a1efe4',
+    base0D: '#432dd7', // key
+    base0E: '#ae81ff',
+    base0F: '#cc6633',
+  };
 
   return (
     <>
@@ -58,7 +81,7 @@ const CollapsibleItem: React.FC<CollapsibleItemProps> = ({
         isItemOpen ? "max-h-full opacity-100 my-3" : "max-h-0 opacity-0:"
       }`}
     >
-      Test
+      <JSONTree data={fakeJSON.drug} theme={theme} invertTheme={false} />
     </div>
     </>
     

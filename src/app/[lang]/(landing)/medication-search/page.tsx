@@ -1,3 +1,4 @@
+"use client"
 import { Button } from "@/components/ui/button";
 import { CollapsibleCard } from "@/components/ui/collapsible-card";
 import { PageTitle } from "@/components/ui/custom-texts";
@@ -84,19 +85,21 @@ export default function MedicationSearch() {
             const flag = flags.find(f => f.label === country.label);
             return (
               <CollapsibleCard
+                key={country.label} 
                 data={dummyData}
                 title={country.label}
                 flag={        
                   <Image
                     src={flag?.value || ""}
-                    alt="Ireland"
+                    alt={country.label}
                     className="w-auto h-auto max-w-full max-h-full object-contain"
                   />
                 }
                 className="w-2/3"
               />
-            )
+            );
           })}
+
 
         </div>
       </div>
