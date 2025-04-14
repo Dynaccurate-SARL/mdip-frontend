@@ -42,6 +42,28 @@ export default function MedicationSearch() {
     },
   ]
 
+  const countriesFakeResponse = [
+    {
+      value: "Ireland",
+      label: "Ireland",
+    },
+    {
+      value: "United Kingdom",
+      label: "United Kingdom",
+    },
+  ]
+
+  const flags = [
+    {
+      value: uk,
+      label: "United Kingdom",
+    },
+    {
+      value: ireland,
+      label: "Ireland",
+    },
+  ]
+
   return (
     <div className="flex w-full justify-center">
 
@@ -58,31 +80,23 @@ export default function MedicationSearch() {
               </Button>
           </div>
 
-          <CollapsibleCard
-            data={dummyData}
-            title="Ireland"
-            flag={        
-              <Image
-                src={ireland}
-                alt="Ireland"
-                className="w-auto h-auto max-w-full max-h-full object-contain"
+          {countriesFakeResponse.map(country => {
+            const flag = flags.find(f => f.label === country.label);
+            return (
+              <CollapsibleCard
+                data={dummyData}
+                title={country.label}
+                flag={        
+                  <Image
+                    src={flag?.value || ""}
+                    alt="Ireland"
+                    className="w-auto h-auto max-w-full max-h-full object-contain"
+                  />
+                }
+                className="w-2/3"
               />
-            }
-            className="w-2/3"
-          />
-
-          <CollapsibleCard
-            data={dummyData}
-            title="United Kingdom"
-            flag={        
-              <Image
-                src={uk}
-                alt="United Kingdom"
-                className="w-auto h-auto max-w-full max-h-full object-contain"
-              />
-            }
-            className="w-2/3"
-          />
+            )
+          })}
 
         </div>
       </div>
