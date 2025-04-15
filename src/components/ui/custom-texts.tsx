@@ -1,7 +1,8 @@
+import React from "react";
 import { twMerge } from "tailwind-merge";
 
 interface TitleProps {
-    children?: string;
+    children?: string | React.ReactNode;
     className?: string;
 }
 

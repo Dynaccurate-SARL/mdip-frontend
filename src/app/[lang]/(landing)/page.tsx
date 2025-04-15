@@ -6,6 +6,7 @@ import provisoryImage1 from "@assets/provisoryImage1.png"
 import provisoryImage2 from "@assets/provisoryImage2.png"
 import provisoryImage3 from "@assets/provisoryImage3.png"
 import provisoryImage4 from "@assets/provisoryImage4.png"
+import mdipLogo from "@assets/mdip-logo.png"
 import Image from "next/image";
 
 export default function Home() {
@@ -13,9 +14,23 @@ export default function Home() {
     // all provisory
     <div className="flex flex-col gap-y-8">
       <div>
-        <PageTitle>Medications Data Interoperability Project</PageTitle>
+        <div className="flex">
+          <div className="h-[20px]">
+            <Image
+              src={mdipLogo}
+              alt="logo"
+              className="object-contain"
+              height={40}
+            />
+          </div>
+          <PageTitle className="ml-4">
+            <div>Medications Data</div>
+            <div>Interoperability Project</div>
+          </PageTitle>
+        </div>
 
-        <div className="flex flex-col md:flex-row gap-x-8">
+
+        <div className="flex flex-col md:flex-row gap-x-8 mt-4">
           <div className="flex flex-col text-justify gap-y-2 w-full lg:w-1/2 text-sm md:text-base lg:text-lg">
             <p>
               The Medications Data Interoperability Project (MDIP) is funded project 
@@ -120,11 +135,11 @@ export default function Home() {
           className="mt-4 lg:mt-0 w-full flex flex-col text-justify items-center justify-center"
         >
           <div className="flex flex-col gap-y-4 md:flex-row md:gap-x-4">
-            <div className="flex items-center bg-blue-50 rounded-lg p-4 w-full md:w-1/2">
+            <div className="flex items-center bg-orange-100 rounded-lg p-4 w-full md:w-1/2">
               The NGI Sargasso project accelerates development of human-centric and trustworthy internet 
               solutions that embody openness, inclusivity, and sustainability.
             </div>
-            <div className="flex items-center bg-blue-50 rounded-lg p-4 w-full md:w-1/2">
+            <div className="flex items-center bg-orange-100 rounded-lg p-4 w-full md:w-1/2">
               Projects cover: Trust, Data sovereignty, Digital identity, 
               Internet architecture & renovation, Decentralized technology, 
               Interoperability & standardization and New internet technology
