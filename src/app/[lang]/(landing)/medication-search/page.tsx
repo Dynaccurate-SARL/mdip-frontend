@@ -84,8 +84,9 @@ export default function MedicationSearch() {
             </Button>
           </div>
 
+
           {fakeResponse.length > 0 ? (
-            <>
+            <div>
               {fakeResponse.map(country => {
                 const flag = flags.find(f => f.label === country.label);
                 return (
@@ -101,11 +102,11 @@ export default function MedicationSearch() {
                         className="w-auto h-auto max-w-full max-h-full object-contain"
                       />
                     }
-                    className="w-2/3"
+                    className="w-2/3 mt-2"
                   />
                 );
               })}    
-            </>
+            </div>
           ) : (
             <div className="border border-slate-300 rounded-md w-2/3">
               <div className="flex flex-col m-4 items-center justify-center">
@@ -114,6 +115,9 @@ export default function MedicationSearch() {
               </div>
             </div>
           )}
+
+
+
 
 
 
