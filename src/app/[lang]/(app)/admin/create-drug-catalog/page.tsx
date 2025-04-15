@@ -59,7 +59,7 @@ export default function CreateDrugCatalog() {
         <div className="flex flex-col gap-2">
           <div className="flex flex-col sm:flex-row gap-x-3">
             <Input
-              className="w-full sm:w-1/2"
+              className="w-full sm:w-3/4"
               helper={errors.name?.message}
               label="Name*"
               {...register("name")}
@@ -72,16 +72,6 @@ export default function CreateDrugCatalog() {
               {...register("version")}
               defaultValue={""}
             />
-            <div className="w-full sm:w-1/4 flex items-center sm:justify-center mb-3 md:mb-0">
-              <label className="flex items-center space-x-2 mt-3">
-                <input
-                  type="checkbox"
-                  className="h-5 w-5"
-                  {...register("isCentralCatalog")}
-                />
-                <span className="whitespace-nowrap ml-1">Central Catalog</span>
-              </label>
-            </div>
 
           </div>
           <SelectHookForm
@@ -111,9 +101,19 @@ export default function CreateDrugCatalog() {
             }}
             filesText=".json, .csv, .xlsx, .txt, .xml"
           />
+          <div className="w-full flex justify-center md:justify-end my-3">
+            <label className="flex items-center space-x-2">
+              <input
+                type="checkbox"
+                className="h-5 w-5"
+                {...register("isCentralCatalog")}
+              />
+              <span className="whitespace-nowrap">Central Catalog</span>
+            </label>
+          </div>
           <Button
             type="submit"
-            className="bg-indigo-700 hover:bg-indigo-700/90 text-white h-9 w-full sm:w-1/4 mt-5 ml-auto mr-0"
+            className="bg-indigo-700 hover:bg-indigo-700/90 text-white h-9 w-full sm:w-1/4 ml-auto mr-0"
             disabled={isSubmitting}
           >
             Create
