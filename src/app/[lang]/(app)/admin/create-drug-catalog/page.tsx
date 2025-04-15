@@ -10,6 +10,7 @@ import Input from "@/components/ui/label-error-input";
 import TextInput from "@/components/ui/text-input";
 import DocumentUpload from "@/components/ui/doc-upload";
 import { Button } from "@/components/ui/button";
+import { CatalogService } from "@/services/create-drug-catalog";
 
 const createZodSchema = () =>
   z.object({
