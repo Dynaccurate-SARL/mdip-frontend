@@ -27,7 +27,7 @@ export async function authApi<TJson>(
   init?: RequestInit | undefined,
   userCookiesFromServer?: ReadonlyRequestCookies
 ) {
-  const BASE_URL = 'http://sargasso.private.dynaccurate.com/api';
+  const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
   const url = `${BASE_URL}${input}`;
 
   const accessToken = userCookiesFromServer
@@ -59,26 +59,26 @@ export async function authApi<TJson>(
   return response as TypedResponse<TJson>;
 }
 
-// export async function uploadFile<TJson>(path: string, formData: FormData) {
-// const BASE_URL = 'http://sargasso.private.dynaccurate.com/api';
-// const url = `${BASE_URL}${path}`;
+export async function uploadFile<TJson>(path: string, formData: FormData) {
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+const url = `${BASE_URL}${path}`;
 
-// const accessToken = Cookies.get("x-access-token");
+const accessToken = Cookies.get("x-access-token");
 
-// return await fetch(url, {
-//     method: "POST",
-//     headers: {
-//     Authorization: `Bearer ${accessToken}`,
-//     },
-//     body: formData,
-// }) as TypedResponse<TJson>;
-// }
+return await fetch(url, {
+    method: "POST",
+    headers: {
+    Authorization: `Bearer ${accessToken}`,
+    },
+    body: formData,
+}) as TypedResponse<TJson>;
+}
 
 export async function api<TJson>(
   input: RequestInfo | URL,
   init?: RequestInit | undefined
 ) {
-  const BASE_URL = 'http://sargasso.private.dynaccurate.com/api';
+  const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
   const url = `${BASE_URL}${input}`;
 
   const headers = {
