@@ -12,6 +12,7 @@ import DocumentUpload from "@/components/ui/doc-upload";
 import { Button } from "@/components/ui/button";
 import { CatalogService } from "@/services/create-drug-catalog";
 
+
 const createZodSchema = () =>
   z.object({
     name: z.string().trim().min(1, "Required"),
@@ -19,9 +20,9 @@ const createZodSchema = () =>
       message: "Required",
     }),
     notes: z.string().optional(),
-    isCentralCatalog: z.boolean().optional(),
-    version: z.string().optional(),
-    file: z.instanceof(File, { message: "Required" }),
+    isCentralCatalog: z.boolean(),
+    version: z.string(),
+    file: z.any(), //provisory
   });
 
 type CatalogCreateFormSchema = z.infer<ReturnType<typeof createZodSchema>>;
@@ -38,6 +39,7 @@ export default function CreateDrugCatalog() {
     resolver: zodResolver(createZodSchema()),
     defaultValues: {
       isCentralCatalog: false,
+      country: undefined,
     },
   });
 
@@ -49,7 +51,21 @@ export default function CreateDrugCatalog() {
     { label: "N/A", value: "N/A" },
   ];
 
-  async function createCatalog() {}
+  async function createCatalog(formData: CatalogCreateFormSchema) {
+    //console.log(formData)
+    const result = await CatalogService.create({
+      name: formData.name,
+      version: formData.version,
+      country: formData.country.value,
+      notes: formData?.notes,
+      isCentralCatalog: formData.isCentralCatalog,
+      file: formData.file,
+    });
+    if (result.status === 201) {
+      console.log("Redirect to catalogs page"); //provisory
+    }
+    console.log(result);
+  }
 
   return (
     <div className="flex w-full justify-center">
@@ -95,7 +111,7 @@ export default function CreateDrugCatalog() {
             onChange={(uploadedFileData) => {
               setValue("file", uploadedFileData);
             }}
-            helper={errors.file?.message}
+            // helper={errors.file?.message}
             fileTypes={{
               "application/json": [".json"],
               "text/csv": [".csv"],
