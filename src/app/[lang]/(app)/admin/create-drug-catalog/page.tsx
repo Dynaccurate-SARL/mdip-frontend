@@ -52,19 +52,18 @@ export default function CreateDrugCatalog() {
   ];
 
   async function createCatalog(formData: CatalogCreateFormSchema) {
-    //console.log(formData)
-    const result = await CatalogService.create({
+    const treatFormData = {
       name: formData.name,
       version: formData.version,
       country: formData.country.value,
       notes: formData?.notes,
       isCentralCatalog: formData.isCentralCatalog,
       file: formData.file,
-    });
+    }
+    const result = await CatalogService.create(treatFormData);
     if (result.status === 201) {
       console.log("Redirect to catalogs page"); //provisory
     }
-    console.log(result);
   }
 
   return (
