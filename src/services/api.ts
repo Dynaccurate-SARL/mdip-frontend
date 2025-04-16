@@ -74,18 +74,18 @@ export async function authApi<TJson>(
 // }) as TypedResponse<TJson>;
 // }
 
-// export async function api<TJson>(
-//   input: RequestInfo | URL,
-//   init?: RequestInit | undefined
-// ) {
-//   const BASE_URL = 'http://sargasso.private.dynaccurate.com/api';
-//   const url = `${BASE_URL}${input}`;
+export async function api<TJson>(
+  input: RequestInfo | URL,
+  init?: RequestInit | undefined
+) {
+  const BASE_URL = 'http://sargasso.private.dynaccurate.com/api';
+  const url = `${BASE_URL}${input}`;
 
-//   const headers = {
-//     ...init?.headers,
-//     "Content-Type": "application/json",
-//   };
+  const headers = {
+    ...init?.headers,
+    "Content-Type": "application/json",
+  };
 
-//   const options = { ...init, headers };
-//   return (await fetch(url, options)) as TypedResponse<TJson>;
-// }
+  const options = { ...init, headers };
+  return (await fetch(url, options)) as TypedResponse<TJson>;
+}
