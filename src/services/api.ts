@@ -4,7 +4,6 @@ import { ReadonlyRequestCookies } from "next/dist/server/web/spec-extension/adap
 import { redirect } from "next/navigation";
 import { AuthenticationService } from "./auth-sessions";
 
-
 export interface TypedResponse<T> extends Response {
   json<J = T>(): Promise<J>;
 }
