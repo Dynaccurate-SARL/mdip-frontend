@@ -1,13 +1,10 @@
 "use client";
 import type React from "react";
-import { useState } from "react";
 import { useContext } from "react";
-// import { UserContext } from "@/providers/user-provider";
+import { UserContext } from "@/providers/user-provider";
 import { Button } from "@/components/ui/button";
 import Input from "../ui/label-error-input";
-import Link from "next/link";
 import Cookies from "js-cookie";
-import { Label } from "@/components/ui/label";
 import {
   Card,
   CardContent,
@@ -16,7 +13,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { LoaderCircle, LockKeyhole, User } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 import { api } from "@/services/api";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
@@ -28,6 +25,7 @@ const zodSchema = () =>
     username: z.string().min(1),
     password: z.string().min(1),
   });
+
 type SigninFormSchema = z.infer<ReturnType<typeof zodSchema>>;
 
 export default function LoginForm() {
@@ -42,11 +40,8 @@ export default function LoginForm() {
     resolver: zodResolver(zodSchema()),
   });
 
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-
   const router = useRouter();
-  // const { update } = useContext(UserContext);
+  const { update } = useContext(UserContext);
 
   async function doLogin(username: string, password: string) {
     const res = await api("/login", {
@@ -69,19 +64,19 @@ export default function LoginForm() {
     }
     setError("password", {
       type: "manual",
-      message: "Invalid credentials",
+      message: "Invalid credential",
     });
     setError("username", {
       type: "manual",
-      message: " ",
+      message: "Invalid credential",
     });
-
     return false;
   }
 
   async function handleSignIn(data: SigninFormSchema) {
     const res = await doLogin(data.username, data.password);
-    if (res) router.push("/app/patients");
+    console.log(res)
+    if (res) router.push("/admin");
   }
 
   const handleForgotPassword = () => {
