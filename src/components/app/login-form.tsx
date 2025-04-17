@@ -59,7 +59,7 @@ export default function LoginForm() {
       };
       Cookies.set("x-access-token", json.access_token);
       Cookies.set("x-refresh-token", json.refresh_token);
-      // await update(json.access_token);
+      await update(json.access_token);
       return true;
     }
     setError("password", {
