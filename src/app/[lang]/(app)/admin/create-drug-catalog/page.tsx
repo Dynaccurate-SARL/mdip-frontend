@@ -20,7 +20,7 @@ const createZodSchema = () =>
       message: "Required",
     }),
     notes: z.string().optional(),
-    isCentralCatalog: z.boolean(),
+    is_central: z.boolean(),
     version: z.string(),
     file: z.any(), //provisory
   });
@@ -38,7 +38,7 @@ export default function CreateDrugCatalog() {
     reValidateMode: "onChange",
     resolver: zodResolver(createZodSchema()),
     defaultValues: {
-      isCentralCatalog: false,
+      is_central: false,
       country: undefined,
     },
   });
@@ -57,7 +57,7 @@ export default function CreateDrugCatalog() {
       version: formData.version,
       country: formData.country.value,
       notes: formData?.notes,
-      isCentralCatalog: formData.isCentralCatalog,
+      is_central: formData.is_central,
       file: formData.file,
     }
     const result = await CatalogService.create(treatFormData);

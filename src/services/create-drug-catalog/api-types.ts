@@ -4,6 +4,6 @@ export interface CatalogCreate {
   version: string;
   country: string;
   notes: string | undefined;
-  isCentralCatalog: boolean;
-  file: string
+  is_central: boolean;
+  file: string;
 }
