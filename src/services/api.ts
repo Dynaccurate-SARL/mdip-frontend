@@ -4,7 +4,6 @@ import { ReadonlyRequestCookies } from "next/dist/server/web/spec-extension/adap
 import { redirect } from "next/navigation";
 import { AuthenticationService } from "./auth-sessions";
 
-
 // export interface ErrorDetailResponse {
 //   detail: string
 // }
@@ -59,19 +58,64 @@ export async function authApi<TJson>(
   return response as TypedResponse<TJson>;
 }
 
-export async function uploadFile<TJson>(path: string, formData: FormData) {
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
-const url = `${BASE_URL}${path}`;
+export async function uploadFormData<TJson>(
+  path: string,
+  formData: FormData,
+  userCookiesFromServer?: ReadonlyRequestCookies
+): Promise<TypedResponse<TJson>> {
 
-const accessToken = Cookies.get("x-access-token");
+  const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+  const url = `${BASE_URL}${path}`;
 
-return await fetch(url, {
+  const accessToken = userCookiesFromServer
+    ? userCookiesFromServer.get("x-access-token")?.value
+    : Cookies.get("x-access-token");
+
+  let response = await fetch(url, {
     method: "POST",
     headers: {
-    Authorization: `Bearer ${accessToken}`,
+      Authorization: `Bearer ${accessToken}`,
     },
     body: formData,
-}) as TypedResponse<TJson>;
+  });
+
+  // (client-side)
+  if (response.status === 401 && !userCookiesFromServer) {
+    const refreshedAT = await AuthenticationService.refreshAccessToken();
+    if (refreshedAT) {
+      response = await fetch(url, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${refreshedAT}`,
+        },
+        body: formData,
+      });
+    } else {
+      console.log("Failed to refresh token - client");
+      // pushRoute("/logout"); 
+      throw new Error("Failed to refresh token");
+    }
+  }
+
+  // (server-side)
+  if (response.status === 401 && userCookiesFromServer) {
+    const refreshToken = userCookiesFromServer.get("x-refresh-token")?.value;
+    if (refreshToken) {
+      const newAccessToken = await AuthenticationService.getNewAccessTokenOnServer(refreshToken);
+      response = await fetch(url, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${newAccessToken}`,
+        },
+        body: formData,
+      });
+      // if (response.status === 401) redirect("/logout"); 
+    } else {
+      console.log("Failed to refresh token - server");
+      // redirect("/logout");
+    }
+  }
+  return response as TypedResponse<TJson>;
 }
 
 export async function api<TJson>(
