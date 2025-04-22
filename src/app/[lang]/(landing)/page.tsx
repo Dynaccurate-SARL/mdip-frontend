@@ -6,8 +6,13 @@ import provisoryImage1 from "@assets/provisoryImage1.png"
 import provisoryImage2 from "@assets/provisoryImage2.png"
 import provisoryImage3 from "@assets/provisoryImage3.png"
 import provisoryImage4 from "@assets/provisoryImage4.png"
-import mdipLogo from "@assets/mdip-logo.png"
 import Image from "next/image";
+import logoSargasso from "@assets/logo-sargasso.png"
+import logoPillCheck from "@assets/logo-pillcheck.svg"
+import logoDynaccurate from "@assets/logo-dynaccurate.png"
+import logoSargassoSmall from "@assets/logo-sargasso-small.png"
+import logoPillCheckSmall from "@assets/logo-pillcheck-small.svg"
+import logoDynaccurateSmall from "@assets/logo-dynaccurate-small.png"
 
 export default function Home() {
   return (
@@ -15,18 +20,7 @@ export default function Home() {
     <div className="flex flex-col gap-y-8 items-center">
       <div>
         <div className="flex">
-          <div className="h-[20px]">
-            <Image
-              src={mdipLogo}
-              alt="logo"
-              className="object-contain"
-              height={40}
-            />
-          </div>
-          <PageTitle className="ml-4">
-            <div>Medications Data</div>
-            <div>Interoperability Project</div>
-          </PageTitle>
+
         </div>
 
 
@@ -55,7 +49,35 @@ export default function Home() {
         </div>
       </div>
 
-      <div>
+      <div className="flex flex-col items-center w-full">
+        <PageTitle>Our Innovators</PageTitle>
+        <div className="flex p-4 gap-x-4">
+          <Image
+            src={logoDynaccurate}
+            alt="Dynaccurate Logo"
+            width={280}
+            className="object-contain h-8 hidden sm:block"
+            priority
+          />
+          <Image
+            src={logoPillCheck}
+            alt="Pillcheck Logo"
+            width={280}
+            className="object-contain h-8 hidden sm:block"
+            priority
+          />
+          <Image
+            src={logoSargasso}
+            alt="Sargasso Logo"
+            width={280}
+            className="object-contain h-8 hidden sm:block"
+            priority
+          />
+        </div>
+
+      </div>
+
+      <div className="flex flex-col items-center">
         <PageTitle>Our objectives</PageTitle>
         
         <div className="flex flex-wrap gap-x-12 md:flex-nowrap">
