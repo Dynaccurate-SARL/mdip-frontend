@@ -47,7 +47,6 @@ export default function UploadMappings() {
   //provisory
 
   async function uploadMapping() {
-    console.log('')
     // service will be added when there is a route
   }
 

@@ -45,7 +45,7 @@ export default function CreateDrugCatalog() {
   ]
 
   async function createCatalog() {
-    console.log('')
+    
   }
 
     return (

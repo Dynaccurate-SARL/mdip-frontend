@@ -91,7 +91,6 @@ export async function uploadFormData<TJson>(
         body: formData,
       });
     } else {
-      console.log("Failed to refresh token - client");
       // pushRoute("/logout"); 
       throw new Error("Failed to refresh token");
     }
@@ -111,7 +110,6 @@ export async function uploadFormData<TJson>(
       });
       // if (response.status === 401) redirect("/logout"); 
     } else {
-      console.log("Failed to refresh token - server");
       // redirect("/logout");
     }
   }

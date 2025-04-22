@@ -64,25 +64,19 @@ export default function LoginForm() {
     }
     setError("password", {
       type: "manual",
-      message: "Invalid credential",
+      message: "Invalid credentials",
     });
     setError("username", {
       type: "manual",
-      message: "Invalid credential",
+      message: "",
     });
     return false;
   }
 
   async function handleSignIn(data: SigninFormSchema) {
     const res = await doLogin(data.username, data.password);
-    console.log(res)
     if (res) router.push("/admin");
   }
-
-  const handleForgotPassword = () => {
-    // Handle forgot password logic here
-    console.log("Forgot password clicked");
-  };
 
   return (
     <Card className="w-full max-w-md mx-auto shadow-lg ">
@@ -105,7 +99,7 @@ export default function LoginForm() {
           type="username"
           autoComplete="username"
           helper={errors.username?.message}
-          label="E-mail or username"
+          label="E-mail"
           {...register("username", {
             onChange: () => clearErrors(),
           })}
@@ -136,13 +130,6 @@ export default function LoginForm() {
       </form>
       </CardContent>
       <CardFooter className="flex flex-col gap-3 px-4 sm:px-6 pb-6">
-        <button
-          type="button"
-          onClick={handleForgotPassword}
-          className="text-xs sm:text-sm text-indigo-700 hover:underline self-center touch-manipulation"
-        >
-          Forgot Password?
-        </button>
       </CardFooter>
     </Card>
   );
