@@ -12,7 +12,7 @@ import Image from "next/image";
 export default function Home() {
   return (
     // all provisory
-    <div className="flex flex-col gap-y-8">
+    <div className="flex flex-col gap-y-8 items-center">
       <div>
         <div className="flex">
           <div className="h-[20px]">
@@ -59,7 +59,7 @@ export default function Home() {
         <PageTitle>Our objectives</PageTitle>
         
         <div className="flex flex-wrap gap-x-12 md:flex-nowrap">
-          <BasicCard className="min-w-[225x] mt-4 md:mt-0">
+          <BasicCard className="min-w-[225px] mt-4 md:mt-0">
             <Image
               src={provisoryImage1}
               height={100}
@@ -118,9 +118,13 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="lg:flex lg:gap-x-4">
+      <div className="w-full md:w-2/3">
         <ContactUs />
-        <div className="bg-white rounded-lg w-full lg:w-1/2 mt-4 lg:mt-0 p-4 border">
+      </div>
+
+      <div className="lg:flex lg:gap-x-4">
+
+        <div className="bg-white rounded-lg w-full mt-4 lg:mt-0 p-4 border">
           <PageTitle>Catch up on our latest posts</PageTitle>
             <div className="w-full overflow-x-auto bg-red-300">
               <Image
