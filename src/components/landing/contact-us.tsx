@@ -36,7 +36,7 @@ export default function ContactUs() {
   }
 
   return (
-      <>
+      <div className="w-full md:w-2/3">
         <form onSubmit={handleSubmit(contactUs)} className="bg-white rounded-lg p-4 border">
           <PageTitle>Contact Us</PageTitle>
           <div className="flex flex-col">
@@ -65,7 +65,7 @@ export default function ContactUs() {
             />
             <Button
               type="submit"
-              className="bg-indigo-700 hover:bg-indigo-700/90 text-white h-9 w-full sm:w-1/4 mt-5 ml-auto mr-0"
+              className="bg-sky-500 hover:bg-sky-700/90 text-white h-9 w-full sm:w-1/4 mt-5 ml-auto mr-0"
               disabled={isSubmitting}
             >
               Submit
@@ -73,6 +73,6 @@ export default function ContactUs() {
           </div>
 
         </form>
-      </>
+      </div>
   )
 }

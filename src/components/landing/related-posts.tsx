@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Heart, ChevronLeft, ChevronRight } from "lucide-react"
 import Link from "next/link"
 import { useRef } from "react"
+import { PageTitle } from "../ui/custom-texts"
 
 interface RelatedPost {
   id: number
@@ -38,7 +39,7 @@ export default function RelatedPosts({ posts }: { posts: RelatedPost[] }) {
   return (
     <div className="mb-12">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl font-bold">Related Posts</h2>
+        <PageTitle>Catch up on our latest posts</PageTitle>
         <div className="flex gap-2">
           <Button
             variant="outline"

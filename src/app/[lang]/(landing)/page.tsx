@@ -56,73 +56,56 @@ const relatedPosts = [
 export default function Home() {
   return (
     // all provisory
-    <div className="flex flex-col gap-y-8">
-      <div className="flex justify-center w-full">
-        <div className="w-3/6">
-          <RelatedPosts posts={relatedPosts} />
-        </div>
-      </div>
+    <div className="flex flex-col items-center gap-y-8">
 
-      <div>
-        <div className="flex">
-
-        </div>
-
-        <div className="flex flex-col md:flex-row gap-x-8 mt-4">
-          <div className="flex flex-col text-justify gap-y-2 w-full lg:w-1/2 text-sm md:text-base lg:text-lg">
-            <p>
-              The Medications Data Interoperability Project (MDIP) is funded
-              project conducted by Dynaccurate and Pillcheck to create a large
-              scale database of linked medications sourced from the EU, Canada,
-              UK and USA which will flag medications associated with potential
-              pharmacogenomic impacts.
-            </p>
-            <p>
-              Our project began in January 2025 and we are already gathering
-              medications data from across the target countries in the EU, UK,
-              USA and Canada. Behind the scenes we are building up our
-              medications database, which will be released here in a
-              user-friendly, searchable website. For now, while we build our
-              technology, we will be posting updates here for all stakeholders.
-              We will also be expanding this website, so feel free to check back
-              here regularly.
-            </p>
-          </div>
-          <Image
-            src={pharmacy}
-            alt="pharmacy"
-            className="object-contain mt-2 w-full lg:w-1/2 hidden lg:block"
-          />
-          {/* improve classname */}
-        </div>
+      <div className="flex flex-col items-center justify-center w-full bg-sky-500 h-[200px]">
+        <h1>Try our Medication Search</h1>
       </div>
 
       <div className="flex flex-col items-center w-full">
-        <PageTitle>Our Innovators</PageTitle>
-        <div className="flex p-4 gap-x-4">
+        {/* <PageTitle>Our Innovators</PageTitle> */}
+        <div className="flex flex-col md:flex-row gap-y-4 md:gap-y-0 px-14 gap-x-4">
           <Image
             src={logoDynaccurate}
             alt="Dynaccurate Logo"
             width={280}
-            className="object-contain h-8 hidden sm:block"
+            className="object-contain h-[70px]"
             priority
           />
           <Image
             src={logoPillCheck}
             alt="Pillcheck Logo"
-            width={280}
-            className="object-contain h-8 hidden sm:block"
-            priority
+            className="object-contain h-[70px]"
           />
           <Image
             src={logoSargasso}
             alt="Sargasso Logo"
             width={280}
-            className="object-contain h-8 hidden sm:block"
+            className="object-contain h-[70px]"
             priority
           />
         </div>
 
+      </div>
+
+      <div className="flex flex-col w-full text-justify gap-y-2">
+          <p>
+            The Medications Data Interoperability Project (MDIP) is funded
+            project conducted by Dynaccurate and Pillcheck to create a large
+            scale database of linked medications sourced from the EU, Canada,
+            UK and USA which will flag medications associated with potential
+            pharmacogenomic impacts.
+          </p>
+          <p>
+            Our project began in January 2025 and we are already gathering
+            medications data from across the target countries in the EU, UK,
+            USA and Canada. Behind the scenes we are building up our
+            medications database, which will be released here in a
+            user-friendly, searchable website. For now, while we build our
+            technology, we will be posting updates here for all stakeholders.
+            We will also be expanding this website, so feel free to check back
+            here regularly.
+          </p>
       </div>
 
       <div className="flex flex-col items-center">
@@ -183,17 +166,11 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="w-full md:w-2/3">
-        <ContactUs />
-      </div>
+      <ContactUs />
 
-      <div className="lg:flex lg:gap-x-4">
-
-        <div className="bg-white rounded-lg w-full mt-4 lg:mt-0 p-4 border">
-          <PageTitle>Catch up on our latest posts</PageTitle>
-          <div className="w-full overflow-x-auto bg-red-300">
-            <Image src={provisoryImage4} alt="" />
-          </div>
+      <div className="flex justify-center w-full">
+        <div className="w-[80%]">
+          <RelatedPosts posts={relatedPosts} />
         </div>
       </div>
 

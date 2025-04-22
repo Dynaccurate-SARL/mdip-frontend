@@ -1,6 +1,6 @@
 "use client"
 import mdipLogo from "@assets/mdip-logo.png"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { Menu } from "lucide-react"
@@ -30,23 +30,24 @@ export default function FixedHeader() {
     { href: "/login", label: "Admin Area", isButton: true },
   ];
 
-  const menuItemStyle = "text-sm font-medium text-gray-700 hover:text-indigo-700"
-  const buttonItemStyle = "bg-indigo-700 hover:bg-indigo-700/90 text-white"
+  const menuItemStyle = "text-sm font-semibold text-sky-700 hover:text-sky-100"
+  const buttonItemStyle = "bg-sky-500 hover:bg-sky-700/90 text-white"
+
 
   return (
     // all provisory
     <header
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white"
     >
-      <div className="max-w-[95vw] md:max-w-[90vw] lg:max-w-[90vw] mx-auto flex items-center justify-between h-16 px-4">
-        <div className="flex h-16 items-center justify-start">
+      <div className="max-w-[95vw] md:max-w-[90vw] lg:max-w-[90vw] mx-auto flex items-center justify-between h-22 px-4">
+        <div className="flex h-22 items-center justify-start">
             <Image
               src={mdipLogo}
               alt="logo"
               className="object-contain h-[80%] w-auto"
             />
 
-          <PageTitle className="ml-4">
+          <PageTitle className="ml-4 text-sky-500">
             Medications Data Interoperability Project
           </PageTitle>
         </div>
@@ -90,7 +91,7 @@ export default function FixedHeader() {
           </SheetContent>
         </Sheet>
       </div>
-      <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-indigo-700 to-cyan-700"></div>
+      <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-sky-500 to-sky-700"></div>
     </header>
   )
 }
