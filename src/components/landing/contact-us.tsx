@@ -37,7 +37,7 @@ export default function ContactUs() {
 
   return (
       <>
-        <form onSubmit={handleSubmit(contactUs)} className="bg-white rounded-lg w-full lg:w-1/2 p-4 border">
+        <form onSubmit={handleSubmit(contactUs)} className="bg-white rounded-lg p-4 border">
           <PageTitle>Contact Us</PageTitle>
           <div className="flex flex-col">
             <Input

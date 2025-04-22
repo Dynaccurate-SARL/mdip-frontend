@@ -107,8 +107,12 @@ export default function Home() {
         <PageTitle>Our objectives</PageTitle>
 
         <div className="flex flex-wrap gap-x-12 md:flex-nowrap">
-          <BasicCard className="min-w-[225x] mt-4 md:mt-0">
-            <Image src={provisoryImage1} height={100} alt="" />
+          <BasicCard className="min-w-[225px] mt-4 md:mt-0">
+            <Image
+              src={provisoryImage1}
+              height={100}
+              alt=""
+            />
             <div className="font-bold">
               Using AI for Interoperability and Blockchain to combine open
               source medications data into a user-friendly database.
@@ -157,9 +161,13 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="lg:flex lg:gap-x-4">
+      <div className="w-full md:w-2/3">
         <ContactUs />
-        <div className="bg-white rounded-lg w-full lg:w-1/2 mt-4 lg:mt-0 p-4 border">
+      </div>
+
+      <div className="lg:flex lg:gap-x-4">
+
+        <div className="bg-white rounded-lg w-full mt-4 lg:mt-0 p-4 border">
           <PageTitle>Catch up on our latest posts</PageTitle>
           <div className="w-full overflow-x-auto bg-red-300">
             <Image src={provisoryImage4} alt="" />
