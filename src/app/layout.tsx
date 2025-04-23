@@ -5,12 +5,6 @@ import { cookies } from "next/headers";
 import { Locale } from "@/locale/i18n-config";
 import getDictionary from "@/locale/dictionary";
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-montserrat",
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
 
 async function getLocaleCookie() {
   const cookieStore = await cookies();
@@ -28,7 +22,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
-      <body className={`${montserrat.variable} antialiased bg-neutral-200`}>
+      <body className="antialiased bg-gradient-to-b from-sky-100 to-sky-200">
         <ProvidersWrapper dictionary={dictionary}>{children}</ProvidersWrapper>
       </body>
     </html>
