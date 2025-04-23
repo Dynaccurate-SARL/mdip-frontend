@@ -59,21 +59,37 @@ export default function Home() {
     // all provisory
     <div className="flex flex-col items-center gap-y-8">
 
-<div className="relative w-full"> {/* Container relativo */}
-      <Image
-        src={banner}
-        alt="Banner"
-        className="w-full h-auto object-cover"
-      />
-      
-      {/* Texto sobreposto */}
-      <h1 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 
-                     text-white font-bold text-2xl md:text-4xl text-center 
-                     font-montserrat w-full px-4
-                     drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]">
-        Search for medications
-      </h1>
-    </div>
+<div className="relative w-full">
+  <Image
+    src={banner}
+    alt="Banner"
+    className="w-full h-auto object-cover"
+    priority
+  />
+  
+  {/* Left-aligned text content with two paragraphs */}
+  <div className="absolute top-1/4 left-8 max-w-md text-white space-y-4">
+    <p className="text-md drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula.
+    </p>
+    <p className="text-md drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
+      Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor. Ut in nulla enim. Phasellus molestie magna non est bibendum.
+    </p>
+  </div>
+
+  {/* Button-style search on the right */}
+  <div className="absolute top-1/2 right-18 transform -translate-y-1/2">
+    <button className="bg-white/90 hover:bg-white transition-colors duration-300 
+                      text-blue-800 font-bold py-3 px-6 rounded-full
+                      text-lg md:text-xl shadow-lg
+                      flex items-center gap-2">
+      Search for medications
+      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+        <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
+      </svg>
+    </button>
+  </div>
+</div>
 
       <div className="flex flex-col items-center gap-y-8 pb-4 px-6">
         <div className="flex flex-col items-center w-full">
