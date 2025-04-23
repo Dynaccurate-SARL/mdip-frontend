@@ -47,8 +47,9 @@ export default function FixedHeader() {
               className="object-contain h-[80%] w-auto"
             />
 
-          <PageTitle className="ml-4 text-sky-500">
-            Medications Data Interoperability Project
+          <PageTitle className="ml-4 mt-3 text-sky-500 drop-shadow-[0_2px_2px_rgba(0,0,0,0.15)]">
+            <div>Medications Data</div>
+            <div>Interoperability Project</div>
           </PageTitle>
         </div>
 
@@ -91,7 +92,7 @@ export default function FixedHeader() {
           </SheetContent>
         </Sheet>
       </div>
-      <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-sky-500 to-sky-700"></div>
+      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-sky-500"></div>
     </header>
   )
 }

@@ -13,6 +13,7 @@ import logoDynaccurate from "@assets/logo-dynaccurate.png"
 import logoSargassoSmall from "@assets/logo-sargasso-small.png"
 import logoPillCheckSmall from "@assets/logo-pillcheck-small.svg"
 import logoDynaccurateSmall from "@assets/logo-dynaccurate-small.png"
+import banner from "@assets/banner.png"
 import RelatedPosts from "@/components/landing/related-posts";
 
 const relatedPosts = [
@@ -58,136 +59,150 @@ export default function Home() {
     // all provisory
     <div className="flex flex-col items-center gap-y-8">
 
-      <div className="flex flex-col items-center justify-center w-full bg-sky-500 h-[200px]">
-        <h1>Try our Medication Search</h1>
-      </div>
+<div className="relative w-full"> {/* Container relativo */}
+      <Image
+        src={banner}
+        alt="Banner"
+        className="w-full h-auto object-cover"
+      />
+      
+      {/* Texto sobreposto */}
+      <h1 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 
+                     text-white font-bold text-2xl md:text-4xl text-center 
+                     font-montserrat w-full px-4
+                     drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]">
+        Search for medications
+      </h1>
+    </div>
 
-      <div className="flex flex-col items-center w-full">
-        {/* <PageTitle>Our Innovators</PageTitle> */}
-        <div className="flex flex-col md:flex-row gap-y-4 md:gap-y-0 px-14 gap-x-4">
-          <Image
-            src={logoDynaccurate}
-            alt="Dynaccurate Logo"
-            width={280}
-            className="object-contain h-[70px]"
-            priority
-          />
-          <Image
-            src={logoPillCheck}
-            alt="Pillcheck Logo"
-            className="object-contain h-[70px]"
-          />
-          <Image
-            src={logoSargasso}
-            alt="Sargasso Logo"
-            width={280}
-            className="object-contain h-[70px]"
-            priority
-          />
-        </div>
-
-      </div>
-
-      <div className="flex flex-col w-full text-justify gap-y-2">
-          <p>
-            The Medications Data Interoperability Project (MDIP) is funded
-            project conducted by Dynaccurate and Pillcheck to create a large
-            scale database of linked medications sourced from the EU, Canada,
-            UK and USA which will flag medications associated with potential
-            pharmacogenomic impacts.
-          </p>
-          <p>
-            Our project began in January 2025 and we are already gathering
-            medications data from across the target countries in the EU, UK,
-            USA and Canada. Behind the scenes we are building up our
-            medications database, which will be released here in a
-            user-friendly, searchable website. For now, while we build our
-            technology, we will be posting updates here for all stakeholders.
-            We will also be expanding this website, so feel free to check back
-            here regularly.
-          </p>
-      </div>
-
-      <div className="flex flex-col items-center">
-        <PageTitle>Our objectives</PageTitle>
-
-        <div className="flex flex-wrap gap-x-12 md:flex-nowrap">
-          <BasicCard className="min-w-[225px] mt-4 md:mt-0">
+      <div className="flex flex-col items-center gap-y-8 pb-4 px-6">
+        <div className="flex flex-col items-center w-full">
+          {/* <PageTitle>Our Innovators</PageTitle> */}
+          <div className="flex flex-col md:flex-row gap-y-4 md:gap-y-0 px-14 gap-x-4">
             <Image
-              src={provisoryImage1}
-              height={100}
-              alt=""
+              src={logoDynaccurate}
+              alt="Dynaccurate Logo"
+              width={320}
+              className="object-contain h-[70px]"
             />
-            <div className="font-bold">
-              Using AI for Interoperability and Blockchain to combine open
-              source medications data into a user-friendly database.
-            </div>
-            <div className="text-justify">
-              We will be using AI technologies to achieve Semantic
-              Interoperability between different medications datasets published
-              or provided by public authorities, such as regulators, terminology
-              severs, medicines agencies or pharma industry bodies. For each
-              individual source, we will write the source to the Blockchain as a
-              demonstration of how to ensure provenance.
-            </div>
-          </BasicCard>
+            <Image
+              src={logoPillCheck}
+              alt="Pillcheck Logo"
+              className="object-contain h-[70px]"
+            />
+            <Image
+              src={logoSargasso}
+              alt="Sargasso Logo"
+              width={280}
+              className="object-contain h-[70px]"
+            />
+          </div>
 
-          <BasicCard className="min-w-[225x] mt-4 md:mt-0">
-            <Image src={provisoryImage2} height={100} alt="" />
-            <div className="font-bold">
-              Using AI for Interoperability and Blockchain to combine open
-              source medications data into a user-friendly database.
-            </div>
-            <div className="text-justify">
-              We will be using AI technologies to achieve Semantic
-              Interoperability between different medications datasets published
-              or provided by public authorities, such as regulators, terminology
-              severs, medicines agencies or pharma industry bodies. For each
-              individual source, we will write the source to the Blockchain as a
-              demonstration of how to ensure provenance.
-            </div>
-          </BasicCard>
-
-          <BasicCard className="min-w-[225x] mt-4 md:mt-0">
-            <Image src={provisoryImage3} height={100} alt="" />
-            <div className="font-bold">
-              Using AI for Interoperability and Blockchain to combine open
-              source medications data into a user-friendly database.
-            </div>
-            <div className="text-justify">
-              We will be using AI technologies to achieve Semantic
-              Interoperability between different medications datasets published
-              or provided by public authorities, such as regulators, terminology
-              severs, medicines agencies or pharma industry bodies. For each
-              individual source, we will write the source to the Blockchain as a
-              demonstration of how to ensure provenance.
-            </div>
-          </BasicCard>
         </div>
+
+        <div className="flex flex-col w-full text-justify gap-y-2">
+            <p>
+              The Medications Data Interoperability Project (MDIP) is funded
+              project conducted by Dynaccurate and Pillcheck to create a large
+              scale database of linked medications sourced from the EU, Canada,
+              UK and USA which will flag medications associated with potential
+              pharmacogenomic impacts.
+            </p>
+            <p>
+              Our project began in January 2025 and we are already gathering
+              medications data from across the target countries in the EU, UK,
+              USA and Canada. Behind the scenes we are building up our
+              medications database, which will be released here in a
+              user-friendly, searchable website. For now, while we build our
+              technology, we will be posting updates here for all stakeholders.
+              We will also be expanding this website, so feel free to check back
+              here regularly.
+            </p>
+        </div>
+
+        <div className="flex flex-col items-center">
+          <PageTitle>Our objectives</PageTitle>
+
+          <div className="flex flex-wrap gap-x-12 md:flex-nowrap">
+            <BasicCard className="min-w-[225px] mt-4 md:mt-0">
+              <Image
+                src={provisoryImage1}
+                height={100}
+                alt=""
+              />
+              <div className="font-bold">
+                Using AI for Interoperability and Blockchain to combine open
+                source medications data into a user-friendly database.
+              </div>
+              <div className="text-justify">
+                We will be using AI technologies to achieve Semantic
+                Interoperability between different medications datasets published
+                or provided by public authorities, such as regulators, terminology
+                severs, medicines agencies or pharma industry bodies. For each
+                individual source, we will write the source to the Blockchain as a
+                demonstration of how to ensure provenance.
+              </div>
+            </BasicCard>
+
+            <BasicCard className="min-w-[225x] mt-4 md:mt-0">
+              <Image src={provisoryImage2} height={100} alt="" />
+              <div className="font-bold">
+                Using AI for Interoperability and Blockchain to combine open
+                source medications data into a user-friendly database.
+              </div>
+              <div className="text-justify">
+                We will be using AI technologies to achieve Semantic
+                Interoperability between different medications datasets published
+                or provided by public authorities, such as regulators, terminology
+                severs, medicines agencies or pharma industry bodies. For each
+                individual source, we will write the source to the Blockchain as a
+                demonstration of how to ensure provenance.
+              </div>
+            </BasicCard>
+
+            <BasicCard className="min-w-[225x] mt-4 md:mt-0">
+              <Image src={provisoryImage3} height={100} alt="" />
+              <div className="font-bold">
+                Using AI for Interoperability and Blockchain to combine open
+                source medications data into a user-friendly database.
+              </div>
+              <div className="text-justify">
+                We will be using AI technologies to achieve Semantic
+                Interoperability between different medications datasets published
+                or provided by public authorities, such as regulators, terminology
+                severs, medicines agencies or pharma industry bodies. For each
+                individual source, we will write the source to the Blockchain as a
+                demonstration of how to ensure provenance.
+              </div>
+            </BasicCard>
+          </div>
+        </div>
+
+        <ContactUs />
+
+        <div className="w-full py-4">
+          <div className="mx-auto w-full max-w-[1200px] px-4"> 
+            <RelatedPosts posts={relatedPosts} />
+          </div>
+        </div>
+
+        <BasicCard className="mt-4 lg:mt-0 w-full flex flex-col text-justify items-center justify-center">
+          <div className="flex flex-col gap-y-4 md:flex-row md:gap-x-4">
+            <div className="flex items-center bg-orange-100 rounded-lg p-4 w-full md:w-1/2">
+              The NGI Sargasso project accelerates development of human-centric
+              and trustworthy internet solutions that embody openness,
+              inclusivity, and sustainability.
+            </div>
+            <div className="flex items-center bg-orange-100 rounded-lg p-4 w-full md:w-1/2">
+              Projects cover: Trust, Data sovereignty, Digital identity, Internet
+              architecture & renovation, Decentralized technology,
+              Interoperability & standardization and New internet technology
+            </div>
+          </div>
+        </BasicCard>
       </div>
 
-      <ContactUs />
 
-      <div className="flex justify-center w-full">
-        <div className="w-[80%]">
-          <RelatedPosts posts={relatedPosts} />
-        </div>
-      </div>
-
-      <BasicCard className="mt-4 lg:mt-0 w-full flex flex-col text-justify items-center justify-center">
-        <div className="flex flex-col gap-y-4 md:flex-row md:gap-x-4">
-          <div className="flex items-center bg-orange-100 rounded-lg p-4 w-full md:w-1/2">
-            The NGI Sargasso project accelerates development of human-centric
-            and trustworthy internet solutions that embody openness,
-            inclusivity, and sustainability.
-          </div>
-          <div className="flex items-center bg-orange-100 rounded-lg p-4 w-full md:w-1/2">
-            Projects cover: Trust, Data sovereignty, Digital identity, Internet
-            architecture & renovation, Decentralized technology,
-            Interoperability & standardization and New internet technology
-          </div>
-        </div>
-      </BasicCard>
     </div>
   );
 }
