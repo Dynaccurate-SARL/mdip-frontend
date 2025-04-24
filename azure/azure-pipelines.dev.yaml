@@ -27,7 +27,7 @@ stages:
               containerRegistry: "$(dockerRegistryServiceConnection)"
               repository: "$(imageRepository)"
               command: "buildAndPush"
-              Dockerfile: "$(Build.SourcesDirectory)/docker/dockerfile.dev"
+              Dockerfile: "$(Build.SourcesDirectory)/docker/dockerfile"
               buildContext: "$(Build.SourcesDirectory)"
               tags: |
                 $(tag)

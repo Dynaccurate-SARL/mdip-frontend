@@ -4,3 +4,15 @@ import { twMerge } from "tailwind-merge"
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function clog(...inputs: any[]) {
+  const date = new Date()
+  const time = date.toLocaleTimeString("en-US", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  })
+  // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+  process.env.NODE_ENV !== "production" && console.log(`[${time}] `, ...inputs);
+}
