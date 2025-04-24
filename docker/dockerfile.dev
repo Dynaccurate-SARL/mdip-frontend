@@ -30,7 +30,7 @@ COPY . .
 # ENV NEXT_TELEMETRY_DISABLED=1
 
 # BASE URL to backend
-ENV NEXT_PUBLIC_BASE_URL http://sargasso.private.dynaccurate.com/api
+ENV NEXT_PUBLIC_BASE_URL /api
 
 RUN \
   if [ -f yarn.lock ]; then yarn run build; \
@@ -46,8 +46,6 @@ WORKDIR /app
 ENV NODE_ENV=production
 # Uncomment the following line in case you want to disable telemetry during runtime.
 ENV NEXT_TELEMETRY_DISABLED=1
-
-RUN printf 'echo "10.224.0.42 sargasso.private.dynaccurate.com" | tee -a /etc/hosts \nnode server.js' >> ./run.sh
 
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
@@ -68,4 +66,4 @@ ENV PORT=3000
 # server.js is created by next build from the standalone output
 # https://nextjs.org/docs/pages/api-reference/config/next-config-js/output
 ENV HOSTNAME="0.0.0.0"
-CMD ["/bin/sh", "run.sh"]
+CMD ["/bin/sh", "node server.js"]

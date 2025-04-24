@@ -1,10 +1,12 @@
 "use client";
-import type React from "react";
-import { useContext } from "react";
-import { UserContext } from "@/providers/user-provider";
-import { Button } from "@/components/ui/button";
-import Input from "../ui/label-error-input";
+
+import { useRouter } from "next/navigation";
+import { Lock, Mail } from "lucide-react";
+import { useForm } from "react-hook-form";
 import Cookies from "js-cookie";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -13,35 +15,42 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { LoaderCircle } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { useContext, useState } from "react";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { UserContext } from "@/providers/user-provider";
 import { api } from "@/services/api";
-import { z } from "zod";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 
-const zodSchema = () =>
-  z.object({
-    username: z.string().min(1),
-    password: z.string().min(1),
-  });
+// Form validation schema
+const formSchema = z.object({
+  email: z.string().email({ message: "Please enter a valid email address" }),
+  password: z
+    .string()
+    .min(6, { message: "Password must be at least 6 characters" }),
+});
 
-type SigninFormSchema = z.infer<ReturnType<typeof zodSchema>>;
+type FormValues = z.infer<typeof formSchema>;
 
 export default function LoginForm() {
-  const {
-    register,
-    handleSubmit,
-    setError,
-    clearErrors,
-    formState: { errors, isSubmitting },
-  } = useForm<SigninFormSchema>({
-    reValidateMode: "onChange",
-    resolver: zodResolver(zodSchema()),
-  });
-
-  const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
   const { update } = useContext(UserContext);
+  const router = useRouter();
+
+  // Initialize React Hook Form
+  const form = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  });
 
   async function doLogin(username: string, password: string) {
     const res = await api("/login", {
@@ -62,75 +71,98 @@ export default function LoginForm() {
       await update(json.access_token);
       return true;
     }
-    setError("password", {
+    form.setError("password", {
       type: "manual",
       message: "Invalid credentials",
     });
-    setError("username", {
+    form.setError("email", {
       type: "manual",
       message: "",
     });
     return false;
   }
 
-  async function handleSignIn(data: SigninFormSchema) {
-    const res = await doLogin(data.username, data.password);
+  async function onSubmit(data: FormValues) {
+    setIsLoading(true);
+    const res = await doLogin(data.email, data.password);
     if (res) router.push("/admin");
+    setIsLoading(false);
   }
 
   return (
-    <Card className="w-full max-w-md mx-auto shadow-lg ">
-      <CardHeader className="space-y-1 px-4 sm:px-6">
-        <CardTitle className="text-xl sm:text-2xl font-bold text-center text-indigo-700">
-          Login
-        </CardTitle>
-        <CardDescription className="text-center text-sm sm:text-base">
-          Enter your credentials to access the admin panel
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="px-4 sm:px-6">
+    <div className="w-full max-w-md">
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <Card>
+            <CardHeader className="space-y-1">
+              <CardTitle className="text-2xl font-bold text-center">
+                Sign In
+              </CardTitle>
+              <CardDescription className="text-center">
+                Sign in to access the platform
+              </CardDescription>
+            </CardHeader>
 
-      <form
-        action="#"
-        onSubmit={handleSubmit(handleSignIn)}
-      >
-        <Input
-          className="w-full"
-          type="username"
-          autoComplete="username"
-          helper={errors.username?.message}
-          label="E-mail"
-          {...register("username", {
-            onChange: () => clearErrors(),
-          })}
-        />
+            <CardContent className="space-y-4">
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Email</FormLabel>
+                    <div className="relative">
+                      <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                      <FormControl>
+                        <Input
+                          placeholder="your@email.com"
+                          className="pl-10"
+                          autoComplete="off"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </div>
+                  </FormItem>
+                )}
+              />
 
-        <Input
-          className="w-full"
-          type="password"
-          autoComplete="password"
-          helper={errors.password?.message}
-          label="Password"
-          {...register("password", {
-            onChange: () => clearErrors(),
-          })}
-        />
-
-        <Button
-          type="submit"
-          className={`w-full ${isSubmitting && "opacity-50"} bg-indigo-700 hover:bg-indigo-700/90 text-white mt-4`}
-        >
-          <div className="flex gap-2">
-            <p>Login</p>
-            <div>
-              {isSubmitting && <LoaderCircle className="animate-spin" />}
-            </div>
-          </div>
-        </Button>
-      </form>
-      </CardContent>
-      <CardFooter className="flex flex-col gap-3 px-4 sm:px-6 pb-6">
-      </CardFooter>
-    </Card>
+              <div className="space-y-2">
+                <FormField
+                  control={form.control}
+                  name="password"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Password</FormLabel>
+                      <div className="relative">
+                        <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                        <FormControl>
+                          <Input
+                            type="password"
+                            className="pl-10 pr-10"
+                            autoComplete="off"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </div>
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </CardContent>
+            <CardFooter className="flex flex-col">
+              <Button
+                type="submit"
+                variant="defaultIndigo"
+                className="w-full"
+                disabled={isLoading}
+              >
+                {isLoading ? "Signing in..." : "Sign In"}
+              </Button>
+            </CardFooter>
+          </Card>
+        </form>
+      </Form>
+    </div>
   );
 }
