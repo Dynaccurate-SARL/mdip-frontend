@@ -1,3 +1,4 @@
+"use client"
 import BasicCard from "@/components/landing/basic-card";
 import ContactUs from "@/components/landing/contact-us";
 import { PageTitle } from "@/components/ui/custom-texts";
@@ -5,9 +6,11 @@ import Image from "next/image";
 import logoSargasso from "@assets/logo-sargasso.png"
 import logoPillCheck from "@assets/logo-pillcheck.png"
 import logoDynaccurate from "@assets/logo-dynaccurate.png"
-import banner from "@assets/banner.png"
+import bannerDesktop from "@assets/banner-desktop.png"
+import bannerMobile from "@assets/banner-mobile.png"
 import RelatedPosts from "@/components/landing/related-posts";
 import { Database, Network, PillBottle } from "lucide-react";
+import { useBreakpoint } from "@/lib/utils";
 
 const relatedPosts = [
   {
@@ -48,39 +51,103 @@ const relatedPosts = [
 ];
 
 export default function Home() {
+
+  const { isMobile, isTablet, isDesktop } = useBreakpoint()
+  
   return (
-    // all provisory
     <div className="flex flex-col items-center gap-y-8">
 
-      <div className="relative w-full">
-        <Image
-          src={banner}
-          alt="Banner"
-          className="w-full h-auto object-cover"
-          priority
-        />
-      
-      <div className="absolute top-1/4 left-8 max-w-md text-white space-y-4">
-        <p className="text-md drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula.
-        </p>
-        <p className="text-md drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
-          Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor. Ut in nulla enim. Phasellus molestie magna non est bibendum.
-        </p>
-      </div>
+        {isMobile && (
+          <div className="relative w-full">
+            <Image
+              src={bannerMobile}
+              alt="Banner Mobile"
+              className="w-full h-auto aspect-[16/9] object-cover"
+            />
+            <div className="absolute top-1/4 left-8">
+              <div className="flex flex-col gap-y-4 text-md text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula.
+                </p>
+                <p>
+                  Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor. Ut in nulla enim. Phasellus molestie magna non est bibendum.
+                </p>
+              </div>
+        
+              <button className="bg-white/90 hover:bg-white transition-colors duration-300 
+                                text-sky-600 font-bold py-3 px-6 rounded-full
+                                text-lg md:text-xl shadow-lg
+                                flex items-center gap-2 mt-4">
+                Search for medications
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        )}
 
-      <div className="absolute top-1/2 right-18 transform -translate-y-1/2">
-        <button className="bg-white/90 hover:bg-white transition-colors duration-300 
-                          text-sky-600 font-bold py-3 px-6 rounded-full
-                          text-lg md:text-xl shadow-lg
-                          flex items-center gap-2">
-          Search for medications
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-            <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
-          </svg>
-        </button>
-      </div>
-      </div>
+        {isTablet && (
+          <div className="relative w-full">
+          <Image
+            src={bannerDesktop}
+            alt="Banner Desktop"
+            className="w-full h-auto object-cover"
+          />
+          
+          <div className="absolute top-1/4 left-8 max-w-md text-white space-y-4">
+            <p className="text-md drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula.
+            </p>
+            <p className="text-md drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
+              Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor. Ut in nulla enim. Phasellus molestie magna non est bibendum.
+            </p>
+          </div>
+    
+          <div className="absolute top-1/2 right-18 transform -translate-y-1/2">
+            <button className="bg-white/90 hover:bg-white transition-colors duration-300 
+                              text-sky-600 font-bold py-3 px-6 rounded-full
+                              text-lg md:text-xl shadow-lg
+                              flex items-center gap-2">
+              Search for medications
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
+              </svg>
+            </button>
+          </div>
+          </div>
+        )}
+
+        {isDesktop && (
+          <div className="relative w-full">
+            <Image
+              src={bannerDesktop}
+              alt="Banner Desktop"
+              className="w-full h-auto object-cover"
+            />
+            
+            <div className="absolute top-1/4 left-8 max-w-md text-white space-y-4">
+              <p className="text-md drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula.
+              </p>
+              <p className="text-md drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
+                Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor. Ut in nulla enim. Phasellus molestie magna non est bibendum.
+              </p>
+            </div>
+      
+            <div className="absolute top-1/2 right-18 transform -translate-y-1/2">
+              <button className="bg-white/90 hover:bg-white transition-colors duration-300 
+                                text-sky-600 font-bold py-3 px-6 rounded-full
+                                text-lg md:text-xl shadow-lg
+                                flex items-center gap-2">
+                Search for medications
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        )}
 
       <div className="flex flex-col items-center gap-y-8 pb-4 px-6">
 
@@ -182,7 +249,7 @@ export default function Home() {
           </div>
         </div>
 
-        <RelatedPosts posts={relatedPosts} />
+        {/* <RelatedPosts posts={relatedPosts} /> */}
 
         <ContactUs />
 
@@ -207,3 +274,4 @@ export default function Home() {
     </div>
   );
 }
+
