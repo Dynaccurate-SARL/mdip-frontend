@@ -30,9 +30,7 @@ export default function FixedHeader() {
     { href: "/login", label: "Admin Area", isButton: true },
   ];
 
-  const menuItemStyle = "text-sm font-semibold text-sky-700 hover:text-sky-100"
-  const buttonItemStyle = "bg-sky-500 hover:bg-sky-700/90 text-white"
-
+  const menuItemStyle = "text-sm font-semibold text-sky-600 hover:text-sky-100"
 
   return (
     // all provisory
@@ -47,7 +45,7 @@ export default function FixedHeader() {
               className="object-contain h-[80%] w-auto"
             />
 
-          <PageTitle className="ml-4 mt-3 text-sky-500 drop-shadow-[0_2px_2px_rgba(0,0,0,0.15)]">
+          <PageTitle className="ml-4 mt-3">
             <div>Medications Data</div>
             <div>Interoperability Project</div>
           </PageTitle>
@@ -56,7 +54,7 @@ export default function FixedHeader() {
         <nav className="hidden md:flex items-center gap-6">
           {menuItems.map((item, index) => item.isButton ? (
             <MenuItem key={index} href={item.href}>
-              <Button size="sm" className={buttonItemStyle}>
+              <Button size="sm" variant={"default"}>
                 {item.label}
               </Button>
             </MenuItem>
@@ -79,7 +77,7 @@ export default function FixedHeader() {
             <nav className="flex flex-col gap-4 mt-8 p-4">
               {menuItems.map((item, index) => item.isButton ? (
                 <MenuItem key={index} href={item.href}>
-                  <Button size="sm" className={buttonItemStyle}>
+                  <Button size="sm" variant={"default"}>
                     {item.label}
                   </Button>
                 </MenuItem>

@@ -9,7 +9,7 @@ interface BasicCardProps {
 
 export default function BasicCard({ children, bgColor, textColor, className }: BasicCardProps) {
   return (
-    <div className={twMerge(`flex flex-col items-center rounded-lg gap-y-4 text-sm md:text-base lg:text-lg ${bgColor} ${textColor}`, className)}>
+    <div className={twMerge(`flex flex-col items-center rounded-lg gap-y-4 text-sm md:text-base lg:text-lg border p-6 ${bgColor} ${textColor}`, className)}>
       {children}
     </div>
   )

@@ -37,7 +37,7 @@ export default function RelatedPosts({ posts }: { posts: RelatedPost[] }) {
   }
 
   return (
-    <div className="mb-12">
+    <div className="relative w-full border p-4 rounded-lg">
       <div className="flex items-center justify-between mb-6">
         <PageTitle>Catch up on our latest posts</PageTitle>
         <div className="flex gap-2">
@@ -62,33 +62,31 @@ export default function RelatedPosts({ posts }: { posts: RelatedPost[] }) {
         </div>
       </div>
 
-      <div className="relative">
-        <div ref={scrollContainerRef} className="flex overflow-x-auto pb-4 -mx-4 px-4 space-x-4 scrollbar-hide snap-x">
-          {posts.map((post) => (
-            <div key={post.id} className="snap-start flex-none w-[280px] md:w-[320px]">
-              <Link href={post.href}>
-                <Card className="h-full flex flex-col overflow-hidden">
-                  <div className="aspect-video relative bg-muted">
-                    <img
-                      src={post.image || "/placeholder.svg"}
-                      alt={post.title}
-                      className="aspect-video object-fill"
-                    />
+      <div ref={scrollContainerRef} className="flex overflow-x-auto w-full max-w-[1200px] pb-4 px-4 space-x-4 scrollbar-hide snap-x">
+        {posts.map((post) => (
+          <div key={post.id} className="snap-start flex-none w-[280px] md:w-[320px]">
+            <Link href={post.href}>
+              <Card className="h-full flex flex-col overflow-hidden">
+                <div className="aspect-video relative bg-muted">
+                  <img
+                    src={post.image || "/placeholder.svg"}
+                    alt={post.title}
+                    className="aspect-video object-fill"
+                  />
+                </div>
+                <CardHeader className="pb-2">
+                  <h3 className="text-base font-bold line-clamp-2">{post.title}</h3>
+                </CardHeader>
+                <CardFooter className="pt-2 border-t">
+                  <div className="flex items-center text-muted-foreground">
+                    <Heart className="w-4 h-4 mr-1 fill-rose-500 text-rose-500" />
+                    <span>{post.likes}</span>
                   </div>
-                  <CardHeader className="pb-2">
-                    <h3 className="text-base font-bold line-clamp-2">{post.title}</h3>
-                  </CardHeader>
-                  <CardFooter className="pt-2 border-t">
-                    <div className="flex items-center text-muted-foreground">
-                      <Heart className="w-4 h-4 mr-1 fill-rose-500 text-rose-500" />
-                      <span>{post.likes}</span>
-                    </div>
-                  </CardFooter>
-                </Card>
-              </Link>
-            </div>
-          ))}
-        </div>
+                </CardFooter>
+              </Card>
+            </Link>
+          </div>
+        ))}
       </div>
     </div>
   )

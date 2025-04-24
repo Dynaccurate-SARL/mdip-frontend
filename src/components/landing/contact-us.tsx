@@ -36,7 +36,7 @@ export default function ContactUs() {
   }
 
   return (
-      <div className="w-full md:w-2/3">
+      <div className="w-full">
         <form onSubmit={handleSubmit(contactUs)} className="bg-white rounded-lg p-4 border">
           <PageTitle>Contact Us</PageTitle>
           <div className="flex flex-col">
@@ -71,7 +71,6 @@ export default function ContactUs() {
               Submit
             </Button>
           </div>
-
         </form>
       </div>
   )

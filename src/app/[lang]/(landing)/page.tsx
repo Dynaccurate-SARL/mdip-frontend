@@ -1,20 +1,13 @@
 import BasicCard from "@/components/landing/basic-card";
 import ContactUs from "@/components/landing/contact-us";
 import { PageTitle } from "@/components/ui/custom-texts";
-import pharmacy from "@assets/pharmacy.png"
-import provisoryImage1 from "@assets/provisoryImage1.png"
-import provisoryImage2 from "@assets/provisoryImage2.png"
-import provisoryImage3 from "@assets/provisoryImage3.png"
-import provisoryImage4 from "@assets/provisoryImage4.png"
 import Image from "next/image";
 import logoSargasso from "@assets/logo-sargasso.png"
-import logoPillCheck from "@assets/logo-pillcheck.svg"
+import logoPillCheck from "@assets/logo-pillcheck.png"
 import logoDynaccurate from "@assets/logo-dynaccurate.png"
-import logoSargassoSmall from "@assets/logo-sargasso-small.png"
-import logoPillCheckSmall from "@assets/logo-pillcheck-small.svg"
-import logoDynaccurateSmall from "@assets/logo-dynaccurate-small.png"
 import banner from "@assets/banner.png"
 import RelatedPosts from "@/components/landing/related-posts";
+import { Database, Network, PillBottle } from "lucide-react";
 
 const relatedPosts = [
   {
@@ -59,61 +52,56 @@ export default function Home() {
     // all provisory
     <div className="flex flex-col items-center gap-y-8">
 
-<div className="relative w-full">
-  <Image
-    src={banner}
-    alt="Banner"
-    className="w-full h-auto object-cover"
-    priority
-  />
-  
-  {/* Left-aligned text content with two paragraphs */}
-  <div className="absolute top-1/4 left-8 max-w-md text-white space-y-4">
-    <p className="text-md drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula.
-    </p>
-    <p className="text-md drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
-      Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor. Ut in nulla enim. Phasellus molestie magna non est bibendum.
-    </p>
-  </div>
+      <div className="relative w-full">
+        <Image
+          src={banner}
+          alt="Banner"
+          className="w-full h-auto object-cover"
+          priority
+        />
+      
+      <div className="absolute top-1/4 left-8 max-w-md text-white space-y-4">
+        <p className="text-md drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula.
+        </p>
+        <p className="text-md drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
+          Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor. Ut in nulla enim. Phasellus molestie magna non est bibendum.
+        </p>
+      </div>
 
-  {/* Button-style search on the right */}
-  <div className="absolute top-1/2 right-18 transform -translate-y-1/2">
-    <button className="bg-white/90 hover:bg-white transition-colors duration-300 
-                      text-blue-800 font-bold py-3 px-6 rounded-full
-                      text-lg md:text-xl shadow-lg
-                      flex items-center gap-2">
-      Search for medications
-      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-        <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
-      </svg>
-    </button>
-  </div>
-</div>
+      <div className="absolute top-1/2 right-18 transform -translate-y-1/2">
+        <button className="bg-white/90 hover:bg-white transition-colors duration-300 
+                          text-sky-600 font-bold py-3 px-6 rounded-full
+                          text-lg md:text-xl shadow-lg
+                          flex items-center gap-2">
+          Search for medications
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
+          </svg>
+        </button>
+      </div>
+      </div>
 
       <div className="flex flex-col items-center gap-y-8 pb-4 px-6">
-        <div className="flex flex-col items-center w-full">
-          {/* <PageTitle>Our Innovators</PageTitle> */}
-          <div className="flex flex-col md:flex-row gap-y-4 md:gap-y-0 px-14 gap-x-4">
-            <Image
-              src={logoDynaccurate}
-              alt="Dynaccurate Logo"
-              width={320}
-              className="object-contain h-[70px]"
-            />
-            <Image
-              src={logoPillCheck}
-              alt="Pillcheck Logo"
-              className="object-contain h-[70px]"
-            />
-            <Image
-              src={logoSargasso}
-              alt="Sargasso Logo"
-              width={280}
-              className="object-contain h-[70px]"
-            />
-          </div>
 
+        <div className="flex flex-col md:flex-row gap-y-4 md:gap-y-0 px-8 gap-x-4">
+          <Image
+            src={logoDynaccurate}
+            alt="Dynaccurate Logo"
+            width={320}
+            className="object-contain h-[70px]"
+          />
+          <Image
+            src={logoPillCheck}
+            alt="Pillcheck Logo"
+            className="object-contain h-[70px]"
+          />
+          <Image
+            src={logoSargasso}
+            alt="Sargasso Logo"
+            width={280}
+            className="object-contain h-[70px]"
+          />
         </div>
 
         <div className="flex flex-col w-full text-justify gap-y-2">
@@ -136,17 +124,13 @@ export default function Home() {
             </p>
         </div>
 
-        <div className="flex flex-col items-center">
+        <div className="flex flex-col items-center gap-y-4">
           <PageTitle>Our objectives</PageTitle>
 
-          <div className="flex flex-wrap gap-x-12 md:flex-nowrap">
-            <BasicCard className="min-w-[225px] mt-4 md:mt-0">
-              <Image
-                src={provisoryImage1}
-                height={100}
-                alt=""
-              />
-              <div className="font-bold">
+          <div className="flex flex-wrap gap-x-0 md:gap-x-6 md:flex-nowrap">
+            <BasicCard className="min-w-[225px] w-full md:w-1/3 mt-4 md:mt-0">
+              <Database size={100} strokeWidth={1} color="#1bb4a3"/>
+              <div className="font-semibold text-justify">
                 Using AI for Interoperability and Blockchain to combine open
                 source medications data into a user-friendly database.
               </div>
@@ -154,53 +138,53 @@ export default function Home() {
                 We will be using AI technologies to achieve Semantic
                 Interoperability between different medications datasets published
                 or provided by public authorities, such as regulators, terminology
-                severs, medicines agencies or pharma industry bodies. For each
-                individual source, we will write the source to the Blockchain as a
-                demonstration of how to ensure provenance.
+                severs, medicines agencies or pharma industry bodies.
+              </div>
+              <div>
+                For each individual source, we will write the source to the Blockchain 
+                as a demonstration of how to ensure provenance.
               </div>
             </BasicCard>
 
-            <BasicCard className="min-w-[225x] mt-4 md:mt-0">
-              <Image src={provisoryImage2} height={100} alt="" />
-              <div className="font-bold">
-                Using AI for Interoperability and Blockchain to combine open
-                source medications data into a user-friendly database.
+            <BasicCard className="min-w-[225px] w-full md:w-1/3 mt-4 md:mt-0">
+              <PillBottle size={100} strokeWidth={1} color="#faaa68"/>
+              <div className="font-semibold text-justify">
+                Highlighting medications that may cause an adverse pharmacogenomic 
+                impact, and bring wider attention to this patient safety area.
               </div>
               <div className="text-justify">
-                We will be using AI technologies to achieve Semantic
-                Interoperability between different medications datasets published
-                or provided by public authorities, such as regulators, terminology
-                severs, medicines agencies or pharma industry bodies. For each
-                individual source, we will write the source to the Blockchain as a
-                demonstration of how to ensure provenance.
+                Pharmacogenomics refers to the branch of genetics which studies 
+                the way in which an individual's genetic attributes may affect 
+                their personal response to therapeutic drugs. This is also known 
+                as a gene/drug reaction, and it can be an adverse effect for a 
+                patient, similar to drug/drug and food/drug reactions. 
+              </div>
+              <div>
+                This is an emerging field, but an important one, as gene/drug reactions can be fatal.
               </div>
             </BasicCard>
 
-            <BasicCard className="min-w-[225x] mt-4 md:mt-0">
-              <Image src={provisoryImage3} height={100} alt="" />
-              <div className="font-bold">
-                Using AI for Interoperability and Blockchain to combine open
-                source medications data into a user-friendly database.
+            <BasicCard className="min-w-[225px] w-full md:w-1/3 mt-4 md:mt-0">
+              <Network size={100} strokeWidth={1} color="#e2b9b9"/>
+              <div className="font-semibold text-justify">
+                An exemplar project of linked open source data demonstrating how 
+                new technologies increase trust and reduce costs for authoritative data. 
               </div>
               <div className="text-justify">
-                We will be using AI technologies to achieve Semantic
-                Interoperability between different medications datasets published
-                or provided by public authorities, such as regulators, terminology
-                severs, medicines agencies or pharma industry bodies. For each
-                individual source, we will write the source to the Blockchain as a
-                demonstration of how to ensure provenance.
+                An important part of this project is demonstrating to stakeholders how 
+                it is possible to aggregate important, publicly available sources of information. 
+                This is necessary to achieve lower spending and wider applications in the field 
+                of health, and in this case, the management of medications, stock control, 
+                adverse reaction tracking as well supplies and budgetary control. It is also 
+                helps fight against counterfeit medications.
               </div>
             </BasicCard>
           </div>
         </div>
+
+        <RelatedPosts posts={relatedPosts} />
 
         <ContactUs />
-
-        <div className="w-full py-4">
-          <div className="mx-auto w-full max-w-[1200px] px-4"> 
-            <RelatedPosts posts={relatedPosts} />
-          </div>
-        </div>
 
         <BasicCard className="mt-4 lg:mt-0 w-full flex flex-col text-justify items-center justify-center">
           <div className="flex flex-col gap-y-4 md:flex-row md:gap-x-4">
@@ -216,6 +200,7 @@ export default function Home() {
             </div>
           </div>
         </BasicCard>
+
       </div>
 
 
