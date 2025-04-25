@@ -8,6 +8,7 @@ import logoPillCheck from "@assets/logo-pillcheck.png"
 import logoDynaccurate from "@assets/logo-dynaccurate.png"
 import bannerDesktop from "@assets/banner-desktop.png"
 import bannerMobile from "@assets/banner-mobile.png"
+import bannerTablet from "@assets/banner-tablet.png"
 import RelatedPosts from "@/components/landing/related-posts";
 import { Database, Network, PillBottle } from "lucide-react";
 import { useBreakpoint } from "@/lib/utils";
@@ -59,13 +60,15 @@ export default function Home() {
 
         {isMobile && (
           <div className="relative w-full">
+
             <Image
               src={bannerMobile}
               alt="Banner Mobile"
-              className="w-full h-auto aspect-[16/9] object-cover"
+              className="w-full"
             />
-            <div className="absolute top-1/4 left-8">
-              <div className="flex flex-col gap-y-4 text-md text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
+
+            <div className="flex flex-col items-center md:flex-row absolute top-1/8">
+              <div className="flex flex-col gap-y-4 text-md mx-4 text-white text-justify drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
                 <p>
                   Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula.
                 </p>
@@ -77,7 +80,7 @@ export default function Home() {
               <button className="bg-white/90 hover:bg-white transition-colors duration-300 
                                 text-sky-600 font-bold py-3 px-6 rounded-full
                                 text-lg md:text-xl shadow-lg
-                                flex items-center gap-2 mt-4">
+                                flex items-center gap-2 mt-6">
                 Search for medications
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
@@ -88,33 +91,33 @@ export default function Home() {
         )}
 
         {isTablet && (
-          <div className="relative w-full">
-          <Image
-            src={bannerDesktop}
-            alt="Banner Desktop"
-            className="w-full h-auto object-cover"
-          />
-          
-          <div className="absolute top-1/4 left-8 max-w-md text-white space-y-4">
-            <p className="text-md drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula.
-            </p>
-            <p className="text-md drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
-              Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor. Ut in nulla enim. Phasellus molestie magna non est bibendum.
-            </p>
-          </div>
-    
-          <div className="absolute top-1/2 right-18 transform -translate-y-1/2">
-            <button className="bg-white/90 hover:bg-white transition-colors duration-300 
-                              text-sky-600 font-bold py-3 px-6 rounded-full
-                              text-lg md:text-xl shadow-lg
-                              flex items-center gap-2">
-              Search for medications
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
-              </svg>
-            </button>
-          </div>
+          <div className="relative w-full flex flex-col md:flex-row md:items-center md:justify-center">
+            <Image
+              src={bannerTablet}
+              alt="Banner Tablet"
+              className="w-full"
+            />
+
+            <div className="absolute flex flex-col items-center md:flex-row top-1/8 w-full px-4">
+              <div className="flex flex-col gap-y-4 md:w-2/3 text-md mx-4 text-white text-justify drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula.
+                </p>
+                <p>
+                  Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor. Ut in nulla enim. Phasellus molestie magna non est bibendum.
+                </p>
+              </div>
+        
+              <button className="bg-white/90 hover:bg-white transition-colors duration-300 
+                                text-sky-600 font-bold py-3 px-6 rounded-full md:w-1/3
+                                text-lg shadow-lg
+                                flex items-center gap-2 mt-6 mx-4">
+                Search for medications
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
+                </svg>
+              </button>
+            </div>
           </div>
         )}
 
@@ -151,22 +154,23 @@ export default function Home() {
 
       <div className="flex flex-col items-center gap-y-8 pb-4 px-6">
 
-        <div className="flex flex-col md:flex-row gap-y-4 md:gap-y-0 px-8 gap-x-4">
+        <div className="w-full lg:w-4/5 flex flex-col items-center md:flex-row gap-y-4 md:gap-y-0 md:justify-between gap-x-4">
           <Image
             src={logoDynaccurate}
             alt="Dynaccurate Logo"
-            width={320}
+            width={isMobile ? 280 : 240}
             className="object-contain h-[70px]"
           />
           <Image
             src={logoPillCheck}
             alt="Pillcheck Logo"
+            width={isMobile ? 280 : 240}
             className="object-contain h-[70px]"
           />
           <Image
             src={logoSargasso}
             alt="Sargasso Logo"
-            width={280}
+            width={isMobile ? 280 : 220}
             className="object-contain h-[70px]"
           />
         </div>
@@ -191,11 +195,11 @@ export default function Home() {
             </p>
         </div>
 
-        <div className="flex flex-col items-center gap-y-4">
+        <div className="flex flex-col items-center gap-y-0 lg:gap-y-4">
           <PageTitle>Our objectives</PageTitle>
 
-          <div className="flex flex-wrap gap-x-0 md:gap-x-6 md:flex-nowrap">
-            <BasicCard className="min-w-[225px] w-full md:w-1/3 mt-4 md:mt-0">
+          <div className="flex flex-wrap gap-x-0 lg:gap-x-6 lg:flex-nowrap">
+            <BasicCard className="min-w-[225px] w-full lg:w-1/3 mt-4 lg:mt-0">
               <Database size={100} strokeWidth={1} color="#1bb4a3"/>
               <div className="font-semibold text-justify">
                 Using AI for Interoperability and Blockchain to combine open
@@ -213,7 +217,7 @@ export default function Home() {
               </div>
             </BasicCard>
 
-            <BasicCard className="min-w-[225px] w-full md:w-1/3 mt-4 md:mt-0">
+            <BasicCard className="min-w-[225px] w-full lg:w-1/3 mt-4 lg:mt-0">
               <PillBottle size={100} strokeWidth={1} color="#faaa68"/>
               <div className="font-semibold text-justify">
                 Highlighting medications that may cause an adverse pharmacogenomic 
@@ -231,7 +235,7 @@ export default function Home() {
               </div>
             </BasicCard>
 
-            <BasicCard className="min-w-[225px] w-full md:w-1/3 mt-4 md:mt-0">
+            <BasicCard className="min-w-[225px] w-full lg:w-1/3 mt-4 lg:mt-0">
               <Network size={100} strokeWidth={1} color="#e2b9b9"/>
               <div className="font-semibold text-justify">
                 An exemplar project of linked open source data demonstrating how 
@@ -263,7 +267,7 @@ export default function Home() {
             <div className="flex items-center bg-orange-100 rounded-lg p-4 w-full md:w-1/2">
               Projects cover: Trust, Data sovereignty, Digital identity, Internet
               architecture & renovation, Decentralized technology,
-              Interoperability & standardization and New internet technology
+              Interoperability & standardization and New internet technology.
             </div>
           </div>
         </BasicCard>
