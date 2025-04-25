@@ -6,6 +6,7 @@ import { Heart, ChevronLeft, ChevronRight } from "lucide-react"
 import Link from "next/link"
 import { useRef } from "react"
 import { PageTitle } from "../ui/custom-texts"
+import { useBreakpoint } from "@/lib/utils"
 
 interface RelatedPost {
   id: number
@@ -17,6 +18,8 @@ interface RelatedPost {
 
 export default function RelatedPosts({ posts }: { posts: RelatedPost[] }) {
   const scrollContainerRef = useRef<HTMLDivElement>(null)
+
+  const { isMobile, isTablet, isDesktop } = useBreakpoint()
 
   const scrollLeft = () => {
     if (scrollContainerRef.current) {
@@ -37,9 +40,11 @@ export default function RelatedPosts({ posts }: { posts: RelatedPost[] }) {
   }
 
   return (
-    <div className="relative w-full border p-4 rounded-lg">
-      <div className="flex items-center justify-between mb-6">
-        <PageTitle>Catch up on our latest posts</PageTitle>
+    <div className="relative w-full border shadow-md p-4 rounded-lg">
+      <div className="flex items-center justify-between mb-6 max-w-[1200px]">
+        <PageTitle>
+          Catch up on our latest&nbsp;posts
+        </PageTitle>
         <div className="flex gap-2">
           <Button
             variant="outline"
@@ -62,7 +67,9 @@ export default function RelatedPosts({ posts }: { posts: RelatedPost[] }) {
         </div>
       </div>
 
-      <div ref={scrollContainerRef} className="flex overflow-x-auto w-full max-w-[1200px] pb-4 px-4 space-x-4 scrollbar-hide snap-x">
+      <div 
+        ref={scrollContainerRef} 
+        className={`flex overflow-x-auto w-full ${isDesktop && "max-w-[1200px]"} ${isTablet && "max-w-[700px]"} ${isMobile && "max-w-[300px]"} pb-4 px-4 space-x-4 scrollbar-hide snap-x`}>
         {posts.map((post) => (
           <div key={post.id} className="snap-start flex-none w-[280px] md:w-[320px]">
             <Link href={post.href}>

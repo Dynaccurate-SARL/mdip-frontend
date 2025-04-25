@@ -211,7 +211,7 @@ export default function Home() {
                 or provided by public authorities, such as regulators, terminology
                 severs, medicines agencies or pharma industry bodies.
               </div>
-              <div>
+              <div className="text-justify">
                 For each individual source, we will write the source to the Blockchain 
                 as a demonstration of how to ensure provenance.
               </div>
@@ -230,7 +230,7 @@ export default function Home() {
                 as a gene/drug reaction, and it can be an adverse effect for a 
                 patient, similar to drug/drug and food/drug reactions. 
               </div>
-              <div>
+              <div className="text-justify">
                 This is an emerging field, but an important one, as gene/drug reactions can be fatal.
               </div>
             </BasicCard>
@@ -253,24 +253,24 @@ export default function Home() {
           </div>
         </div>
 
-        {/* <RelatedPosts posts={relatedPosts} /> */}
+        <RelatedPosts posts={relatedPosts} />
 
         <ContactUs />
 
-        <BasicCard className="mt-4 lg:mt-0 w-full flex flex-col text-justify items-center justify-center">
+        <div className="mt-4 lg:mt-0 w-full flex flex-col text-justify items-center justify-center">
           <div className="flex flex-col gap-y-4 md:flex-row md:gap-x-4">
-            <div className="flex items-center bg-orange-100 rounded-lg p-4 w-full md:w-1/2">
+            <div className="flex items-center bg-orange-100 rounded-lg p-4 w-full md:w-1/2 shadow-md">
               The NGI Sargasso project accelerates development of human-centric
               and trustworthy internet solutions that embody openness,
               inclusivity, and sustainability.
             </div>
-            <div className="flex items-center bg-orange-100 rounded-lg p-4 w-full md:w-1/2">
+            <div className="flex items-center bg-orange-100 rounded-lg p-4 w-full md:w-1/2 shadow-md">
               Projects cover: Trust, Data sovereignty, Digital identity, Internet
               architecture & renovation, Decentralized technology,
               Interoperability & standardization and New internet technology.
             </div>
           </div>
-        </BasicCard>
+        </div>
 
       </div>
 

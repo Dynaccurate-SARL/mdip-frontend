@@ -34,7 +34,7 @@ export default function FixedHeader() {
 
   return (
     <header
-      className="fixed flex flex-col items-center top-0 left-0 right-0 z-50 transition-all duration-300 bg-white"
+      className="fixed flex flex-col items-center top-0 left-0 right-0 z-50 transition-all duration-300 bg-white shadow-lg"
     >
       <div className="w-full max-w-full md:max-w-[95vw] lg:max-w-[90vw] flex items-center justify-between h-22 px-4">
         <div className="flex h-22 items-center justify-start">
@@ -89,7 +89,6 @@ export default function FixedHeader() {
           </SheetContent>
         </Sheet>
       </div>
-      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-sky-500"></div>
     </header>
   )
 }

@@ -37,7 +37,7 @@ export default function ContactUs() {
 
   return (
       <div className="w-full">
-        <form onSubmit={handleSubmit(contactUs)} className="bg-white rounded-lg p-4 border">
+        <form onSubmit={handleSubmit(contactUs)} className="rounded-lg p-4 border shadow-md">
           <PageTitle>Contact Us</PageTitle>
           <div className="flex flex-col">
             <Input
@@ -45,23 +45,27 @@ export default function ContactUs() {
               label="First name*"
               {...register("firstname")}
               defaultValue={""}
+              inputBG="bg-white"
             />
             <Input
               helper={errors.lastName?.message}
               label="Last Name*"
               {...register("lastName")}
               defaultValue={""}
+              inputBG="bg-white"
             />
             <Input
               helper={errors.email?.message}
               label="E-mail*"
               {...register("email")}
               defaultValue={""}
+              inputBG="bg-white"
             />
             <TextInput
               label="Message"
               {...register("message")}
               defaultValue={""}
+              inputBG="bg-white"
             />
             <Button
               type="submit"
