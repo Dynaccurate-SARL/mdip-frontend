@@ -17,9 +17,10 @@ export function useBreakpoint() {
     return () => window.removeEventListener("resize", updateWidth)
   }, [])
 
-  const isMobile = width < 768 // < md
-  const isTablet = width >= 768 && width < 1024 // md ≤ width < lg
-  const isDesktop = width >= 1024 // ≥ lg
+  const isSM_640 = width <= 640 
+  const isMD_768 = width > 640 && width <= 768 
+  const isLG_1024 = width > 768 && width <= 1024
+  const isXL = width > 1024 
 
-  return { isMobile, isTablet, isDesktop }
+  return { isSM_640, isMD_768, isLG_1024, isXL }
 }

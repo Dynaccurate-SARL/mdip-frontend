@@ -19,12 +19,12 @@ return (
 );
 }
 
-interface PageTitleProps {
+interface ParagraphProps {
     children?: string | React.ReactNode;
     className?: string;
 }
 
-export function PageTitle({ children, className }: PageTitleProps) {
+export function PageTitle({ children, className }: ParagraphProps) {
   return (
     <h1
       className={twMerge(
@@ -35,4 +35,22 @@ export function PageTitle({ children, className }: PageTitleProps) {
       {children}
     </h1>
   );
+}
+
+interface ParagraphProps {
+  children?: string | React.ReactNode;
+  className?: string;
+}
+
+export function Paragraph({ children, className }: ParagraphProps) {
+return (
+  <h1
+    className={twMerge(
+      "text-sm md:text-base text-justify text-gray-700 leading-relaxed",
+      className
+    )}
+  >
+    {children}
+  </h1>
+);
 }

@@ -36,46 +36,51 @@ export default function ContactUs() {
   }
 
   return (
-      <div className="w-full">
-        <form onSubmit={handleSubmit(contactUs)} className="rounded-lg p-4 border shadow-md">
-          <PageTitle>Contact Us</PageTitle>
-          <div className="flex flex-col">
-            <Input
-              helper={errors.firstname?.message}
-              label="First name*"
-              {...register("firstname")}
-              defaultValue={""}
-              inputBG="bg-white"
-            />
-            <Input
-              helper={errors.lastName?.message}
-              label="Last Name*"
-              {...register("lastName")}
-              defaultValue={""}
-              inputBG="bg-white"
-            />
-            <Input
-              helper={errors.email?.message}
-              label="E-mail*"
-              {...register("email")}
-              defaultValue={""}
-              inputBG="bg-white"
-            />
-            <TextInput
-              label="Message"
-              {...register("message")}
-              defaultValue={""}
-              inputBG="bg-white"
-            />
-            <Button
-              type="submit"
-              className="bg-sky-500 hover:bg-sky-700/90 text-white h-9 w-full sm:w-1/4 mt-5 ml-auto mr-0"
-              disabled={isSubmitting}
-            >
-              Submit
-            </Button>
+
+        <form 
+          onSubmit={handleSubmit(contactUs)} 
+          className="rounded-lg p-4 w-full border shadow-md bg-white/85"
+        >
+          <div>
+            <PageTitle>Contact Us</PageTitle>
+            <div className="flex flex-col">
+              <Input
+                helper={errors.firstname?.message}
+                label="First name*"
+                {...register("firstname")}
+                defaultValue={""}
+                inputBG="bg-white"
+              />
+              <Input
+                helper={errors.lastName?.message}
+                label="Last Name*"
+                {...register("lastName")}
+                defaultValue={""}
+                inputBG="bg-white"
+              />
+              <Input
+                helper={errors.email?.message}
+                label="E-mail*"
+                {...register("email")}
+                defaultValue={""}
+                inputBG="bg-white"
+              />
+              <TextInput
+                label="Message"
+                {...register("message")}
+                defaultValue={""}
+                inputBG="bg-white"
+              />
+              <Button
+                type="submit"
+                className="bg-sky-500 hover:bg-sky-700/90 text-white h-9 w-full sm:w-1/4 mt-5 ml-auto mr-0"
+                disabled={isSubmitting}
+              >
+                Submit
+              </Button>
+            </div>
           </div>
         </form>
-      </div>
+
   )
 }

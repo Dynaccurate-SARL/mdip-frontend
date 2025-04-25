@@ -1,5 +1,4 @@
 "use client"
-
 import { Card, CardFooter, CardHeader } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Heart, ChevronLeft, ChevronRight } from "lucide-react"
@@ -19,7 +18,7 @@ interface RelatedPost {
 export default function RelatedPosts({ posts }: { posts: RelatedPost[] }) {
   const scrollContainerRef = useRef<HTMLDivElement>(null)
 
-  const { isMobile, isTablet, isDesktop } = useBreakpoint()
+  const { isSM_640, isMD_768, isLG_1024, isXL } = useBreakpoint()
 
   const scrollLeft = () => {
     if (scrollContainerRef.current) {
@@ -40,8 +39,8 @@ export default function RelatedPosts({ posts }: { posts: RelatedPost[] }) {
   }
 
   return (
-    <div className="relative w-full border shadow-md p-4 rounded-lg">
-      <div className="flex items-center justify-between mb-6 max-w-[1200px]">
+    <div className="relative w-full border shadow-md p-4 rounded-lg bg-white/85">
+      <div className="flex items-center justify-between mb-6 max-w-[900px]">
         <PageTitle>
           Catch up on our latest&nbsp;posts
         </PageTitle>
@@ -69,7 +68,7 @@ export default function RelatedPosts({ posts }: { posts: RelatedPost[] }) {
 
       <div 
         ref={scrollContainerRef} 
-        className={`flex overflow-x-auto w-full ${isDesktop && "max-w-[1200px]"} ${isTablet && "max-w-[700px]"} ${isMobile && "max-w-[300px]"} pb-4 px-4 space-x-4 scrollbar-hide snap-x`}>
+        className={`flex overflow-x-auto w-full ${isXL && "max-w-[900px]"} ${isLG_1024 && "max-w-[700px]"} ${isMD_768 && "max-w-[550px]"} ${isSM_640 && "max-w-[300px]"} pb-4 px-4 space-x-4 scrollbar-hide snap-x`}>
         {posts.map((post) => (
           <div key={post.id} className="snap-start flex-none w-[280px] md:w-[320px]">
             <Link href={post.href}>

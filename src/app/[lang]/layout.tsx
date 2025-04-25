@@ -10,7 +10,7 @@ export default function MainLayout({
     <>
       <FixedHeader />
       <main
-        className="bg-white shadow-2xl xl:mx-20 mt-[88px] pb-[30px] min-h-screen"
+        className="xl:mx-20 mt-[88px] pb-[30px] min-h-screen"
         style={{
           minHeight: "calc(100vh - 88px - 90px)",
           display: "flex",
