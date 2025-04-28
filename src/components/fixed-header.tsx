@@ -29,6 +29,7 @@ export default function FixedHeader() {
     { href: "#", label: "About\u00A0Us" },
     { href: "#", label: "Pharmacogenomics" },
     { href: "#", label: "Technologies" },
+    { href: "#", label: "Blog" },
     { href: "#", label: "Medication\u00A0Search" },
     { href: "/login", label: "Admin Area", isButton: true },
   ];
