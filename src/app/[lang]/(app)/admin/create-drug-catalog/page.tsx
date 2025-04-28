@@ -20,7 +20,7 @@ const createZodSchema = () =>
       message: "Required",
     }),
     notes: z.string().optional(),
-    is_central: z.boolean(),
+    isCentral: z.boolean(),
     version: z.string(),
     file: z.any(), //provisory
   });
@@ -38,7 +38,7 @@ export default function CreateDrugCatalog() {
     reValidateMode: "onChange",
     resolver: zodResolver(createZodSchema()),
     defaultValues: {
-      is_central: false,
+      isCentral: false,
       country: undefined,
     },
   });
@@ -57,7 +57,7 @@ export default function CreateDrugCatalog() {
       version: formData.version,
       country: formData.country.value,
       notes: formData?.notes,
-      is_central: formData.is_central,
+      is_central: formData.isCentral,
       file: formData.file,
     }
     const result = await CatalogService.create(treatFormData);
@@ -86,16 +86,6 @@ export default function CreateDrugCatalog() {
               {...register("version")}
               defaultValue={""}
             />
-            <div className="w-full sm:w-1/4 flex items-center sm:justify-center mb-3 md:mb-0">
-              <label className="flex items-center space-x-2 mt-3">
-                <input
-                  type="checkbox"
-                  className="h-5 w-5"
-                  {...register("isCentralCatalog")}
-                />
-                <span className="whitespace-nowrap ml-1">Central Catalog</span>
-              </label>
-            </div>
           </div>
           <SelectHookForm
             label="Country*"
@@ -105,7 +95,10 @@ export default function CreateDrugCatalog() {
             options={countryOptions}
             rules={{ required: true }}
           />
-          <TextInput label="Notes" {...register("notes")} />
+          <TextInput
+            label="Notes"
+            {...register("notes")}
+          />
           <DocumentUpload
             onChange={(uploadedFileData) => {
               setValue("file", uploadedFileData);
@@ -114,11 +107,10 @@ export default function CreateDrugCatalog() {
             fileTypes={{
               "application/json": [".json"],
               "text/csv": [".csv"],
-              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":
-                [".xlsx"],
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
               "text/plain": [".txt"],
               "application/xml": [".xml"],
-              "text/xml": [".xml"],
+              "text/xml": [".xml"] 
             }}
             filesText=".json, .csv, .xlsx, .txt, .xml"
           />
@@ -127,7 +119,7 @@ export default function CreateDrugCatalog() {
               <input
                 type="checkbox"
                 className="h-5 w-5"
-                {...register("isCentralCatalog")}
+                {...register("isCentral")}
               />
               <span className="whitespace-nowrap">Central Catalog</span>
             </label>
@@ -140,7 +132,8 @@ export default function CreateDrugCatalog() {
             Create
           </Button>
         </div>
+
       </form>
     </div>
   );
-}
+  }
