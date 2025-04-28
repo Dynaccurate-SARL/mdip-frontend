@@ -12,8 +12,6 @@ import { useBreakpoint } from "@/lib/utils"
 export default function FixedHeader() {
   const [isSheetOpen, setIsSheetOpen] = useState(false)
 
-  const { isSM_640, isMD_768, isLG_1024, isXL } = useBreakpoint()
-
   const MenuItem: React.FC<{ 
     href: string; 
     children: React.ReactNode; 
@@ -23,6 +21,8 @@ export default function FixedHeader() {
       {children}
     </Link>
   );
+
+  const { isSM_640, isMD_768, isLG_1024, isXL } = useBreakpoint()
   
   const menuItems = [
     { href: "/", label: "Home" },
