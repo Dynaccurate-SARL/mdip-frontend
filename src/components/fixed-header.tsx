@@ -22,7 +22,7 @@ export default function FixedHeader() {
     </Link>
   );
 
-  const { isSM_640, isMD_768, isLG_1024, isXL } = useBreakpoint()
+  const { isXL } = useBreakpoint()
   
   const menuItems = [
     { href: "/", label: "Home" },

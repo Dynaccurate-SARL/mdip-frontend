@@ -1,4 +1,3 @@
-import { Montserrat } from "next/font/google";
 import "./globals.css";
 import ProvidersWrapper from "@/providers";
 import { cookies } from "next/headers";

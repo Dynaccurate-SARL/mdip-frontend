@@ -17,7 +17,7 @@ export default function Footer() {
           <p>
             Funded by the European Union via NGI Sargasso. Views and opinions
             expressed are however those of the author(s) only and do not
-            necessarily reflect those of the European Union or European Union's
+            necessarily reflect those of the European Union or European Union&apos;s
             Horizon Europe research and innovation programme. Neither the
             European Union nor the granting authority can be held responsible
             for them.
