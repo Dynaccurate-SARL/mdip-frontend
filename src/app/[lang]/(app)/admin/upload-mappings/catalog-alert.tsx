@@ -16,7 +16,7 @@ export function CentralCatalogAlert() {
           variant="outline"
           className="border-red-500/50 hover:border-red-900/70 hover:text-red-900/70 hover:opacity-80"
         >
-          <Link href="/admin/create-drug-catalog?isCentral=true">
+          <Link href="/admin/create-drug-catalog?isCentral=yes">
             Import central catalog
           </Link>
         </Button>
@@ -37,7 +37,9 @@ export function CatalogToAlert() {
           variant="outline"
           className="border-red-500/50 hover:border-red-900/70 hover:text-red-900/70 hover:opacity-80"
         >
-          <Link href="/admin/create-drug-catalog?isCentral=false">Import catalog</Link>
+          <Link href="/admin/create-drug-catalog?isCentral=no">
+            Import catalog
+          </Link>
         </Button>
       </AlertDescription>
     </Alert>
