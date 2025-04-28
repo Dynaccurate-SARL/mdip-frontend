@@ -2,7 +2,6 @@
 
 import type React from "react";
 
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -14,7 +13,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Upload } from "lucide-react";
 import {
   Form,
   FormControl,
@@ -30,6 +28,7 @@ import { useRouter } from "next/navigation";
 import { createMapping } from "@/services/mapping";
 import { CatalogToAlert, CentralCatalogAlert } from "./catalog-alert";
 import { toast } from "sonner";
+import DropFileInput from "@/components/ui/drop-file-input";
 
 const formSchema = z.object({
   catalogTo: z.string().min(1, { message: "You must select a catalog" }),
@@ -43,7 +42,6 @@ function catalogLabel(catalog: CatalogData) {
 }
 
 export default function UploadMappingsForm() {
-  const [filePreview, setFilePreview] = useState<string | null>(null);
   const router = useRouter();
   const { data, isLoading } = useQuery({
     queryKey: ["/p/catalogs"],
@@ -56,33 +54,6 @@ export default function UploadMappingsForm() {
       catalogTo: "",
     },
   });
-
-  const handleFileChange = (
-    e: React.ChangeEvent<HTMLInputElement>,
-    onChange: (file: File) => void
-  ) => {
-    if (e.target.files && e.target.files[0]) {
-      const file = e.target.files[0];
-      onChange(file);
-      setFilePreview(file.name);
-    }
-  };
-
-  const handleDrop = (
-    e: React.DragEvent<HTMLDivElement>,
-    onChange: (file: File) => void
-  ) => {
-    e.preventDefault();
-    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-      const file = e.dataTransfer.files[0];
-      onChange(file);
-      setFilePreview(file.name);
-    }
-  };
-
-  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-  };
 
   async function onSubmit(data: FormValues) {
     toast.success("Catalog mapping has been created");
@@ -105,7 +76,7 @@ export default function UploadMappingsForm() {
           {!data?.central && <CentralCatalogAlert />}
           {!data?.catalogs && <CatalogToAlert />}
 
-          <FormItem className="space-y-2">
+          <FormItem className="space-y-1">
             <FormLabel>Central catalog</FormLabel>
             <FormControl>
               <Input
@@ -121,7 +92,7 @@ export default function UploadMappingsForm() {
             control={form.control}
             name="catalogTo"
             render={({ field }) => (
-              <FormItem className="space-y-2">
+              <FormItem className="space-y-1">
                 <FormLabel className="gap-1">
                   Catalog to<span className="text-red-500">*</span>
                 </FormLabel>
@@ -154,44 +125,22 @@ export default function UploadMappingsForm() {
             disabled={!data?.catalogs.length || !data?.central}
             //eslint-disable-next-line @typescript-eslint/no-unused-vars
             render={({ field: { onChange, value, ...rest } }) => (
-              <FormItem className="space-y-2">
+              <FormItem className="space-y-1">
                 <FormLabel className="gap-1">
-                  File<span className="text-red-500">*</span>
+                  Mapping File<span className="text-red-500">*</span>
                 </FormLabel>
                 <FormControl>
-                  <div
-                    className={`border-2 border-dashed ${
-                      form.formState.errors.file ? "border-red-500" : ""
-                    } rounded-md p-8 flex flex-col items-center justify-center cursor-pointer`}
-                    onDrop={(e) => handleDrop(e, onChange)}
-                    onDragOver={handleDragOver}
-                    onClick={() =>
-                      document.getElementById("file-upload")?.click()
+                  <DropFileInput
+                    accept=".csv"
+                    formError={!!form.formState.errors.file}
+                    onChange={onChange}
+                    onInvalidFile={() =>
+                      toast.error(
+                        "Invalid file type. Please upload a valid file."
+                      )
                     }
-                  >
-                    <input
-                      id="file-upload"
-                      type="file"
-                      className="hidden"
-                      accept=".csv,.xlsx"
-                      onChange={(e) => handleFileChange(e, onChange)}
-                      {...rest}
-                    />
-                    <div className="w-16 h-16 mb-4 text-gray-500 flex items-center justify-center border-2 rounded-md">
-                      <Upload className="h-8 w-8" />
-                    </div>
-                    <p className="text-sm text-gray-700 mb-1">
-                      Drag the file here or click to select
-                    </p>
-                    <p className="text-xs text-gray-500">
-                      (accepted types: .csv, .xlsx)
-                    </p>
-                    {filePreview && (
-                      <p className="mt-2 text-sm font-medium text-indigo-800">
-                        {filePreview}
-                      </p>
-                    )}
-                  </div>
+                    {...rest}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
