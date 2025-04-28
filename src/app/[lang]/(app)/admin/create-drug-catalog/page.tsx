@@ -98,7 +98,8 @@ export default function CreateDrugCatalog() {
             />
             <Button
               type="submit"
-              className="bg-indigo-700 hover:bg-indigo-700/90 text-white h-9 w-full sm:w-1/4 mt-5 ml-auto mr-0"
+              variant="defaultIndigo"
+              className="w-full sm:w-1/4 mt-5 ml-auto mr-0"
               disabled={isSubmitting}
             >
               Create
