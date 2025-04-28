@@ -13,6 +13,14 @@ export interface TypedResponse<T> extends Response {
 }
 
 function buildOptions(accessToken?: string, init?: RequestInit) {
+  if (init?.body && init.body instanceof FormData) {
+    const headers = {
+      ...init?.headers,
+      Authorization: `Bearer ${accessToken}`,
+    };
+    return { ...init, headers };
+  }
+
   const headers = {
     ...init?.headers,
     "Content-Type": "application/json",
@@ -58,12 +66,11 @@ export async function authApi<TJson>(
   return response as TypedResponse<TJson>;
 }
 
-export async function uploadFormData<TJson>(
+export async function authApiForm<TJson>(
   path: string,
   formData: FormData,
   userCookiesFromServer?: ReadonlyRequestCookies
 ): Promise<TypedResponse<TJson>> {
-
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
   const url = `${BASE_URL}${path}`;
 
@@ -91,7 +98,7 @@ export async function uploadFormData<TJson>(
         body: formData,
       });
     } else {
-      // pushRoute("/logout"); 
+      // pushRoute("/logout");
       throw new Error("Failed to refresh token");
     }
   }
@@ -100,7 +107,8 @@ export async function uploadFormData<TJson>(
   if (response.status === 401 && userCookiesFromServer) {
     const refreshToken = userCookiesFromServer.get("x-refresh-token")?.value;
     if (refreshToken) {
-      const newAccessToken = await AuthenticationService.getNewAccessTokenOnServer(refreshToken);
+      const newAccessToken =
+        await AuthenticationService.getNewAccessTokenOnServer(refreshToken);
       response = await fetch(url, {
         method: "POST",
         headers: {
@@ -108,7 +116,7 @@ export async function uploadFormData<TJson>(
         },
         body: formData,
       });
-      // if (response.status === 401) redirect("/logout"); 
+      // if (response.status === 401) redirect("/logout");
     } else {
       // redirect("/logout");
     }

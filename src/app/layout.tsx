@@ -1,6 +1,8 @@
 import { Montserrat } from "next/font/google";
 import "./globals.css";
+import { Toaster } from "@/components/ui/sonner";
 import UserContextProvider from "@/providers/user-provider";
+import QueryProvider from "@/providers/query-provider";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -14,11 +16,13 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-
   return (
     <html lang="en">
       <body className={`${montserrat.variable} antialiased bg-neutral-200`}>
-        <UserContextProvider>{children}</UserContextProvider>
+        <QueryProvider>
+          <UserContextProvider>{children}</UserContextProvider>
+        </QueryProvider>
+        <Toaster position="top-center" richColors theme="light" />
       </body>
     </html>
   );
