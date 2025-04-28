@@ -1,8 +1,9 @@
 import "./globals.css";
-import ProvidersWrapper from "@/providers";
 import { cookies } from "next/headers";
 import { Locale } from "@/locale/i18n-config";
-import getDictionary from "@/locale/dictionary";
+import UserContextProvider from "@/providers/user-provider";
+import QueryProvider from "@/providers/query-provider";
+import { Toaster } from "@/components/ui/sonner";
 
 
 async function getLocaleCookie() {
@@ -16,13 +17,13 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const lang = await getLocaleCookie();
-  const dictionary = await getDictionary(lang);
-
   return (
     <html lang="en">
       <body className="antialiased bg-gradient-to-b from-sky-100 to-sky-200">
-        <ProvidersWrapper dictionary={dictionary}>{children}</ProvidersWrapper>
+        <QueryProvider>
+          <UserContextProvider>{children}</UserContextProvider>
+        </QueryProvider>
+        <Toaster position="top-center" richColors theme="light" />
       </body>
     </html>
   );

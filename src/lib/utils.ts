@@ -24,3 +24,15 @@ export function useBreakpoint() {
 
   return { isSM_640, isMD_768, isLG_1024, isXL }
 }
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function clog(...inputs: any[]) {
+  const date = new Date()
+  const time = date.toLocaleTimeString("en-US", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  })
+  // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+  process.env.NODE_ENV !== "production" && console.log(`[${time}] `, ...inputs);
+}
