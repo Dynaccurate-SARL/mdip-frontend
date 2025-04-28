@@ -39,8 +39,9 @@ export default function RelatedPosts({ posts }: { posts: RelatedPost[] }) {
   }
 
   return (
-    <div className="relative w-full border shadow-md p-4 rounded-lg bg-white/85">
-      <div className="flex items-center justify-between mb-6 max-w-[900px]">
+    <div className="relative w-full max-w-7xl border shadow-md p-4 rounded-lg bg-white/85">
+
+      <div className="flex items-center justify-between max-w-7xl">
         <PageTitle>
           Catch up on our latest&nbsp;posts
         </PageTitle>
@@ -68,11 +69,11 @@ export default function RelatedPosts({ posts }: { posts: RelatedPost[] }) {
 
       <div 
         ref={scrollContainerRef} 
-        className={`flex overflow-x-auto w-full ${isXL && "max-w-[900px]"} ${isLG_1024 && "max-w-[700px]"} ${isMD_768 && "max-w-[550px]"} ${isSM_640 && "max-w-[300px]"} pb-4 px-4 space-x-4 scrollbar-hide snap-x`}>
+        className={`flex w-full ${isXL && "max-w-[1250px]"} ${isLG_1024 && "max-w-[750px]"} ${isMD_768 && "max-w-[700px]"} ${isSM_640 && "max-w-[300px]"} overflow-x-auto overflow-y-hidden flex-nowrap scrollbar-hide snap-x px-4 py-2`}>
         {posts.map((post) => (
           <div key={post.id} className="snap-start flex-none w-[280px] md:w-[320px]">
             <Link href={post.href}>
-              <Card className="h-full flex flex-col overflow-hidden">
+              <Card className="mr-4 h-full flex flex-col overflow-hidden">
                 <div className="aspect-video relative bg-muted">
                   <img
                     src={post.image || "/placeholder.svg"}

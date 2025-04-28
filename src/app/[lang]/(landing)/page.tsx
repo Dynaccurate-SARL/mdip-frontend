@@ -152,28 +152,36 @@ export default function Home() {
           </div>
         )}
 
-        <div className="w-full h-fit bg-white/85 flex justify-center rounded-b-lg py-4">
-          <div className={`w-11/12 lg:w-8/12 flex flex-col items-center gap-y-4 gap-x-4 md:flex-row md:justify-between md:gap-y-0`}>
-            <Image
-              src={logoDynaccurate}
-              alt="Dynaccurate Logo"
-              width={isSM_640 ? 250 : isMD_768 ? 300 : isLG_1024 ? 200 : 220}
-              className="object-contain h-[70px]"
-            />
-            <Image
-              src={logoPillCheck}
-              alt="Pillcheck Logo"
-              width={isSM_640 ? 250 : isMD_768 ? 300 : isLG_1024 ? 200 : 220}
-              className="object-contain h-[70px]"
-            />
-            <Image
-              src={logoSargasso}
-              alt="Sargasso Logo"
-              width={isSM_640 ? 250 : isMD_768 ? 300 : isLG_1024 ? 200 : 220}
-              className="object-contain h-[70px]"
-            />
-          </div>
-        </div>
+<div className="w-full h-fit bg-white/85 flex justify-center rounded-b-lg py-4">
+  <div className="w-11/12 lg:w-8/12 flex flex-col items-center gap-y-4 gap-x-4 md:flex-row md:justify-between md:gap-y-0">
+    
+    <div className="flex-1 flex justify-center">
+      <Image
+        src={logoDynaccurate}
+        alt="Dynaccurate Logo"
+        className="object-contain w-full max-w-4/5 h-[70px]"
+      />
+    </div>
+    
+    <div className="flex-1 flex justify-center">
+      <Image
+        src={logoPillCheck}
+        alt="Pillcheck Logo"
+        className="object-contain w-full max-w-4/5 h-[70px]"
+      />
+    </div>
+    
+    <div className="flex-1 flex justify-center">
+      <Image
+        src={logoSargasso}
+        alt="Sargasso Logo"
+        className="object-contain w-full max-w-4/5 h-[70px]"
+      />
+    </div>
+
+  </div>
+</div>
+
       </div>
 
       <div className="flex flex-col items-center gap-y-8 pb-4 px-4 lg:px-0">

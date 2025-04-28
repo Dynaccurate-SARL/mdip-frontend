@@ -7,7 +7,7 @@ import TextInput from "@/components/ui/text-input";
 import { Button } from "@/components/ui/button";
 import { PageTitle } from "../ui/custom-texts";
 
-//all provisory
+
 
 const contactZodSchema = () =>
   z.object({
@@ -39,7 +39,7 @@ export default function ContactUs() {
 
         <form 
           onSubmit={handleSubmit(contactUs)} 
-          className="rounded-lg p-4 w-full border shadow-md bg-white/85"
+          className="rounded-lg p-4 w-full border shadow-md bg-white/85 max-w-7xl"
         >
           <div>
             <PageTitle>Contact Us</PageTitle>
