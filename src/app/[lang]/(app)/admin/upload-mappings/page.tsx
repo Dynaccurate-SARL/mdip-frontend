@@ -23,7 +23,6 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { clog } from "@/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { CatalogData, getCatalogs } from "@/services/catalogs";
 import { Input } from "@/components/ui/input";
@@ -153,6 +152,7 @@ export default function UploadMappingsForm() {
             control={form.control}
             name="file"
             disabled={!data?.catalogs.length || !data?.central}
+            //eslint-disable-next-line @typescript-eslint/no-unused-vars
             render={({ field: { onChange, value, ...rest } }) => (
               <FormItem className="space-y-2">
                 <FormLabel className="gap-1">
