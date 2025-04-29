@@ -7,7 +7,7 @@ import drugReceptors from "@assets/illustrations/drug-receptors.png"
 import drugUptake from "@assets/illustrations/drug-uptake.png"
 import drugBreakdown from "@assets/illustrations/drug-breakdown.png"
 
-export default function AboutUs() {
+export default function PharmacogenomicsPage() {
 
   const citationsStyle = 'flex flex-col gap-y-2 text-sm text-slate-600';
   
