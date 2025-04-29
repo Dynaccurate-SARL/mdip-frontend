@@ -19,12 +19,12 @@ return (
 );
 }
 
-interface ParagraphProps {
+interface PageTitleProps {
     children?: string | React.ReactNode;
     className?: string;
 }
 
-export function PageTitle({ children, className }: ParagraphProps) {
+export function PageTitle({ children, className }: PageTitleProps) {
   return (
     <h1
       className={twMerge(
