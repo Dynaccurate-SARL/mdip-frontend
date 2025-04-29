@@ -44,13 +44,13 @@ interface ParagraphProps {
 
 export function Paragraph({ children, className }: ParagraphProps) {
 return (
-  <h1
+  <p
     className={twMerge(
       "text-sm md:text-base text-justify text-gray-700 leading-relaxed",
       className
     )}
   >
     {children}
-  </h1>
+  </p>
 );
 }
