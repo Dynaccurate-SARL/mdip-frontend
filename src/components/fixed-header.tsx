@@ -26,7 +26,7 @@ export default function FixedHeader() {
   
   const menuItems = [
     { href: "/", label: "Home" },
-    { href: "#", label: "About\u00A0Us" },
+    { href: "/about-us", label: "About\u00A0Us" },
     { href: "#", label: "Pharmacogenomics" },
     { href: "#", label: "Technologies" },
     { href: "#", label: "Blog" },
