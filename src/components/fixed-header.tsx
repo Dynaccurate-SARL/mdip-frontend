@@ -7,7 +7,6 @@ import { Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet"
 import { HeaderTitle } from "./ui/custom-texts"
-import { useBreakpoint } from "@/lib/utils"
 
 export default function FixedHeader() {
   const [isSheetOpen, setIsSheetOpen] = useState(false)
@@ -21,12 +20,10 @@ export default function FixedHeader() {
       {children}
     </Link>
   );
-
-  const { isXL } = useBreakpoint()
   
   const menuItems = [
     { href: "/", label: "Home" },
-    { href: "/about-us", label: "About\u00A0Us" },
+    { href: "#", label: "About\u00A0Us" },
     { href: "#", label: "Pharmacogenomics" },
     { href: "#", label: "Technologies" },
     { href: "#", label: "Blog" },
@@ -54,49 +51,46 @@ export default function FixedHeader() {
           </HeaderTitle>
         </div>
 
-        {isXL ? (
-          <nav className="flex items-center gap-6">
-            {menuItems.map((item, index) => item.isButton ? (
-              <MenuItem key={index} href={item.href}>
-          <Button size="sm" variant={"default"}>
-            {item.label}
-          </Button>
-              </MenuItem>
-            ) : (
-              <MenuItem key={index} href={item.href} className={`${menuItemStyle}, mx-2`}>
+        <nav className="hidden lg:block">
+          {menuItems.map((item, index) => item.isButton ? (
+            <MenuItem key={index} href={item.href}>
+        <Button size="sm" variant={"default"}>
           {item.label}
-              </MenuItem>
-            ))}
-          </nav>
-        ) : (
-          <>
-            <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-              <SheetTrigger asChild className="lg:hidden">
-                <Button variant="ghost" size="icon" className="focus:outline-none">
-                  <Menu className="h-10 w-10" />
-                  <span className="sr-only">Toggle menu</span>
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right" className="w-[80%] sm:w-[350px]">
-                <SheetTitle className="sr-only">Menu</SheetTitle>
-                <nav className="flex flex-col gap-4 mt-8 p-4">
-                  {menuItems.map((item, index) => item.isButton ? (
-                    <MenuItem key={index} href={item.href}>
-                      <Button size="sm" variant={"default"}>
-                        {item.label}
-                      </Button>
-                    </MenuItem>
-                  ) : (
-                    <MenuItem key={index} href={item.href} className={menuItemStyle}>
-                      {item.label}
-                    </MenuItem>
-                  ))}
-                </nav>
-              </SheetContent>
-            </Sheet>
-          </>
-        )}
+        </Button>
+            </MenuItem>
+          ) : (
+            <MenuItem key={index} href={item.href} className={`${menuItemStyle}, mx-4`}>
+        {item.label}
+            </MenuItem>
+          ))}
+        </nav>
 
+        <div className="lg:hidden">
+          <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
+            <SheetTrigger asChild className="lg:hidden">
+              <Button variant="ghost" size="icon" className="focus:outline-none">
+                <Menu className="h-10 w-10" />
+                <span className="sr-only">Toggle menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[80%] sm:w-[350px]">
+              <SheetTitle className="sr-only">Menu</SheetTitle>
+              <nav className="flex flex-col gap-4 mt-8 p-4">
+                {menuItems.map((item, index) => item.isButton ? (
+                  <MenuItem key={index} href={item.href}>
+                    <Button size="sm" variant={"default"}>
+                      {item.label}
+                    </Button>
+                  </MenuItem>
+                ) : (
+                  <MenuItem key={index} href={item.href} className={menuItemStyle}>
+                    {item.label}
+                  </MenuItem>
+                ))}
+              </nav>
+            </SheetContent>
+          </Sheet>
+        </div>
 
       </div>
 

@@ -5,7 +5,6 @@ import { Heart, ChevronLeft, ChevronRight } from "lucide-react"
 import Link from "next/link"
 import { useRef } from "react"
 import { PageTitle } from "../ui/custom-texts"
-import { useBreakpoint } from "@/lib/utils"
 
 interface RelatedPost {
   id: number
@@ -17,8 +16,6 @@ interface RelatedPost {
 
 export default function RelatedPosts({ posts }: { posts: RelatedPost[] }) {
   const scrollContainerRef = useRef<HTMLDivElement>(null)
-
-  const { isSM_640, isMD_768, isLG_1024, isXL } = useBreakpoint()
 
   const scrollLeft = () => {
     if (scrollContainerRef.current) {
@@ -69,7 +66,7 @@ export default function RelatedPosts({ posts }: { posts: RelatedPost[] }) {
 
       <div 
         ref={scrollContainerRef} 
-        className={`flex w-full ${isXL && "max-w-[1250px]"} ${isLG_1024 && "max-w-[750px]"} ${isMD_768 && "max-w-[700px]"} ${isSM_640 && "max-w-[300px]"} overflow-x-auto overflow-y-hidden flex-nowrap scrollbar-hide snap-x px-4 py-2`}>
+        className={`flex max-w-[300px] md:max-w-[700px] lg:max-w-[750px] xl:max-w-[1250px] overflow-x-auto overflow-y-hidden flex-nowrap scrollbar-hide snap-x px-4 py-2`}>
         {posts.map((post) => (
           <div key={post.id} className="snap-start flex-none w-[280px] md:w-[320px]">
             <Link href={post.href}>
