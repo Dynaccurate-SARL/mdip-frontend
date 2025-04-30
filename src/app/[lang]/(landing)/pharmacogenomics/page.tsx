@@ -20,7 +20,7 @@ export default function PharmacogenomicsPage() {
             <PageTitle>What is Pharmacogenomics?</PageTitle>
             <div className="flex flex-col gap-y-2">
               <Paragraph>
-                Pharmacogenomics is a field of medicine that investigates how a person’s genetic makeup 
+                Pharmacogenomics is a field of medicine that investigates how a person&#39;s genetic makeup 
                 may affect how their body processes certain medications[1]. In some cases, your DNA can 
                 affect whether you have a bad reaction to a drug or whether a drug helps you or has no 
                 effect. Pharmacogenomics can improve your health by helping you know ahead of time whether 
@@ -32,7 +32,7 @@ export default function PharmacogenomicsPage() {
                 drugs interact with your body in many ways, depending both on how you take the drug and where 
                 the drug acts in your body. After you take a drug, your body needs to break it down and get 
                 it to the intended area. Your DNA can affect multiple steps in this process to influence how you 
-                respond to the drug. Let's take a look at some of their examples below. A direct link to their 
+                respond to the drug. Let&#39;s take a look at some of their examples below. A direct link to their 
                 page is given in citations at the base of this page.
               </Paragraph>
             </div>
