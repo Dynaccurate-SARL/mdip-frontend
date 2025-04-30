@@ -7,7 +7,6 @@ import { Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet"
 import { HeaderTitle } from "./ui/custom-texts"
-import { useBreakpoint } from "@/lib/utils"
 
 export default function FixedHeader() {
   const [isSheetOpen, setIsSheetOpen] = useState(false)
@@ -21,8 +20,6 @@ export default function FixedHeader() {
       {children}
     </Link>
   );
-
-  const { isXL } = useBreakpoint()
   
   const menuItems = [
     { href: "/", label: "Home" },
