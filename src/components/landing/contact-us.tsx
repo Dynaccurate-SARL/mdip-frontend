@@ -32,22 +32,18 @@ export default function ContactUs() {
   });
 
   async function onSubmit(data: ContactUsFormSchema) {
-    try {
-      await emailjs.send(
-        "service_ugg2cur",
-        "template_7xob3d7",
-        {
-          firstname: data.firstname,
-          lastName: data.lastName,
-          email: data.email,
-          message: data.message,
-        },
-        "HvuLeTBerA_c7n02u"
-      );
-      alert("Message sent successfully!");
-    } catch (error) {
-      alert("There was an error sending your message. Please try again later.");
-    }
+    await emailjs.send(
+      "service_ugg2cur",
+      "template_7xob3d7",
+      {
+        firstname: data.firstname,
+        lastName: data.lastName,
+        email: data.email,
+        message: data.message,
+      },
+      "HvuLeTBerA_c7n02u"
+    );
+    alert("Message sent successfully!");
   }
 
   return (
