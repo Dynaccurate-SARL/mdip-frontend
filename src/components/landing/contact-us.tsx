@@ -6,7 +6,7 @@ import Input from "@/components/ui/label-error-input";
 import TextInput from "@/components/ui/text-input";
 import { Button } from "@/components/ui/button";
 import { PageTitle } from "../ui/custom-texts";
-
+import emailjs from "emailjs-com";
 
 
 const contactZodSchema = () =>
@@ -31,56 +31,69 @@ export default function ContactUs() {
     resolver: zodResolver(contactZodSchema()),
   });
 
-  async function contactUs() {
-    console.log('')
+  async function onSubmit(data: ContactUsFormSchema) {
+    try {
+      await emailjs.send(
+        "service_ugg2cur",
+        "template_7xob3d7",
+        {
+          firstname: data.firstname,
+          lastName: data.lastName,
+          email: data.email,
+          message: data.message,
+        },
+        "HvuLeTBerA_c7n02u"
+      );
+      alert("Message sent successfully!");
+    } catch (error) {
+      alert("There was an error sending your message. Please try again later.");
+    }
   }
 
   return (
-
-        <form 
-          onSubmit={handleSubmit(contactUs)} 
-          className="rounded-lg p-4 w-full border shadow-md bg-white/85 max-w-7xl"
-        >
-          <div>
-            <PageTitle>Contact Us</PageTitle>
-            <div className="flex flex-col">
-              <Input
-                helper={errors.firstname?.message}
-                label="First name*"
-                {...register("firstname")}
-                defaultValue={""}
-                inputBG="bg-white"
-              />
-              <Input
-                helper={errors.lastName?.message}
-                label="Last Name*"
-                {...register("lastName")}
-                defaultValue={""}
-                inputBG="bg-white"
-              />
-              <Input
-                helper={errors.email?.message}
-                label="E-mail*"
-                {...register("email")}
-                defaultValue={""}
-                inputBG="bg-white"
-              />
-              <TextInput
-                label="Message"
-                {...register("message")}
-                defaultValue={""}
-                inputBG="bg-white"
-              />
-              <Button
-                type="submit"
-                className="bg-sky-500 hover:bg-sky-700/90 text-white h-9 w-full sm:w-1/4 mt-5 ml-auto mr-0"
-                disabled={isSubmitting}
-              >
-                Submit
-              </Button>
-            </div>
-          </div>
-        </form>
-
+    <form 
+      className="rounded-lg p-4 w-full border shadow-md bg-white/85 max-w-7xl"
+      onSubmit={handleSubmit(onSubmit)}
+    >
+      <div>
+        <PageTitle>Contact Us</PageTitle>
+        <div className="flex flex-col">
+          <Input
+            helper={errors.firstname?.message}
+            label="First name*"
+            {...register("firstname")}
+            defaultValue={""}
+            inputBG="bg-white"
+          />
+          <Input
+            helper={errors.lastName?.message}
+            label="Last Name*"
+            {...register("lastName")}
+            defaultValue={""}
+            inputBG="bg-white"
+          />
+          <Input
+            helper={errors.email?.message}
+            label="E-mail*"
+            {...register("email")}
+            defaultValue={""}
+            inputBG="bg-white"
+          />
+          <TextInput
+            label="Message"
+            {...register("message")}
+            defaultValue={""}
+            inputBG="bg-white"
+          />
+          <Button
+            type="submit"
+            className="bg-sky-500 hover:bg-sky-700/90 text-white h-9 w-full sm:w-1/4 mt-5 ml-auto mr-0"
+            disabled={isSubmitting}
+          >
+            Submit
+          </Button>
+        </div>
+      </div>
+    </form>
   )
 }
