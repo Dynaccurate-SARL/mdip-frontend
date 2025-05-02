@@ -1,14 +1,14 @@
 "use client"
-import logo from "@assets/logo-sargasso.png"
-import { useEffect, useState } from "react"
+import mdipLogo from "@assets/mdip-logo.png"
+import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet"
+import { HeaderTitle } from "./ui/custom-texts"
 
 export default function FixedHeader() {
-  const [isScrolled, setIsScrolled] = useState(false)
   const [isSheetOpen, setIsSheetOpen] = useState(false)
 
   const MenuItem: React.FC<{ 
@@ -22,70 +22,78 @@ export default function FixedHeader() {
   );
   
   const menuItems = [
-    { href: "/login", label: "Admin Area", isButton: true },
     { href: "/", label: "Home" },
-    { href: "#", label: "About Us" },
+    { href: "#", label: "About\u00A0Us" },
     { href: "#", label: "Pharmacogenomics" },
     { href: "#", label: "Technologies" },
-    { href: "#", label: "Medication Search" },
+    { href: "#", label: "Blog" },
+    { href: "#", label: "Medication\u00A0Search" },
+    { href: "/login", label: "Admin Area", isButton: true },
   ];
 
-  const menuItemStyle = "text-sm font-medium text-gray-700 hover:text-gray-900"
-  const buttonItemStyle = "bg-indigo-700 hover:bg-indigo-700/90 text-white"
-
-  // Handle scroll effect
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10)
-    }
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+  const menuItemStyle = "text-sm font-semibold text-sky-600 hover:text-sky-100"
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-background/95 backdrop-blur-sm" : "bg-background"
-      }`}
+      className="fixed flex flex-col items-center top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/95 shadow-lg"
     >
-      <div className="max-w-[95vw] md:max-w-[90vw] lg:max-w-[90vw] mx-auto flex items-center justify-between h-16 px-4">
-        <Link href="/">
-          <Image
-            src={logo}
-            alt="NGI Sargasso Logo"
-            width={180}
-            height={50}
-            className="object-contain h-8"
-            priority
-          />
-        </Link>
+      <div className="w-full max-w-full md:max-w-[95vw] lg:max-w-[90vw] flex items-center justify-between h-22 px-4">
+        <div className="flex h-22 items-center justify-start">
+            <Image
+              src={mdipLogo}
+              alt="logo"
+              className="object-contain h-[80%] w-auto"
+            />
 
-        <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-          <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="focus:outline-none">
-              <Menu className="h-10 w-10" />
-              <span className="sr-only">Toggle menu</span>
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="right" className="w-[80%] sm:w-[350px]">
-            <SheetTitle className="sr-only">Menu</SheetTitle>
-            <nav className="flex flex-col gap-4 mt-8 p-4">
-              {menuItems.map((item, index) => item.isButton ? (
-                <MenuItem key={index} href={item.href}>
-                  <Button size="sm" className={buttonItemStyle}>
+          <HeaderTitle className="ml-4 mt-3">
+            <div>Medications&nbsp;Data</div>
+            <div>Interoperability&nbsp;Project</div>
+          </HeaderTitle>
+        </div>
+
+        <nav className="hidden lg:block">
+          {menuItems.map((item, index) => item.isButton ? (
+            <MenuItem key={index} href={item.href}>
+        <Button size="sm" variant={"default"}>
+          {item.label}
+        </Button>
+            </MenuItem>
+          ) : (
+            <MenuItem key={index} href={item.href} className={`${menuItemStyle}, mx-4`}>
+        {item.label}
+            </MenuItem>
+          ))}
+        </nav>
+
+        <div className="lg:hidden">
+          <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
+            <SheetTrigger asChild className="lg:hidden">
+              <Button variant="ghost" size="icon" className="focus:outline-none">
+                <Menu className="h-10 w-10" />
+                <span className="sr-only">Toggle menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[80%] sm:w-[350px]">
+              <SheetTitle className="sr-only">Menu</SheetTitle>
+              <nav className="flex flex-col gap-4 mt-8 p-4">
+                {menuItems.map((item, index) => item.isButton ? (
+                  <MenuItem key={index} href={item.href}>
+                    <Button size="sm" variant={"default"}>
+                      {item.label}
+                    </Button>
+                  </MenuItem>
+                ) : (
+                  <MenuItem key={index} href={item.href} className={menuItemStyle}>
                     {item.label}
-                  </Button>
-                </MenuItem>
-              ) : (
-                <MenuItem key={index} href={item.href} className={menuItemStyle}>
-                  {item.label}
-                </MenuItem>
-              ))}
-            </nav>
-          </SheetContent>
-        </Sheet>
+                  </MenuItem>
+                ))}
+              </nav>
+            </SheetContent>
+          </Sheet>
+        </div>
+
       </div>
-      <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-indigo-700 to-cyan-700"></div>
+
     </header>
   )
 }
