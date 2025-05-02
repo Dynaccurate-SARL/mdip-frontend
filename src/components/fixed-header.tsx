@@ -23,11 +23,12 @@ export default function FixedHeader() {
   
   const menuItems = [
     { href: "/", label: "Home" },
-    { href: "#", label: "About\u00A0Us" },
-    { href: "#", label: "Pharmacogenomics" },
-    { href: "#", label: "Technologies" },
-    { href: "#", label: "Blog" },
-    { href: "#", label: "Medication\u00A0Search" },
+    { href: "/about-us", label: "About\u00A0Us" },
+    { href: "/blog", label: "Blog" },
+    { href: "/contact", label: "Contact" },
+    { href: "/pharmacogenomics", label: "Pharmacogenomics" },
+    { href: "/technologies", label: "Technologies" },
+    { href: "/medication-search", label: "Medication\u00A0Search" },
     { href: "/login", label: "Admin Area", isButton: true },
   ];
 
