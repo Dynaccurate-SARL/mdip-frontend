@@ -37,12 +37,12 @@ export function PageTitle({ children, className }: PageTitleProps) {
   );
 }
 
-interface ParagraphProps {
+interface PageTitleProps {
   children?: string | React.ReactNode;
   className?: string;
 }
 
-export function Paragraph({ children, className }: ParagraphProps) {
+export function Paragraph({ children, className }: PageTitleProps) {
 return (
   <p
     className={twMerge(
