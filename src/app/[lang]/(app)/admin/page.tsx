@@ -6,7 +6,7 @@ export default function AdminPage() {
     "w-[200px] h-[200px] flex flex-col justify-center items-center p-4 shadow-md border-1 rounded-lg bg-white";
 
   return (
-    <div>
+    <>
       <div className="w-full border-1 p-4 rounded-lg shadow-md bg-white">
         Hello, admin!
       </div>
@@ -36,6 +36,6 @@ export default function AdminPage() {
           </div>
         </Link>
       </div>
-    </div>
+    </>
   );
 }

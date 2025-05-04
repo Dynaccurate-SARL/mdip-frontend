@@ -1,17 +1,11 @@
-"use client"
-import BasicCard from "@/components/landing/basic-card";
+"use client";
+
 import ContactUs from "@/components/landing/contact-us";
-import { PageTitle, Paragraph } from "@/components/ui/custom-texts";
 import Image from "next/image";
-import logoSargasso from "@assets/logo-sargasso.png"
-import logoPillCheck from "@assets/logo-pillcheck.png"
-import logoDynaccurate from "@assets/logo-dynaccurate.png"
-import bannerDesktop from "@assets/banner-desktop.png"
-import bannerMobile from "@assets/banner-mobile.png"
-import bannerTablet from "@assets/banner-tablet.png"
 import RelatedPosts from "@/components/landing/related-posts";
-import { Database, Network, PillBottle } from "lucide-react";
-import { useBreakpoint } from "@/lib/utils";
+import { Database, Network, PillBottle, Search } from "lucide-react";
+import { LinkButton } from "@/components/ui/link-button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const relatedPosts = [
   {
@@ -19,182 +13,108 @@ const relatedPosts = [
     title: "Advanced Next.js Routing Strategies",
     likes: 25,
     image: "https://picsum.photos/854/480",
-    href: 'https://www.amazon.com.br/'
+    href: "https://www.amazon.com.br/",
   },
   {
     id: 2,
     title: "Optimizing Images in Next.js Applications",
     likes: 30,
     image: "https://picsum.photos/854/480",
-    href: 'https://www.amazon.com.br/'
+    href: "https://www.amazon.com.br/",
   },
   {
     id: 3,
     title: "Building a Blog with Next.js and Tailwind",
     likes: 35,
     image: "https://picsum.photos/854/480",
-    href: 'https://www.amazon.com.br/'
+    href: "https://www.amazon.com.br/",
   },
   {
     id: 4,
     title: "Server Components vs. Client Components",
     likes: 40,
     image: "https://picsum.photos/854/480",
-    href: 'https://www.amazon.com.br/'
+    href: "https://www.amazon.com.br/",
   },
   {
     id: 5,
     title: "Next.js Authentication Patterns",
     likes: 45,
     image: "https://picsum.photos/854/480",
-    href: 'https://www.amazon.com.br/'
+    href: "https://www.amazon.com.br/",
   },
 ];
 
 export default function Home() {
-
-  const { isSM_640, isMD_768, isLG_1024, isXL } = useBreakpoint()
-  
   return (
-    <div className="flex flex-col items-center gap-y-8">
-      <div className="w-full shadow-lg">
-        {isSM_640 && (
-          <div className="relative w-full">
-
-            <Image
-              src={bannerMobile}
-              alt="Banner Mobile"
-              className="w-full"
-            />
-
-            <div className="flex flex-col items-center md:flex-row absolute top-1/8">
-              <div className="flex flex-col gap-y-4 text-sm mx-4 text-white text-justify drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
-                <p>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula.
-                </p>
-                <p>
-                  Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor. Ut in nulla enim. Phasellus molestie magna non est bibendum.
-                </p>
-              </div>
-        
-              <button className="bg-white/90 hover:bg-white transition-colors duration-300 
-                                text-sky-600 font-bold py-3 px-6 rounded-full
-                                text-md md:text-xl shadow-lg
-                                flex items-center gap-2 mt-6">
-                Search for medications
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        )}
-
-        {(isMD_768 || isLG_1024)  && (
-          <div className="relative w-full flex flex-col md:flex-row md:items-center md:justify-center">
-            <Image
-              src={bannerTablet}
-              alt="Banner Tablet"
-              className="w-full"
-            />
-
-            <div className="absolute flex flex-col items-center md:flex-row top-1/8 w-full px-4">
-              <div className="flex flex-col gap-y-4 md:w-2/3 text-md mx-4 text-white text-justify drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
-                <p>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula.
-                </p>
-                <p>
-                  Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor. Ut in nulla enim. Phasellus molestie magna non est bibendum.
-                </p>
-              </div>
-        
-              <button className="bg-white/90 hover:bg-white transition-colors duration-300 
-                                text-sky-600 font-bold py-3 px-6 rounded-full md:w-1/3
-                                text-lg shadow-lg
-                                flex items-center gap-2 mt-6 mx-4">
-                Search for medications
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        )}
-
-        {isXL && (
-          <div className="relative w-full">
-            <Image
-              src={bannerDesktop}
-              alt="Banner Desktop"
-              className="w-full h-auto object-cover"
-            />
-            
-            <div className="absolute top-1/4 left-8 max-w-1/2 text-white space-y-4">
-              <p className="text-md drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula.
-              </p>
-              <p className="text-md drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
-                Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor. Ut in nulla enim. Phasellus molestie magna non est bibendum.
+    <>
+      <section className="w-full shadow-lg">
+        <div className="w-full bg-[url('/assets/banner-desktop.png')] bg-cover">
+          <div className="container py-12 md:py-24 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div className="w-full md:w-1/2 text-white space-y-4">
+              <h2 className="text-2xl md:text-3xl font-bold">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam
+                in dui mauris. Vivamus hendrerit arcu sed erat molestie
+                vehicula.
+              </h2>
+              <p className="text-sky-100">
+                Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor.
+                Ut in nulla enim. Phasellus molestie magna non est bibendum.
               </p>
             </div>
-      
-            <div className="absolute top-1/2 right-18 transform -translate-y-1/2">
-              <button className="bg-white/90 hover:bg-white transition-colors duration-300 
-                                text-sky-600 font-bold py-3 px-6 rounded-full
-                                text-lg md:text-xl shadow-lg
-                                flex items-center gap-2">
-                Search for medications
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        )}
 
-      <div className="w-full h-fit bg-white/85 flex justify-center rounded-b-lg py-4">
-        <div className="w-11/12 lg:w-8/12 flex flex-col items-center gap-y-4 gap-x-4 md:flex-row md:justify-between md:gap-y-0">
-          
-          <div className="flex-1 flex justify-center">
-            <Image
-              src={logoDynaccurate}
-              alt="Dynaccurate Logo"
-              className="object-contain w-full max-w-4/5 h-[70px]"
-            />
+            <LinkButton
+              href="/medication-search"
+              variant="secondary"
+              className="rounded-full h-12 px-4 shadow-2xl shadow-indigo-800 bg-indigo-700 text-white hover:bg-indigo-900"
+            >
+              <Search />
+              Search for medications
+            </LinkButton>
           </div>
-          
-          <div className="flex-1 flex justify-center">
-            <Image
-              src={logoPillCheck}
-              alt="Pillcheck Logo"
-              className="object-contain w-full max-w-4/5 h-[70px]"
-            />
-          </div>
-          
-          <div className="flex-1 flex justify-center">
-            <Image
-              src={logoSargasso}
-              alt="Sargasso Logo"
-              className="object-contain w-full max-w-4/5 h-[70px]"
-            />
-          </div>
-
         </div>
-      </div>
 
-      </div>
+        <div className="container">
+          <div className="flex items-center justify-evenly gap-6 max-md:flex-col  py-5">
+            <Image
+              src="/assets/logo-dynaccurate.png"
+              alt="Dynaccurate Logo"
+              className="object-contain"
+              width={230}
+              height={100}
+            />
 
-      <div className="flex flex-col items-center gap-y-8 pb-4 px-4 lg:px-0">
+            <Image
+              src="/assets/logo-pillcheck.png"
+              alt="Pillcheck Logo"
+              className="object-contain"
+              width={230}
+              height={100}
+            />
 
-        <BasicCard className="flex flex-col w-full text-justify gap-y-2" bgColor="bg-white/85">
-            <Paragraph>
+            <Image
+              src="/assets/logo-sargasso.png"
+              alt="Sargasso Logo"
+              className="object-contain"
+              width={230}
+              height={100}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Project Description */}
+      <section className="py-12 bg-white">
+        <div className="container space-y-8">
+          <div className="prose max-w-none">
+            <p>
               The Medications Data Interoperability Project (MDIP) is funded
               project conducted by Dynaccurate and Pillcheck to create a large
               scale database of linked medications sourced from the EU, Canada,
               UK and USA which will flag medications associated with potential
               pharmacogenomic impacts.
-            </Paragraph>
-            <Paragraph>
+            </p>
+            <p>
               Our project began in January 2025 and we are already gathering
               medications data from across the target countries in the EU, UK,
               USA and Canada. Behind the scenes we are building up our
@@ -203,94 +123,98 @@ export default function Home() {
               technology, we will be posting updates here for all stakeholders.
               We will also be expanding this website, so feel free to check back
               here regularly.
-            </Paragraph>
-        </BasicCard>
+            </p>
+          </div>
 
-        <div className="flex flex-col items-center gap-y-0 lg:gap-y-4">
-            <PageTitle className="drop-shadow-[0_0.5px_0.5px_rgba(0,0,0,0.8)]">Our objectives</PageTitle>
+          <h2 className="text-2xl font-bold text-center text-sky-600">
+            Our objectives
+          </h2>
 
-          <div className="flex flex-wrap gap-x-0 lg:gap-x-6 lg:flex-nowrap">
-            <BasicCard className="min-w-[225px] w-full lg:w-1/3 mt-4 lg:mt-0" bgColor="bg-white/85">
-              <Database size={100} strokeWidth={1} color="#1bb4a3"/>
-              <Paragraph className="font-semibold">
-                Using AI for Interoperability and Blockchain to combine open
-                source medications data into a user-friendly database.
-              </Paragraph>
-              <Paragraph>
-                We will be using AI technologies to achieve Semantic
-                Interoperability between different medications datasets published
-                or provided by public authorities, such as regulators, terminology
-                severs, medicines agencies or pharma industry bodies.
-              </Paragraph>
-              <Paragraph>
-                For each individual source, we will write the source to the Blockchain 
-                as a demonstration of how to ensure provenance.
-              </Paragraph>
-            </BasicCard>
+          <div className="grid lg:grid-cols-3 gap-6">
+            <Card>
+              <CardHeader className="flex flex-col items-center">
+                <Database className="h-12 w-12 text-emerald-500 mb-2" />
+                <CardTitle>Using AI for Interoperability</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p>
+                  Using AI for Interoperability and Blockchain to combine open
+                  source medications data into a user-friendly database.
+                </p>
+                <p className="mt-4">
+                  We will be using AI technologies to achieve Semantic
+                  Interoperability between different medications datasets
+                  published or provided by public authorities, such as
+                  regulators, terminology severs, medicines agencies or pharma
+                  industry bodies.
+                </p>
+                <p className="mt-4">
+                  For each individual source, we will write the source to the
+                  Blockchain as a demonstration of how to ensure provenance.
+                </p>
+              </CardContent>
+            </Card>
 
-            <BasicCard className="min-w-[225px] w-full lg:w-1/3 mt-4 lg:mt-0" bgColor="bg-white/85">
-              <PillBottle size={100} strokeWidth={1} color="#faaa68"/>
-              <Paragraph className="font-semibold">
-                Highlighting medications that may cause an adverse pharmacogenomic 
-                impact, and bring wider attention to this patient safety area.
-              </Paragraph>
-              <Paragraph className="text-justify">
-                Pharmacogenomics refers to the branch of genetics which studies 
-                the way in which an individual&apos;s genetic attributes may affect 
-                their personal response to therapeutic drugs. This is also known 
-                as a gene/drug reaction, and it can be an adverse effect for a 
-                patient, similar to drug/drug and food/drug reactions. 
-              </Paragraph>
-              <Paragraph className="text-justify">
-                This is an emerging field, but an important one, as gene/drug reactions can be fatal.
-              </Paragraph>
-            </BasicCard>
+            <Card>
+              <CardHeader className="flex flex-col items-center">
+                <PillBottle className="h-12 w-12 text-amber-500 mb-2" />
+                <CardTitle>Highlighting Pharmacogenomic Impact</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p>
+                  Highlighting medications that may cause an adverse
+                  pharmacogenomic impact, and bring wider attention to this
+                  patient safety area.
+                </p>
+                <p className="mt-4">
+                  Pharmacogenomics refers to the branch of genetics which
+                  studies the way in which an individual's genetic attributes
+                  may affect their personal response to therapeutic drugs. This
+                  is also known as a gene/drug reaction, and it can be an
+                  adverse effect for a patient, similar to drug/drug and
+                  food/drug reactions.
+                </p>
+                <p className="mt-4">
+                  This is an emerging field, but an important one, as gene/drug
+                  reactions can be fatal.
+                </p>
+              </CardContent>
+            </Card>
 
-            <BasicCard className="min-w-[225px] w-full lg:w-1/3 mt-4 lg:mt-0" bgColor="bg-white/85">
-              <Network size={100} strokeWidth={1} color="#E08D8D"/>
-              <Paragraph className="font-semibold">
-                An exemplar project of linked open source data demonstrating how 
-                new technologies increase trust and reduce costs for authoritative data. 
-              </Paragraph>
-              <Paragraph>
-                An important part of this project is demonstrating to stakeholders how 
-                it is possible to aggregate important, publicly available sources of information. 
-                This is necessary to achieve lower spending and wider applications in the field 
-                of health, and in this case, the management of medications, stock control, 
-                adverse reaction tracking as well supplies and budgetary control. It is also 
-                helps fight against counterfeit medications.
-              </Paragraph>
-            </BasicCard>
+            <Card>
+              <CardHeader className="flex flex-col items-center">
+                <Network className="h-12 w-12 text-sky-500 mb-2" />
+                <CardTitle>Exemplar Open Source Data</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p>
+                  An exemplar project of linked open source data demonstrating
+                  how new technologies increase trust and reduce costs for
+                  authoritative data.
+                </p>
+                <p className="mt-4">
+                  An important part of this project is demonstrating to
+                  stakeholders how it is possible to aggregate important,
+                  publicly available sources of information. This is necessary
+                  to achieve lower spending and wider applications in the field
+                  of health, and in this case, the management of medications,
+                  stock control, adverse reaction tracking as well supplies and
+                  budgetary control. It is also helps fight against counterfeit
+                  medications.
+                </p>
+              </CardContent>
+            </Card>
           </div>
         </div>
+      </section>
 
+      <section className="container">
         <RelatedPosts posts={relatedPosts} />
+      </section>
 
-
+      <section className="container">
         <ContactUs />
-
-
-        <div className="mt-4 lg:mt-0 w-full flex flex-col text-justify items-center justify-center gap-y-4 md:flex-row md:gap-x-4">
-          <BasicCard bgColor="bg-white/85" className="md:w-1/2">
-            <Paragraph>
-              The NGI Sargasso project accelerates development of human-centric
-              and trustworthy internet solutions that embody openness,
-              inclusivity, and sustainability.
-            </Paragraph>
-          </BasicCard>
-          <BasicCard bgColor="bg-white/85" className="md:w-1/2">
-            <Paragraph>
-              Projects cover: Trust, Data sovereignty, Digital identity, Internet
-              architecture & renovation, Decentralized technology,
-              Interoperability & standardization and New internet technology.
-            </Paragraph>
-          </BasicCard>
-        </div>
-
-      </div>
-
-
-    </div>
+      </section>
+    </>
   );
 }
-

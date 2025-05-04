@@ -90,7 +90,7 @@ export default function UploadMappingsForm() {
   }
 
   return (
-    <main className="max-w-3xl mx-auto px-4 py-8 shadow-md border-1 rounded-lg bg-white">
+    <main className="w-full max-w-4xl mx-auto">
       <h1 className="text-2xl font-medium text-indigo-800 mb-6 text-center">
         Create catalog
       </h1>
@@ -107,7 +107,7 @@ export default function UploadMappingsForm() {
                     Name<span className="text-red-500">*</span>
                   </FormLabel>
                   <FormControl>
-                    <Input placeholder="" {...field} />
+                    <Input placeholder="" className="bg-white" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -123,7 +123,7 @@ export default function UploadMappingsForm() {
                     Version<span className="text-red-500">*</span>
                   </FormLabel>
                   <FormControl>
-                    <Input placeholder="" {...field} />
+                    <Input placeholder="" className="bg-white" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -141,7 +141,7 @@ export default function UploadMappingsForm() {
                 </FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
-                    <SelectTrigger className="w-full  ">
+                    <SelectTrigger className="w-full bg-white">
                       <SelectValue placeholder="Select..." />
                     </SelectTrigger>
                   </FormControl>
@@ -168,6 +168,7 @@ export default function UploadMappingsForm() {
                   Catalog File<span className="text-red-500">*</span>
                 </FormLabel>
                 <FormControl>
+                  <div className="bg-white rounded-md">
                   <DropFileInput
                     accept={acceptFiles}
                     formError={!!form.formState.errors.file}
@@ -178,7 +179,7 @@ export default function UploadMappingsForm() {
                       )
                     }
                     {...rest}
-                  />
+                  /></div>
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -192,7 +193,7 @@ export default function UploadMappingsForm() {
               <FormItem className="space-y-1">
                 <FormLabel className="gap-1">Notes</FormLabel>
                 <FormControl>
-                  <Textarea className="w-full" placeholder="" {...field} />
+                  <Textarea className="w-full bg-white" placeholder="" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -203,7 +204,7 @@ export default function UploadMappingsForm() {
             control={form.control}
             name="isCentral"
             render={({ field }) => (
-              <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow">
+              <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow bg-white">
                 <FormControl>
                   <Checkbox
                     checked={field.value}

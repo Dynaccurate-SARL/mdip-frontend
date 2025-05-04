@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
   SelectTrigger,
   SelectValue,
@@ -29,6 +30,7 @@ import { createMapping } from "@/services/mapping";
 import { CatalogToAlert, CentralCatalogAlert } from "./catalog-alert";
 import { toast } from "sonner";
 import DropFileInput from "@/components/ui/drop-file-input";
+import { cn } from "@/lib/utils";
 
 const formSchema = z.object({
   catalogTo: z.string().min(1, { message: "You must select a catalog" }),
@@ -66,7 +68,7 @@ export default function UploadMappingsForm() {
   if (isLoading) return <></>;
 
   return (
-    <main className="max-w-3xl mx-auto px-4 py-8 shadow-md border-1 rounded-lg bg-white">
+    <main className="w-full max-w-4xl mx-auto">
       <h1 className="text-2xl font-medium text-indigo-800 mb-6 text-center">
         Upload mappings
       </h1>
@@ -81,7 +83,10 @@ export default function UploadMappingsForm() {
             <FormControl>
               <Input
                 disabled
-                className={data?.central && "disabled:opacity-100"}
+                className={cn(
+                  "disabled:bg-white",
+                  data?.central && "disabled:opacity-100"
+                )}
                 value={data?.central && catalogLabel(data.central)}
               />
             </FormControl>
@@ -102,7 +107,7 @@ export default function UploadMappingsForm() {
                   disabled={!data?.catalogs.length || !data?.central}
                 >
                   <FormControl>
-                    <SelectTrigger className="w-full  ">
+                    <SelectTrigger className="w-full bg-white">
                       <SelectValue placeholder="Select..." />
                     </SelectTrigger>
                   </FormControl>
@@ -130,17 +135,19 @@ export default function UploadMappingsForm() {
                   Mapping File<span className="text-red-500">*</span>
                 </FormLabel>
                 <FormControl>
-                  <DropFileInput
-                    accept=".csv"
-                    formError={!!form.formState.errors.file}
-                    onChange={onChange}
-                    onInvalidFile={() =>
-                      toast.error(
-                        "Invalid file type. Please upload a valid file."
-                      )
-                    }
-                    {...rest}
-                  />
+                  <div className="bg-white rounded-md">
+                    <DropFileInput
+                      accept=".csv"
+                      formError={!!form.formState.errors.file}
+                      onChange={onChange}
+                      onInvalidFile={() =>
+                        toast.error(
+                          "Invalid file type. Please upload a valid file."
+                        )
+                      }
+                      {...rest}
+                    />
+                  </div>
                 </FormControl>
                 <FormMessage />
               </FormItem>

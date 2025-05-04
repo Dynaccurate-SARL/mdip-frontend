@@ -93,12 +93,12 @@ export default function LoginForm() {
     <div className="w-full max-w-md">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
-          <Card>
+          <Card className="shadow-2xl">
             <CardHeader className="space-y-1">
-              <CardTitle className="text-2xl font-bold text-center">
+              <CardTitle className="text-2xl font-bold text-center text-indigo-600">
                 Sign In
               </CardTitle>
-              <CardDescription className="text-center">
+              <CardDescription className="text-center text-indigo-400">
                 Sign in to access the platform
               </CardDescription>
             </CardHeader>
@@ -109,7 +109,7 @@ export default function LoginForm() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel className="text-indigo-400">Email</FormLabel>
                     <div className="relative">
                       <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                       <FormControl>
@@ -132,7 +132,7 @@ export default function LoginForm() {
                   name="password"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Password</FormLabel>
+                      <FormLabel className="text-indigo-400">Password</FormLabel>
                       <div className="relative">
                         <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                         <FormControl>

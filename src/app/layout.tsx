@@ -11,7 +11,12 @@ export default async function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased bg-gradient-to-b from-sky-100 to-sky-200">
+      <body className="antialiased"
+      style={{
+        background:
+          "linear-gradient(90deg,rgba(4, 226, 255, 0.185) 0%, rgba(255, 255, 255, 1) 50%, rgba(4, 226, 255, 0.185) 100%)",
+      }}
+      >
         <QueryProvider>
           <UserContextProvider>{children}</UserContextProvider>
         </QueryProvider>
