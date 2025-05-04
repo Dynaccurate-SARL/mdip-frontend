@@ -1,6 +1,20 @@
 import LoginForm from "@/components/app/login-form";
+import { isTokenExpired } from "@/lib/jwt";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 
-export default function LoginPage() {
+async function checkAuth() {
+  const userCookies = await cookies();
+
+  const access = userCookies.get("x-access-token");
+  if (!access) return;
+
+  if (!isTokenExpired(access.value)) redirect("/admin");
+}
+
+export default async function LoginPage() {
+  await checkAuth();
+
   return (
     <div
       className="h-screen flex justify-center items-center bg-gradient-radial"

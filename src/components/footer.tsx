@@ -3,12 +3,10 @@
 import Image from "next/image";
 import { Card, CardContent } from "./ui/card";
 import { usePathname } from "next/navigation";
-import { clog } from "@/lib/utils";
 import { Separator } from "./ui/separator";
 
 export default function Footer() {
   const pathName = usePathname();
-  clog(pathName);
 
   return (
     <footer className="py-8 bg-gray-50 border-t">

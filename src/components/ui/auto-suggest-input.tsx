@@ -5,7 +5,7 @@ import type React from "react";
 import { useState, useEffect, useRef } from "react";
 import { Search, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
+import { cerror, cn } from "@/lib/utils";
 
 export interface Suggestion {
   id: string;
@@ -64,6 +64,8 @@ export function AutoSuggestInput<TSuggestion extends Suggestion>({
   minChars = 3,
   debounceTime = 300,
   initialValue = "",
+  hasSuggestions,
+  loadSuggestions,
   ...props
 }: AutoSuggestInputProps<TSuggestion>) {
   const [query, setQuery] = useState(initialValue);
@@ -76,9 +78,25 @@ export function AutoSuggestInput<TSuggestion extends Suggestion>({
 
   // Debounce function to avoid too many API calls
   useEffect(() => {
+    const fetchSuggestionss = async (searchQuery: string) => {
+      setLoading(true);
+      try {
+        const results = await loadSuggestions(searchQuery);
+        if (hasSuggestions) hasSuggestions(results.length > 0);
+
+        setSuggestions(results);
+        setShowSuggestions(true);
+      } catch (error) {
+        cerror("Error fetching suggestions:", error);
+        setSuggestions([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
     const timer = setTimeout(() => {
       if (query.length >= minChars) {
-        fetchSuggestions(query);
+        fetchSuggestionss(query);
       } else {
         setSuggestions([]);
         setShowSuggestions(false);
@@ -86,7 +104,7 @@ export function AutoSuggestInput<TSuggestion extends Suggestion>({
     }, debounceTime);
 
     return () => clearTimeout(timer);
-  }, [query, minChars, debounceTime]);
+  }, [query, minChars, debounceTime, hasSuggestions, loadSuggestions]);
 
   // Handle click outside to close suggestions
   useEffect(() => {
@@ -104,22 +122,7 @@ export function AutoSuggestInput<TSuggestion extends Suggestion>({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const fetchSuggestions = async (searchQuery: string) => {
-    setLoading(true);
-    try {
-      const results = await props.loadSuggestions(searchQuery);
-      props.hasSuggestions && props.hasSuggestions(results.length > 0);
-      setSuggestions(results);
-      setShowSuggestions(true);
-    } catch (error) {
-      console.error("Error fetching suggestions:", error);
-      setSuggestions([]);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
+  function handleKeyDown(e: React.KeyboardEvent) {
     // Arrow down
     if (e.key === "ArrowDown") {
       e.preventDefault();
@@ -141,15 +144,15 @@ export function AutoSuggestInput<TSuggestion extends Suggestion>({
     else if (e.key === "Escape") {
       setShowSuggestions(false);
     }
-  };
+  }
 
-  const handleSelectSuggestion = (suggestion: Suggestion) => {
+  function handleSelectSuggestion(suggestion: Suggestion) {
     setQuery(suggestion.text);
     setShowSuggestions(false);
     setSelectedIndex(-1);
     props.onChosen(suggestion);
     inputRef.current?.focus();
-  };
+  }
 
   return (
     <div className={cn("relative w-full", props.className)}>
@@ -160,7 +163,7 @@ export function AutoSuggestInput<TSuggestion extends Suggestion>({
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
-            props.onChange && props.onChange(e.target.value);
+            if (props.onChange) props.onChange(e.target.value);
           }}
           onKeyDown={handleKeyDown}
           onFocus={() => query.length >= minChars && setShowSuggestions(true)}
@@ -197,7 +200,7 @@ export function AutoSuggestInput<TSuggestion extends Suggestion>({
               key={suggestion.id}
               id={`suggestion-${suggestion.id}`}
               className={cn(
-                "px-4 py-2 cursor-pointer hover:bg-muted text-left",
+                "px-4 py-2 cursor-pointer hover:bg-muted text-left truncate",
                 selectedIndex === index && "bg-muted"
               )}
               onClick={() => handleSelectSuggestion(suggestion)}

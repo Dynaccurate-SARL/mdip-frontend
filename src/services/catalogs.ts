@@ -1,4 +1,3 @@
-import { clog } from "@/lib/utils";
 import { authApi } from "./api";
 import { UUID } from "crypto";
 
@@ -25,7 +24,6 @@ export async function getCatalogs() {
   const response = await authApi<PageResponse>(
     "/p/catalogs?page=1&psize=10000"
   );
-  clog("Catalogs response", response);
   if (!response.ok) return null;
 
   const data = await response.json();
