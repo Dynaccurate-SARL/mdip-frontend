@@ -168,7 +168,7 @@ export default function Home() {
                 </p>
                 <p className="mt-4">
                   Pharmacogenomics refers to the branch of genetics which
-                  studies the way in which an individual's genetic attributes
+                  studies the way in which an individual&apos;s genetic attributes
                   may affect their personal response to therapeutic drugs. This
                   is also known as a gene/drug reaction, and it can be an
                   adverse effect for a patient, similar to drug/drug and
