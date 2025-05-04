@@ -1,10 +1,12 @@
 "use client";
-import type React from "react";
-import { useState } from "react";
+
+import { useRouter } from "next/navigation";
+import { Lock, Mail } from "lucide-react";
+import { useForm } from "react-hook-form";
+import Cookies from "js-cookie";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import Link from "next/link";
-import { Label } from "@/components/ui/label";
 import {
   Card,
   CardContent,
@@ -13,88 +15,154 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { LockKeyhole, User } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { useContext, useState } from "react";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { UserContext } from "@/providers/user-provider";
+import { api } from "@/services/api";
+
+// Form validation schema
+const formSchema = z.object({
+  email: z.string().email({ message: "Please enter a valid email address" }),
+  password: z
+    .string()
+    .min(6, { message: "Password must be at least 6 characters" }),
+});
+
+type FormValues = z.infer<typeof formSchema>;
 
 export default function LoginForm() {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const { update } = useContext(UserContext);
+  const router = useRouter();
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  // Initialize React Hook Form
+  const form = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  });
 
-    // Handle login logic here
-    console.log("Login attempt with:", { username, password });
-  };
+  async function doLogin(username: string, password: string) {
+    const res = await api("/login", {
+      method: "POST",
+      body: JSON.stringify({
+        username,
+        password,
+      }),
+    });
+    if (res.status === 200) {
+      const json = (await res.json()) as {
+        access_token: string;
+        refresh_token: string;
+        token_type: string;
+      };
+      Cookies.set("x-access-token", json.access_token);
+      Cookies.set("x-refresh-token", json.refresh_token);
+      await update(json.access_token);
+      return true;
+    }
+    form.setError("password", {
+      type: "manual",
+      message: "Invalid credentials",
+    });
+    form.setError("email", {
+      type: "manual",
+      message: "",
+    });
+    return false;
+  }
 
-  const handleForgotPassword = () => {
-    // Handle forgot password logic here
-    console.log("Forgot password clicked");
-  };
+  async function onSubmit(data: FormValues) {
+    setIsLoading(true);
+    const res = await doLogin(data.email, data.password);
+    if (res) router.push("/admin");
+    setIsLoading(false);
+  }
 
   return (
-    <Card className="w-full max-w-md mx-auto shadow-lg">
-      <CardHeader className="space-y-1 px-4 sm:px-6">
-        <CardTitle className="text-xl sm:text-2xl font-bold text-center text-indigo-700">
-          Login
-        </CardTitle>
-        <CardDescription className="text-center text-sm sm:text-base">
-          Enter your credentials to access the admin panel
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="px-4 sm:px-6">
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="username" className="text-sm sm:text-base">
-              Username
-            </Label>
-            <div className="relative">
-              <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input
-                id="username"
-                placeholder="Enter your username"
-                className="pl-10 h-10 sm:h-11 text-sm sm:text-base"
-                value={username}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setUsername(e.target.value)}
-                required
+    <div className="w-full max-w-md">
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <Card className="shadow-2xl">
+            <CardHeader className="space-y-1">
+              <CardTitle className="text-2xl font-bold text-center text-indigo-600">
+                Sign In
+              </CardTitle>
+              <CardDescription className="text-center text-indigo-400">
+                Sign in to access the platform
+              </CardDescription>
+            </CardHeader>
+
+            <CardContent className="space-y-4">
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-indigo-400">Email</FormLabel>
+                    <div className="relative">
+                      <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                      <FormControl>
+                        <Input
+                          placeholder="your@email.com"
+                          className="pl-10"
+                          autoComplete="off"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </div>
+                  </FormItem>
+                )}
               />
-            </div>
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="password" className="text-sm sm:text-base">
-              Password
-            </Label>
-            <div className="relative">
-              <LockKeyhole className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input
-                id="password"
-                type="password"
-                placeholder="Enter your password"
-                className="pl-10 h-10 sm:h-11 text-sm sm:text-base"
-                value={password}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
-                required
-              />
-            </div>
-          </div>
+
+              <div className="space-y-2">
+                <FormField
+                  control={form.control}
+                  name="password"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-indigo-400">Password</FormLabel>
+                      <div className="relative">
+                        <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                        <FormControl>
+                          <Input
+                            type="password"
+                            className="pl-10 pr-10"
+                            autoComplete="off"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </div>
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </CardContent>
+            <CardFooter className="flex flex-col">
+              <Button
+                type="submit"
+                variant="defaultIndigo"
+                className="w-full"
+                disabled={isLoading}
+              >
+                {isLoading ? "Signing in..." : "Sign In"}
+              </Button>
+            </CardFooter>
+          </Card>
         </form>
-      </CardContent>
-      <CardFooter className="flex flex-col gap-3 px-4 sm:px-6 pb-6">
-        <Link href="/admin" className="w-full">
-          <Button
-            className="w-full bg-cyan-700 hover:bg-cyan-700/90 text-white h-10 sm:h-11 text-sm sm:text-base"
-            // onClick={handleSubmit}
-          >
-            Login
-          </Button>
-        </Link>
-        <button
-          type="button"
-          onClick={handleForgotPassword}
-          className="text-xs sm:text-sm text-indigo-700 hover:underline self-center mt-1 touch-manipulation"
-        >
-          Forgot Password?
-        </button>
-      </CardFooter>
-    </Card>
+      </Form>
+    </div>
   );
 }

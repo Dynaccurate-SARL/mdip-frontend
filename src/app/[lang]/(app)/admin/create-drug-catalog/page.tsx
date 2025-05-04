@@ -1,111 +1,239 @@
-"use client"
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { PageTitle } from "@/components/ui/custom-texts";
-import SelectHookForm, { selectOptionZodSchema } from "@/components/ui/controlled-select";
+"use client";
+
+import type React from "react";
+
 import { useForm } from "react-hook-form";
-import Input from "@/components/ui/label-error-input";
-import TextInput from "@/components/ui/text-input";
-import DocumentUpload from "@/components/ui/doc-upload";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { useRouter, useSearchParams } from "next/navigation";
+import { toast } from "sonner";
+import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
+import DropFileInput from "@/components/ui/drop-file-input";
+import { createCatalog } from "@/services/catalogs";
+import { clog } from "@/lib/utils";
 
-const createZodSchema = () =>
-  z.object({
-    name: z.string().trim().min(1, "Required"),
-    country: selectOptionZodSchema({
-      message: "Required",
-    }),
-    notes: z.string().optional(),
-    version: z.string().optional(),
-    file: z.instanceof(File, { message: "Required" }),
+const formSchema = z.object({
+  catalogName: z.string().trim().min(1, "Name is required"),
+  catalogVersion: z.string().trim().min(1, "Version is required"),
+  country: z.string().min(1, { message: "You must select a repository type" }),
+  notes: z.string().optional(),
+  file: z.instanceof(File, { message: "File is required" }),
+  isCentral: z.boolean().optional(),
+});
+
+type FormValues = z.infer<typeof formSchema>;
+
+const countryOptions = [
+  { value: "ATC", label: "????" },
+  { value: "EU", label: "European Union" },
+  // ------------------------------------------
+  { value: "BE", label: "Belgium" },
+  { value: "CA", label: "Canada" },
+  { value: "FR", label: "France" },
+  { value: "IE", label: "Ireland" },
+  { value: "LV", label: "Latvia" },
+  { value: "PL", label: "Poland" },
+  { value: "RO", label: "Romania" },
+  { value: "SE", label: "Sweden" },
+  { value: "ES", label: "Spain" },
+  { value: "UK", label: "United Kingdom" },
+  { value: "US", label: "United States" },
+];
+
+const acceptFiles = ".json,.csv,.xlsx,.txt,.xml";
+
+export default function UploadMappingsForm() {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+
+  const form = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      catalogName: "",
+      catalogVersion: "",
+      country: "",
+      notes: "",
+      file: {} as File,
+      isCentral: searchParams.get("isCentral") === "yes" ? true : false,
+    },
   });
 
-type CatalogCreateFormSchema = z.infer<
-  ReturnType<typeof createZodSchema>
->;
-
-export default function CreateDrugCatalog() {
-  const {
-    register,
-    handleSubmit,
-    control,
-    setValue,
-    formState: { errors, isSubmitting },
-  } = useForm<CatalogCreateFormSchema>({
-    reValidateMode: "onChange",
-    resolver: zodResolver(createZodSchema()),
-  });
-
-  const countryOptions = [
-    { label: "Belgium", value: "Belgium" },
-    { label: "Canada", value: "Canada" },
-    { label: "England", value: "England" },
-    { label: "France", value: "France" },
-    { label: "N/A", value: "N/A" },
-  ]
-
-  async function createCatalog() {
-    console.log('')
+  async function onSubmit(data: FormValues) {
+    const result = await createCatalog(data);
+    if (result.ok) {
+      toast.success("Catalog has been created");
+      router.push("/admin");
+      return
+    }
+    const json = await result.json<{detail: string}>()
+    toast.error(json.detail);
+    clog(json.detail);
   }
 
-    return (
-      <div className="flex w-full justify-center">
-        <form onSubmit={handleSubmit(createCatalog)} className="w-full max-w-2xl">
-          <PageTitle>Create a drug catalog</PageTitle>
-          <div className="flex flex-col gap-2">
-            <div className="flex flex-col sm:flex-row gap-x-3">
-              <Input
-                className="w-full sm:w-2/3"
-                helper={errors.name?.message}
-                label="Name*"
-                {...register("name")}
-                defaultValue={""}
-              />
-              <Input
-                className="w-full sm:w-1/3"
-                helper={errors.version?.message}
-                label="Version"
-                {...register("version")}
-                defaultValue={""}
-              />
-            </div>
-            <SelectHookForm
-              label="Country*"
-              helper={errors.country?.message}
-              name={"country"}
-              control={control}
-              options={countryOptions}
-              rules={{ required: true }}
+  return (
+    <main className="w-full max-w-4xl mx-auto">
+      <h1 className="text-2xl font-medium text-indigo-800 mb-6 text-center">
+        Create catalog
+      </h1>
+
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <div className="flex w-full space-x-4">
+            <FormField
+              control={form.control}
+              name="catalogName"
+              render={({ field }) => (
+                <FormItem className="space-y-1 w-3/4">
+                  <FormLabel className="gap-1">
+                    Name<span className="text-red-500">*</span>
+                  </FormLabel>
+                  <FormControl>
+                    <Input placeholder="" className="bg-white" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
             />
-            <TextInput
-              label="Notes"
-              {...register("notes")}
+
+            <FormField
+              control={form.control}
+              name="catalogVersion"
+              render={({ field }) => (
+                <FormItem className="space-y-1 w-1/4">
+                  <FormLabel className="gap-1">
+                    Version<span className="text-red-500">*</span>
+                  </FormLabel>
+                  <FormControl>
+                    <Input placeholder="" className="bg-white" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
             />
-            <DocumentUpload
-              onChange={(uploadedFileData) => {
-                setValue("file", uploadedFileData);
-              }}
-              helper={errors.file?.message}
-              fileTypes={{
-                "application/json": [".json"],
-                "text/csv": [".csv"],
-                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
-                "text/plain": [".txt"],
-                "application/xml": [".xml"],
-                "text/xml": [".xml"] 
-              }}
-              filesText=".json, .csv, .xlsx, .txt, .xml"
-            />
-            <Button
-              type="submit"
-              className="bg-indigo-700 hover:bg-indigo-700/90 text-white h-9 w-full sm:w-1/4 mt-5 ml-auto mr-0"
-              disabled={isSubmitting}
-            >
-              Create
-            </Button>
           </div>
 
+          <FormField
+            control={form.control}
+            name="country"
+            render={({ field }) => (
+              <FormItem className="space-y-1">
+                <FormLabel className="gap-1">
+                  Country<span className="text-red-500">*</span>
+                </FormLabel>
+                <Select onValueChange={field.onChange} value={field.value}>
+                  <FormControl>
+                    <SelectTrigger className="w-full bg-white">
+                      <SelectValue placeholder="Select..." />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    {countryOptions.map((country) => (
+                      <SelectItem key={country.value} value={country.value}>
+                        {country.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="file"
+            //eslint-disable-next-line @typescript-eslint/no-unused-vars
+            render={({ field: { onChange, value, ...rest } }) => (
+              <FormItem className="space-y-1">
+                <FormLabel className="gap-1">
+                  Catalog File<span className="text-red-500">*</span>
+                </FormLabel>
+                <FormControl>
+                  <div className="bg-white rounded-md">
+                  <DropFileInput
+                    accept={acceptFiles}
+                    formError={!!form.formState.errors.file}
+                    onChange={onChange}
+                    onInvalidFile={() =>
+                      toast.error(
+                        "Invalid file type. Please upload a valid file."
+                      )
+                    }
+                    {...rest}
+                  /></div>
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="notes"
+            render={({ field }) => (
+              <FormItem className="space-y-1">
+                <FormLabel className="gap-1">Notes</FormLabel>
+                <FormControl>
+                  <Textarea className="w-full bg-white" placeholder="" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="isCentral"
+            render={({ field }) => (
+              <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow bg-white">
+                <FormControl>
+                  <Checkbox
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                    disabled={!!searchParams.get("isCentral")}
+                  />
+                </FormControl>
+                <div className="space-y-1 leading-none">
+                  <FormLabel>Mark this catalog as central</FormLabel>
+                  <FormDescription>
+                    Note: Only one catalog can be marked as central. Once
+                    selected, this option will no longer be available.
+                  </FormDescription>
+                </div>
+              </FormItem>
+            )}
+          />
+
+          <div className="flex justify-end">
+            <Button
+              type="submit"
+              variant="defaultIndigo"
+              className="w-full sm:w-1/4 ml-auto mr-0"
+            >
+              {form.formState.isSubmitting ? "Submitting..." : "Submit"}
+            </Button>
+          </div>
         </form>
-      </div>
-    );
-  }
+      </Form>
+    </main>
+  );
+}

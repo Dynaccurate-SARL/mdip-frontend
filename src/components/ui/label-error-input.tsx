@@ -13,6 +13,7 @@ interface InputProps extends React.HTMLProps<HTMLInputElement> {
   inputSufix?: string | React.ReactElement;
   inputPrefixClassname?: string;
   inputPrefix?: string | React.ReactElement;
+  inputBG?: string;
   labelClassName?: string;
   inputClassName?: string;
   helperclassName?: string;
@@ -24,6 +25,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     {
       type = "text",
       displayPassword = false,
+      inputBG = 'bg-indigo-50',
       value,
       defaultValue,
       inputClassName: inputclassname,
@@ -50,7 +52,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             <label
               htmlFor={id}
               className={twMerge(
-                "block text-base leading-4 font-medium text-gray-900 pb-2",
+                "block leading-4 font-medium text-gray-900 pb-2 text-sm md:text-base lg:text-lg",
                 props.labelClassName
               )}
             >
@@ -91,10 +93,11 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
               id={id}
               ref={ref}
               className={twMerge(
-                "bg-indigo-50 block border disabled:bg-transparent border-gray-300 rounded text-gray-900" +
+                "block border disabled:bg-transparent border-gray-300 rounded text-gray-900" +
                   "focus:ring-indigo-700 focus:border-indigo-700 w-full h-[38px] px-2.5",
                 inputclassname,
-                errorHighlight
+                errorHighlight,
+                inputBG
               )}
             />
             {displayPassword && type === "password" && !showPassword && (
