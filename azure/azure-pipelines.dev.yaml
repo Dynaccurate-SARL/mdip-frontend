@@ -25,10 +25,11 @@ stages:
           - task: Docker@2
             displayName: Building image
             inputs:
-              command: "build"
-              Dockerfile: "$(Build.SourcesDirectory)/docker/dockerfile"
-              buildContext: "$(Build.SourcesDirectory)"
+              containerRegistry: "$(dockerRegistryServiceConnection)"
               repository: "$(imageRepository)"
+              command: "build"
+              buildContext: "$(Build.SourcesDirectory)"
+              Dockerfile: "$(Build.SourcesDirectory)/docker/dockerfile"
               arguments: '--build-arg NEXT_PUBLIC_EMAIL_JS_SERVICE_ID=$(EMAIL-JS-SERVICE-ID) --build-arg NEXT_PUBLIC_EMAIL_JS_TEMPLATE_ID=$(EMAIL-JS-TEMPLATE-ID) --build-arg NEXT_PUBLIC_EMAIL_JS_PUBLIC_KEY=$(EMAIL-JS-PUBLIC-KEY)'
               tags: |
                 $(tag)
@@ -36,9 +37,9 @@ stages:
           - task: Docker@2
             displayName: Pushing image to container registry
             inputs:
-              command: "push"
-              repository: "$(imageRepository)"
               containerRegistry: "$(dockerRegistryServiceConnection)"
+              repository: "$(imageRepository)"
+              command: "push"
               tags: |
                 $(tag)
                 latest
