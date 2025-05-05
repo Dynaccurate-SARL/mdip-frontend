@@ -8,8 +8,8 @@ export default function BlogPage() {
 
   return (
     <>
-    <section className="flex flex-col gap-y-4 mt-8 p-6 w-full bg-white/85 border shadow-md items-center">
-      <div className="flex flex-col container gap-y-8">
+    <section className="flex flex-col gap-y-4 my-8 p-6 w-full bg-white/85 shadow-md items-center">
+    <div className="flex flex-col container gap-y-8">
 
         <h2 className="text-xl md:text-2xl lg:text-2xl text-sky-500 font-semibold mt-2 mb-4">
           Blog
