@@ -114,7 +114,7 @@ export default function BlogPage() {
           </div>
 
           <div className={itemOuterStyle}>
-            <Link href="/">
+            <Link href="/blog/speaking-about-mdip">
               <PostThumb
                 img={
                   <img
