@@ -123,8 +123,40 @@ export default function BlogPage() {
                   />
                 }
                 date='Apr 1 - 1 min read'
-                title='Speaking about MDIP at the Luxembourg European Digital Health Conference 2025 #europeandigitalhealthtechconference'
+                title='Speaking about MDIP at the Luxembourg European Digital Health Conference 2025'
                 description="It was a great to be able to introduce our MDIP project and the support we have from NGI..."
+              />
+            </Link>
+          </div>
+
+          <div className={itemOuterStyle}>
+            <Link href="/">
+              <PostThumb
+                img={
+                  <img
+                    src="/assets/blog/screenshot.png"
+                    alt="Conference"
+                  />
+                }
+                date='Mar 7 - 1 min read'
+                title='MDIP Project Website goes live!'
+                description="www.mdip.eu Delighted to have kicked-off our NGI Sargasso project with our new project..."
+              />
+            </Link>
+          </div>
+
+          <div className={itemOuterStyle}>
+            <Link href="/">
+              <PostThumb
+                img={
+                  <img
+                    src="/assets/blog/illustration.png"
+                    alt="Conference"
+                  />
+                }
+                date='Mar 7 - 1 min read'
+                title='Dynaccurate and Pillcheck begin work on MDIP project'
+                description="MDIP: Medications Data Interoperability Project The Medications Data Interoperability..."
               />
             </Link>
           </div>
