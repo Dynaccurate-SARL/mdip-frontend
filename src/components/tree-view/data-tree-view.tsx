@@ -10,7 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Search, Expand, Minimize } from "lucide-react";
+import { Search } from "lucide-react";
 
 interface TreeItem {
   id: string;
@@ -18,10 +18,12 @@ interface TreeItem {
   children?: TreeItem[];
   icon?: React.ReactNode;
   badge?: string | number;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   metadata?: Record<string, any>;
 }
 
 interface DataTreeViewProps {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   data: any;
   title?: string;
   description?: React.ReactElement | string;
@@ -40,11 +42,12 @@ export function DataTreeView({
 }: DataTreeViewProps) {
   const [searchTerm, setSearchTerm] = React.useState("");
   const [treeItems, setTreeItems] = React.useState<TreeItem[]>([]);
-  const [expandedIds, setExpandedIds] = React.useState<string[]>([]);
+  const [expandedIds] = React.useState<string[]>([]);
 
   // Convert data object to tree items format
   React.useEffect(() => {
     const convertToTreeItems = (
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       obj: any,
       path = "",
       isRoot = false

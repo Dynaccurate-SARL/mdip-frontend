@@ -12,6 +12,7 @@ interface TreeItem {
   children?: TreeItem[];
   icon?: React.ReactNode;
   badge?: string | number;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   metadata?: Record<string, any>;
 }
 

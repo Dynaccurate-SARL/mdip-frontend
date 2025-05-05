@@ -26,6 +26,7 @@ export function isValidUrl(value: string) {
   try {
     new URL(value);
     return true;
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
   } catch (_) {
     return false;
   }

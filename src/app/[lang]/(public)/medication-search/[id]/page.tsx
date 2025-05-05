@@ -7,12 +7,14 @@ export interface CentralDrugMappingDto {
     id: string;
     drug_name: string;
     drug_code: string;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     properties?: { [key: string]: any };
   };
   mappings: Array<{
     id: string;
     drug_name: string;
     drug_code: string;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     properties?: { [key: string]: any };
     country:
       | "ATC"
