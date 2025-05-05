@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Lock, Mail } from "lucide-react";
+import { ChevronLeft, Lock, Mail } from "lucide-react";
 import { useForm } from "react-hook-form";
 import Cookies from "js-cookie";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -27,6 +27,7 @@ import {
 } from "@/components/ui/form";
 import { UserContext } from "@/providers/user-provider";
 import { api } from "@/services/api";
+import Link from "next/link";
 
 // Form validation schema
 const formSchema = z.object({
@@ -94,6 +95,7 @@ export default function LoginForm() {
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <Card className="shadow-2xl">
             <CardHeader className="space-y-1">
+              <Link href="/" className="flex text-indigo-700 hover:underline"><ChevronLeft /> Back</Link>
               <CardTitle className="text-2xl font-bold text-center text-indigo-800">
                 Sign In
               </CardTitle>

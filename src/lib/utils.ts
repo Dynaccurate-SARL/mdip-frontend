@@ -22,6 +22,15 @@ export function textNormalize(text: string) {
   );
 }
 
+export function isValidUrl(value: string) {
+  try {
+    new URL(value);
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function clog(...inputs: any[]) {
   const date = new Date();

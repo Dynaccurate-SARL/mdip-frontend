@@ -10,6 +10,7 @@ import { api } from "@/services/api";
 import { Search } from "lucide-react";
 import React, { useState } from "react";
 import SearchItem from "./search-item";
+import { useRouter } from "next/navigation";
 
 interface DrugsSuggestions {
   drug_id: string;
@@ -37,9 +38,11 @@ export default function MedicationSearchPage() {
   const [searchResults, setSearchResults] = useState<DrugsSuggestions[]>([]);
   const [hasSuggestions, setHasSuggestions] = useState(false);
   const [value, setValue] = useState("");
+  const router = useRouter()
 
   function handleSuggestionChosen(suggestion: Suggestion) {
     clog("Selected suggestion:", suggestion);
+    router.push(`/medication-search/${suggestion.id}`);
   }
 
   function handleOnChange(value: string) {
