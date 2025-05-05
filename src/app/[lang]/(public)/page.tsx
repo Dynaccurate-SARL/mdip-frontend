@@ -56,7 +56,7 @@ export default function Home() {
               "linear-gradient(90deg,rgba(70, 151, 250, 1) 0%, rgba(77, 157, 255, 1) 35%, rgba(0, 95, 212, 1) 100%)",
           }}
         >
-          <div className="w-full bg-[url('/assets/banner-desktop.png')] bg-cover">
+          <div className="w-full bg-[url('/assets/banner.png')] bg-cover">
             <div className="container py-12 md:py-24 flex flex-col md:flex-row items-center justify-between gap-8">
               <div className="w-full md:w-1/2 text-white space-y-4">
                 <h2 className="text-2xl md:text-3xl font-bold">
@@ -85,7 +85,7 @@ export default function Home() {
         <div className="container">
           <div className="flex items-center justify-evenly gap-6 max-md:flex-col  py-5">
             <Image
-              src="/assets/logo-dynaccurate.png"
+              src="/assets/logos/logo-dynaccurate.png"
               alt="Dynaccurate Logo"
               className="object-contain"
               width={230}
@@ -93,7 +93,7 @@ export default function Home() {
             />
 
             <Image
-              src="/assets/logo-pillcheck.png"
+              src="/assets/logos/logo-pillcheck.png"
               alt="Pillcheck Logo"
               className="object-contain"
               width={230}
@@ -101,7 +101,7 @@ export default function Home() {
             />
 
             <Image
-              src="/assets/logo-sargasso.png"
+              src="/assets/logos/logo-sargasso.png"
               alt="Sargasso Logo"
               className="object-contain"
               width={230}

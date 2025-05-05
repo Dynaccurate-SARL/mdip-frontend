@@ -9,7 +9,7 @@ export default function AboutUs() {
       <section className="flex flex-col gap-y-4 mt-8 p-6 w-full bg-white/85 shadow-md items-center">
         <div className="container flex flex-col items-center gap-y-4">
           <Image
-            src="/assets/logo-dynaccurate.png"
+            src="/assets/logos/logo-dynaccurate.png"
             width={340}
             height={90}
             alt="Logo Dynaccurate"
@@ -66,7 +66,7 @@ export default function AboutUs() {
       <section className="flex flex-col gap-y-4 mt-8 p-6 w-full bg-white/85 shadow-md items-center">
         <div className="container flex flex-col items-center gap-y-4">
           <Image
-            src="/assets/logo-pillcheck.png"
+            src="/assets/logos/logo-pillcheck.png"
             width={340}
             height={90}
             alt="Logo Pillcheck"
@@ -110,7 +110,7 @@ export default function AboutUs() {
       <section className="flex flex-col gap-y-4 mt-8 mb-8 p-6 w-full bg-white/85 shadow-md items-center">
         <div className="container flex flex-col items-center gap-y-4">
           <Image
-            src="/assets/logo-sargasso.png"
+            src="/assets/logos/logo-sargasso.png"
             width={340}
             height={90}
             alt="Logo Sargasso"
