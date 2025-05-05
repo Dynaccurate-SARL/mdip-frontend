@@ -4,8 +4,7 @@ import Link from "next/link";
 
 export default function BlogPage() {
 
-  const itemOuterStyle = "md:p-4 w-full md:max-w-1/2 lg:max-w-1/3";
-
+  const itemOuterStyle = "my-4 md:p-4 w-full md:max-w-1/2 lg:max-w-1/3";
 
   return (
     <>
@@ -18,7 +17,69 @@ export default function BlogPage() {
 
         <div className="flex flex-wrap w-full">
 
-          
+          <div className={itemOuterStyle}>
+            <Link href="/">
+              <PostThumb
+                img={
+                  <img
+                    src="/assets/blog/semantic1a.jpg"
+                    alt="Conference"
+                  />
+                }
+                date='Apr 17 - 4 min read'
+                title='Semantic Interoperability in Health AI'
+                description="Dermot Doyle, CEO, Dynaccurate Introduction So this article will be a very high level tutorial to..."
+              />
+            </Link>
+          </div>
+
+          <div className={itemOuterStyle}>
+            <Link href="/">
+              <PostThumb
+                img={
+                  <img
+                    src="/assets/blog/pills.jpg"
+                    alt="Conference"
+                  />
+                }
+                date='Apr 16 - 1 min read'
+                title='And the winner is...'
+                description="The Czech State Institute for Drug Control ( STÁTNÍ ÚSTAV PRO KONTROLU LÉČIV ) for being the ..."
+              />
+            </Link>
+          </div>
+
+          <div className={itemOuterStyle}>
+            <Link href="/">
+              <PostThumb
+                img={
+                  <img
+                    src="/assets/blog/inter.png"
+                    alt="Conference"
+                  />
+                }
+                date='Apr 10 - 1 min read'
+                title='New Video!: Semantic Interoperability'
+                description="Another video in our series. This week, we look at Semantic Interoperability. In order to find medications which may have ..."
+              />
+            </Link>
+          </div>
+
+          <div className={itemOuterStyle}>
+            <Link href="/">
+              <PostThumb
+                img={
+                  <img
+                    src="/assets/blog/doing.jpg"
+                    alt="Conference"
+                  />
+                }
+                date='Apr 9 - 1 min read'
+                title='A little bit more on what we are doing...?'
+                description="If you want to know a little bit more about what we are doing, specifically the technologies in..."
+              />
+            </Link>
+          </div>
 
           <div className={itemOuterStyle}>
             <Link href="/">
