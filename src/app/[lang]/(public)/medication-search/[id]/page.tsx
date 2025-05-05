@@ -1,3 +1,4 @@
+import { NoResultsFound } from "@/components/no-results-found";
 import { DataTreeView } from "@/components/tree-view/data-tree-view";
 import { Badge } from "@/components/ui/badge";
 import { api } from "@/services/api";
@@ -40,7 +41,16 @@ export default async function MedicationMappingDetails({
 }) {
   const { id } = await params;
   const response = await api<CentralDrugMappingDto>(`/mappings/${id}`);
-  if (!response.ok) return <div>Something went wrong</div>;
+
+  if (!response.ok)
+    return (
+      <div className="text-center text-lg">
+        <NoResultsFound
+          searchTerm={id}
+          message="No medications found"
+        />
+      </div>
+    );
 
   const { drug, mappings } = await response.json();
 

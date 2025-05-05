@@ -30,7 +30,7 @@ stages:
               command: "build"
               buildContext: "$(Build.SourcesDirectory)"
               Dockerfile: "$(Build.SourcesDirectory)/docker/dockerfile"
-              arguments: '--build-arg NEXT_PUBLIC_EMAIL_JS_SERVICE_ID=$(EMAIL-JS-SERVICE-ID) --build-arg NEXT_PUBLIC_EMAIL_JS_TEMPLATE_ID=$(EMAIL-JS-TEMPLATE-ID) --build-arg NEXT_PUBLIC_EMAIL_JS_PUBLIC_KEY=$(EMAIL-JS-PUBLIC-KEY)'
+              arguments: '--build-arg API_BASE_URL=$(PRIVATE_API_BASE_URL) --build-arg EMAIL_JS_SERVICE_ID=$(EMAIL-JS-SERVICE-ID) --build-arg EMAIL_JS_TEMPLATE_ID=$(EMAIL-JS-TEMPLATE-ID) --build-arg EMAIL_JS_PUBLIC_KEY=$(EMAIL-JS-PUBLIC-KEY)'                                                                 
               tags: |
                 $(tag)
                 latest
