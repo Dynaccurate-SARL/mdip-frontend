@@ -5,6 +5,23 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+export function textNormalize(text: string) {
+  return (
+    text
+      // Space before and after opening parentheses
+      .replace(/\(/g, " (")
+      // Space after closing parentheses
+      .replace(/\)/g, ") ")
+      // Space after commas
+      .replace(/\,/g, ", ")
+      // Adds space before uppercase letters, except when part of an uppercase sequence
+      .replace(/([a-z])([A-Z](?![A-Z]))/g, "$1 $2") // e.g., aB → a B
+      // Removes multiple consecutive spaces
+      .replace(/\s{2,}/g, " ")
+      .trim()
+  );
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function clog(...inputs: any[]) {
   const date = new Date();

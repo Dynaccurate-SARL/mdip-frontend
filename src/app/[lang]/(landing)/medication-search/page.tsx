@@ -8,15 +8,19 @@ import { Button } from "@/components/ui/button";
 import { clog } from "@/lib/utils";
 import { api } from "@/services/api";
 import { Search } from "lucide-react";
-import { useState } from "react";
+import React, { useState } from "react";
+import SearchItem from "./search-item";
 
 interface DrugsSuggestions {
   drug_id: string;
   drug_name: string;
+  drug_code: string;
 }
 
 async function fetchSuggestions(query: string): Promise<Suggestion[]> {
-  const response = await api<DrugsSuggestions[]>(`/drugs?drugnc=${query}`);
+  const response = await api<DrugsSuggestions[]>(
+    `/drugs?drugnc=${query}&limit=10`
+  );
   if (!response.ok) {
     return [];
   }
@@ -30,6 +34,7 @@ async function fetchSuggestions(query: string): Promise<Suggestion[]> {
 }
 
 export default function MedicationSearchPage() {
+  const [searchResults, setSearchResults] = useState<DrugsSuggestions[]>([]);
   const [hasSuggestions, setHasSuggestions] = useState(false);
   const [value, setValue] = useState("");
 
@@ -42,13 +47,17 @@ export default function MedicationSearchPage() {
     setValue(value);
   }
 
-  function handleOnSubmit() {
+  async function handleOnSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
     clog("Form submitted with value:", value);
+    const response = await api<DrugsSuggestions[]>(`/drugs?drugnc=${value}`);
+    if (!response.ok) setSearchResults([]);
+    setSearchResults(await response.json());
   }
 
   return (
     <>
-      <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48 ">
+      <section className="w-full py-12 my-auto space-y-16">
         <div className="flex w-full lg:w-4/6 xl:w-3/6 mx-auto text-center flex-col justify-center space-y-4 px-4 md:px-6">
           <div className="space-y-2">
             <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none text-indigo-800">
@@ -59,7 +68,10 @@ export default function MedicationSearchPage() {
               below.
             </p>
           </div>
-          <div className="flex gap-2 max-md:flex-col">
+          <form
+            onSubmit={handleOnSubmit}
+            className="flex gap-2 max-md:flex-col"
+          >
             <div className="flex-1 relative">
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
               <AutoSuggestInput
@@ -75,12 +87,22 @@ export default function MedicationSearchPage() {
             </div>
             <Button
               variant="defaultIndigo"
-              onClick={handleOnSubmit}
+              type="submit"
               disabled={!hasSuggestions || value.length < 3}
             >
               Search
             </Button>
-          </div>
+          </form>
+        </div>
+        <div className="lg:w-4/6 xl:w-3/6 mx-auto space-y-5">
+          {searchResults.map((item) => (
+            <SearchItem
+              key={item.drug_id}
+              id={item.drug_id}
+              drug_name={item.drug_name}
+              drug_code={item.drug_code}
+            />
+          ))}
         </div>
       </section>
     </>

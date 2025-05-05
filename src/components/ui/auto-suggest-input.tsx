@@ -26,7 +26,7 @@ export interface AutoSuggestInputProps<TSuggestion> {
   /**
    * Callback function that receives the selected suggestion
    */
-  onChosen: (suggestion: Suggestion) => void;
+  onChosen: (suggestion: TSuggestion) => void;
 
   /**
    * Callback function triggered on input value change
@@ -69,7 +69,7 @@ export function AutoSuggestInput<TSuggestion extends Suggestion>({
   ...props
 }: AutoSuggestInputProps<TSuggestion>) {
   const [query, setQuery] = useState(initialValue);
-  const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
+  const [suggestions, setSuggestions] = useState<TSuggestion[]>([]);
   const [loading, setLoading] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(-1);
@@ -146,7 +146,7 @@ export function AutoSuggestInput<TSuggestion extends Suggestion>({
     }
   }
 
-  function handleSelectSuggestion(suggestion: Suggestion) {
+  function handleSelectSuggestion(suggestion: TSuggestion) {
     setQuery(suggestion.text);
     setShowSuggestions(false);
     setSelectedIndex(-1);
