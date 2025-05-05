@@ -9,7 +9,8 @@ export default function MainLayout({
   return (
     <div className="min-h-screen flex flex-col bg-custom-radial">
       <Header />
-      <main className="space-y-6 flex-1 flex flex-col mb-8">{children}</main>
+      <main className="space-y-6 flex-1 flex flex-col">{children}
+      </main>
       <Footer />
     </div>
   );

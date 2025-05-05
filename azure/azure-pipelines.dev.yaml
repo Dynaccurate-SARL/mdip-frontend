@@ -14,21 +14,31 @@ variables:
   namespace: "sargasso-dev"
 
 stages:
-  - stage: Build
-    displayName: Building Container Image
+  - stage: BuildPush
+    displayName: Build and Push
     jobs:
       - job: Build
+        displayName: Build
         pool:
           vmImage: $(vmImageName)
         steps:
           - task: Docker@2
-            displayName: Build and push an image to container registry
+            displayName: Building image
             inputs:
-              containerRegistry: "$(dockerRegistryServiceConnection)"
-              repository: "$(imageRepository)"
-              command: "buildAndPush"
+              command: "build"
               Dockerfile: "$(Build.SourcesDirectory)/docker/dockerfile"
               buildContext: "$(Build.SourcesDirectory)"
+              repository: "$(imageRepository)"
+              arguments: '--build-arg NEXT_PUBLIC_EMAIL_JS_SERVICE_ID=$(EMAIL-JS-SERVICE-ID) --build-arg NEXT_PUBLIC_EMAIL_JS_TEMPLATE_ID=$(EMAIL-JS-TEMPLATE-ID) --build-arg NEXT_PUBLIC_EMAIL_JS_PUBLIC_KEY=$(EMAIL-JS-PUBLIC-KEY)'
+              tags: |
+                $(tag)
+                latest
+          - task: Docker@2
+            displayName: Pushing image to container registry
+            inputs:
+              command: "push"
+              repository: "$(imageRepository)"
+              containerRegistry: "$(dockerRegistryServiceConnection)"
               tags: |
                 $(tag)
                 latest
