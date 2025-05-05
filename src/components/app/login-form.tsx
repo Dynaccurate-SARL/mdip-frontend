@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Lock, Mail } from "lucide-react";
+import { ChevronLeft, Lock, Mail } from "lucide-react";
 import { useForm } from "react-hook-form";
 import Cookies from "js-cookie";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -27,6 +27,7 @@ import {
 } from "@/components/ui/form";
 import { UserContext } from "@/providers/user-provider";
 import { api } from "@/services/api";
+import Link from "next/link";
 
 // Form validation schema
 const formSchema = z.object({
@@ -67,7 +68,6 @@ export default function LoginForm() {
         token_type: string;
       };
       Cookies.set("x-access-token", json.access_token);
-      Cookies.set("x-refresh-token", json.refresh_token);
       await update(json.access_token);
       return true;
     }
@@ -95,10 +95,11 @@ export default function LoginForm() {
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <Card className="shadow-2xl">
             <CardHeader className="space-y-1">
-              <CardTitle className="text-2xl font-bold text-center text-indigo-600">
+              <Link href="/" className="flex text-indigo-700 hover:underline"><ChevronLeft /> Back</Link>
+              <CardTitle className="text-2xl font-bold text-center text-indigo-800">
                 Sign In
               </CardTitle>
-              <CardDescription className="text-center text-indigo-400">
+              <CardDescription className="text-center text-indigo-600">
                 Sign in to access the platform
               </CardDescription>
             </CardHeader>
@@ -109,7 +110,7 @@ export default function LoginForm() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-indigo-400">Email</FormLabel>
+                    <FormLabel className="text-indigo-600">Email</FormLabel>
                     <div className="relative">
                       <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                       <FormControl>
@@ -132,7 +133,9 @@ export default function LoginForm() {
                   name="password"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-indigo-400">Password</FormLabel>
+                      <FormLabel className="text-indigo-600">
+                        Password
+                      </FormLabel>
                       <div className="relative">
                         <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                         <FormControl>

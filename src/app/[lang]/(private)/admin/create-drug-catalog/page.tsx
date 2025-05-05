@@ -29,7 +29,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import DropFileInput from "@/components/ui/drop-file-input";
 import { createCatalog } from "@/services/catalogs";
-import { clog } from "@/lib/utils";
+import { authApi } from "@/services/api";
+import { useQuery } from "@tanstack/react-query";
 
 const formSchema = z.object({
   catalogName: z.string().trim().min(1, "Name is required"),
@@ -61,6 +62,20 @@ const countryOptions = [
 
 const acceptFiles = ".json,.csv,.xlsx,.txt,.xml";
 
+interface CentralCatalogStats {
+  central_catalog: {
+    status: "created" | "processing" | "completed" | null;
+  };
+}
+
+async function getAdminCentralCatalogStats(): Promise<CentralCatalogStats> {
+  const response = await authApi<CentralCatalogStats>("/admin/stats?kind=central");
+  if (!response.ok)
+    return { central_catalog: { status: null } } as CentralCatalogStats;
+  const data = await response.json();
+  return data
+}
+
 export default function UploadMappingsForm() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -77,17 +92,25 @@ export default function UploadMappingsForm() {
     },
   });
 
+  const { data: statsData, isLoading } = useQuery({
+    queryKey: ["/admin/stats?kind=central"],
+    queryFn: getAdminCentralCatalogStats,
+    staleTime: 0,
+    initialData: { central_catalog: { status: null } } as CentralCatalogStats,
+  });
+
   async function onSubmit(data: FormValues) {
     const result = await createCatalog(data);
     if (result.ok) {
       toast.success("Catalog has been created");
       router.push("/admin");
-      return
+      return;
     }
-    const json = await result.json<{detail: string}>()
+    const json = await result.json<{ detail: string }>();
     toast.error(json.detail);
-    clog(json.detail);
   }
+
+  if (isLoading) return <></>
 
   return (
     <main className="w-full max-w-4xl mx-auto">
@@ -169,17 +192,18 @@ export default function UploadMappingsForm() {
                 </FormLabel>
                 <FormControl>
                   <div className="bg-white rounded-md">
-                  <DropFileInput
-                    accept={acceptFiles}
-                    formError={!!form.formState.errors.file}
-                    onChange={onChange}
-                    onInvalidFile={() =>
-                      toast.error(
-                        "Invalid file type. Please upload a valid file."
-                      )
-                    }
-                    {...rest}
-                  /></div>
+                    <DropFileInput
+                      accept={acceptFiles}
+                      formError={!!form.formState.errors.file}
+                      onChange={onChange}
+                      onInvalidFile={() =>
+                        toast.error(
+                          "Invalid file type. Please upload a valid file."
+                        )
+                      }
+                      {...rest}
+                    />
+                  </div>
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -193,7 +217,11 @@ export default function UploadMappingsForm() {
               <FormItem className="space-y-1">
                 <FormLabel className="gap-1">Notes</FormLabel>
                 <FormControl>
-                  <Textarea className="w-full bg-white" placeholder="" {...field} />
+                  <Textarea
+                    className="w-full bg-white"
+                    placeholder=""
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -209,7 +237,7 @@ export default function UploadMappingsForm() {
                   <Checkbox
                     checked={field.value}
                     onCheckedChange={field.onChange}
-                    disabled={!!searchParams.get("isCentral")}
+                    disabled={!!searchParams.get("isCentral") || !!statsData.central_catalog.status}
                   />
                 </FormControl>
                 <div className="space-y-1 leading-none">

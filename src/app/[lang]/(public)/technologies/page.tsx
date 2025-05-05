@@ -7,7 +7,7 @@ export default function TechnologiesPage() {
 
   return (
     <>
-      <section className="mt-8 p-6 w-full bg-white/85 rounded-lg border shadow-md items-center">
+      <section className="my-8 p-6 w-full bg-white/85 shadow-md items-center">
         <div className="container">
           <div>
             <h2 className="text-xl md:text-2xl lg:text-2xl text-sky-500 font-semibold mt-2 mb-4">

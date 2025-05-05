@@ -20,6 +20,12 @@ RUN \
 
 # Rebuild the source code only when needed
 FROM base AS builder
+
+ARG API_BASE_URL="/api"
+ARG EMAIL_JS_SERVICE_ID=""
+ARG EMAIL_JS_TEMPLATE_ID=""
+ARG EMAIL_JS_PUBLIC_KEY=""
+
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
@@ -30,8 +36,12 @@ COPY . .
 # ENV NEXT_TELEMETRY_DISABLED=1
 
 # BASE URL to backend
-ENV NEXT_PUBLIC_BASE_URL=/api
+ENV NEXT_PUBLIC_BASE_URL=${API_BASE_URL}
+ENV NEXT_PUBLIC_EMAIL_JS_SERVICE_ID=${EMAIL_JS_SERVICE_ID}
+ENV NEXT_PUBLIC_EMAIL_JS_TEMPLATE_ID=${EMAIL_JS_TEMPLATE_ID}
+ENV NEXT_PUBLIC_EMAIL_JS_PUBLIC_KEY=${EMAIL_JS_PUBLIC_KEY}
 
+ENV NODE_ENV=production
 RUN \
   if [ -f yarn.lock ]; then yarn run build; \
   elif [ -f package-lock.json ]; then npm run build; \

@@ -49,35 +49,43 @@ export default function Home() {
   return (
     <>
       <section className="w-full shadow-lg">
-        <div className="w-full bg-[url('/assets/banner-desktop.png')] bg-cover">
-          <div className="container py-12 md:py-24 flex flex-col md:flex-row items-center justify-between gap-8">
-            <div className="w-full md:w-1/2 text-white space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam
-                in dui mauris. Vivamus hendrerit arcu sed erat molestie
-                vehicula.
-              </h2>
-              <p className="text-sky-100">
-                Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor.
-                Ut in nulla enim. Phasellus molestie magna non est bibendum.
-              </p>
-            </div>
+        <div
+          className="w-full"
+          style={{
+            background:
+              "linear-gradient(90deg,rgba(70, 151, 250, 1) 0%, rgba(77, 157, 255, 1) 35%, rgba(0, 95, 212, 1) 100%)",
+          }}
+        >
+          <div className="w-full bg-[url('/assets/banner.png')] bg-cover">
+            <div className="container py-12 md:py-24 flex flex-col md:flex-row items-center justify-between gap-8">
+              <div className="w-full md:w-1/2 text-white space-y-4">
+                <h2 className="text-2xl md:text-3xl font-bold">
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                  Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie
+                  vehicula.
+                </h2>
+                <p className="text-sky-100">
+                  Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor.
+                  Ut in nulla enim. Phasellus molestie magna non est bibendum.
+                </p>
+              </div>
 
-            <LinkButton
-              href="/medication-search"
-              variant="secondary"
-              className="rounded-full h-12 px-4 shadow-2xl shadow-indigo-800 bg-indigo-700 text-white hover:bg-indigo-900"
-            >
-              <Search />
-              Search for medications
-            </LinkButton>
+              <LinkButton
+                href="/medication-search"
+                variant="secondary"
+                className="rounded-full h-12 px-4 shadow-2xl shadow-indigo-800 bg-indigo-700 text-white hover:bg-indigo-900"
+              >
+                <Search />
+                Search for medications
+              </LinkButton>
+            </div>
           </div>
         </div>
 
         <div className="container">
           <div className="flex items-center justify-evenly gap-6 max-md:flex-col  py-5">
             <Image
-              src="/assets/logo-dynaccurate.png"
+              src="/assets/logos/logo-dynaccurate.png"
               alt="Dynaccurate Logo"
               className="object-contain"
               width={230}
@@ -85,7 +93,7 @@ export default function Home() {
             />
 
             <Image
-              src="/assets/logo-pillcheck.png"
+              src="/assets/logos/logo-pillcheck.png"
               alt="Pillcheck Logo"
               className="object-contain"
               width={230}
@@ -93,7 +101,7 @@ export default function Home() {
             />
 
             <Image
-              src="/assets/logo-sargasso.png"
+              src="/assets/logos/logo-sargasso.png"
               alt="Sargasso Logo"
               className="object-contain"
               width={230}
@@ -168,10 +176,10 @@ export default function Home() {
                 </p>
                 <p className="mt-4">
                   Pharmacogenomics refers to the branch of genetics which
-                  studies the way in which an individual&apos;s genetic attributes
-                  may affect their personal response to therapeutic drugs. This
-                  is also known as a gene/drug reaction, and it can be an
-                  adverse effect for a patient, similar to drug/drug and
+                  studies the way in which an individual's genetic
+                  attributes may affect their personal response to therapeutic
+                  drugs. This is also known as a gene/drug reaction, and it can
+                  be an adverse effect for a patient, similar to drug/drug and
                   food/drug reactions.
                 </p>
                 <p className="mt-4">

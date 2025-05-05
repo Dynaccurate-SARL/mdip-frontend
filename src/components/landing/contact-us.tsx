@@ -15,7 +15,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import emailjs from '@emailjs/browser';
+import emailjs, { EmailJSResponseStatus } from "@emailjs/browser";
+import { toast } from "sonner";
 
 const formSchema = z.object({
   firstName: z.string().trim().min(1, "Required"),
@@ -37,27 +38,53 @@ export default function ContactUs() {
     },
   });
 
-  async function onSubmit(data: FormValues) {
-    await emailjs.send(
-      "service_ugg2cur",
-      "template_7xob3d7",
-      {
-        firstname: data.firstName,
-        lastName: data.lastName,
-        email: data.email,
-        message: data.message,
-      },
-      "HvuLeTBerA_c7n02u"
-    );
-    alert("Message sent successfully!");
+  const serviceId = process.env.NEXT_PUBLIC_EMAIL_JS_SERVICE_ID; // service_je8d9ac
+  const templateId = process.env.NEXT_PUBLIC_EMAIL_JS_TEMPLATE_ID; // template_vnbv6ed
+  const publicKey = process.env.NEXT_PUBLIC_EMAIL_JS_PUBLIC_KEY; // 3LvhlaZim95GcAkTn
+
+  if (!serviceId || !templateId || !publicKey) {
+    return <div className="hidden">EmailJS missing configuration</div>;
+  }
+
+  function onSubmit(data: FormValues) {
+    emailjs
+      .send(
+        "service_je8d9ac",
+        "template_vnbv6ed",
+        {
+          firstname: data.firstName,
+          lastName: data.lastName,
+          email: data.email,
+          message: data.message,
+        },
+        {
+          publicKey: "3LvhlaZim95GcAkTn",
+          // Do not allow headless browsers
+          blockHeadless: true,
+          limitRate: {
+            // Set the limit rate for the application
+            id: "app",
+            // Allow 1 request per 5 minutes
+            throttle: 5 * 1000 * 60,
+          },
+        }
+      )
+      .then(() => {
+        toast.success("Message sent successfully!");
+      })
+      .catch((error: EmailJSResponseStatus) => {
+        toast.warning(`${error.text}. Try again later!`);
+      });
   }
 
   return (
-    <div className="flex justify-center">
+    <div className="flex justify-center mb-20">
       <div className="w-full lg:w-4/6">
         <Card>
           <CardHeader>
-            <CardTitle className="text-2xl text-sky-600 text-center">Contact Us</CardTitle>
+            <CardTitle className="text-2xl text-sky-600 text-center">
+              Contact Us
+            </CardTitle>
           </CardHeader>
           <CardContent>
             <Form {...form}>

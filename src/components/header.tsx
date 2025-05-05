@@ -36,11 +36,13 @@ export function Header() {
             alt="Logo"
             width={40}
             height={40}
-            className="object-contain"
+            className="object-contain -rotate-15 mr-2"
           />
           <div>
             <h1 className="text-lg font-bold text-sky-500">Medications Data</h1>
-            <p className="text-md text-sky-500">Interoperability Project</p>
+            <p className="text-lg font-bold text-sky-500">
+              Interoperability Project
+            </p>
           </div>
         </Link>
 
@@ -50,7 +52,7 @@ export function Header() {
           <NavLinks href="/technologies">Technologies</NavLinks>
           <NavLinks href="/blog">Blog</NavLinks>
           <NavLinks href="/medication-search">Medication Search</NavLinks>
-          <NavLinks href="/login" className="hover:bg-indigo-500">
+          <NavLinks href="/admin" className="hover:bg-indigo-500">
             Admin
           </NavLinks>
         </nav>
