@@ -1,10 +1,5 @@
 # syntax=docker.io/docker/dockerfile:1
 
-ARG API_BASE_URL="/api"
-ARG EMAIL_JS_SERVICE_ID=""
-ARG EMAIL_JS_TEMPLATE_ID=""
-ARG EMAIL_JS_PUBLIC_KEY=""
-
 FROM node:18-alpine AS base
 
 # Install dependencies only when needed
@@ -25,6 +20,12 @@ RUN \
 
 # Rebuild the source code only when needed
 FROM base AS builder
+
+ARG API_BASE_URL="/api"
+ARG EMAIL_JS_SERVICE_ID=""
+ARG EMAIL_JS_TEMPLATE_ID=""
+ARG EMAIL_JS_PUBLIC_KEY=""
+
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
