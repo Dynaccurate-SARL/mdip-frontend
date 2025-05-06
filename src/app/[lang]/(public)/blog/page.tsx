@@ -18,7 +18,7 @@ export default function BlogPage() {
         <div className="flex flex-wrap w-full">
 
           <div className={itemOuterStyle}>
-            <Link href="/">
+            <Link href="/blog/semantic-interoperability-in-health-ai">
               <PostThumb
                 img={
                   <img
@@ -34,7 +34,7 @@ export default function BlogPage() {
           </div>
 
           <div className={itemOuterStyle}>
-            <Link href="/">
+            <Link href="/blog/and-the-winner-is">
               <PostThumb
                 img={
                   <img
@@ -50,7 +50,7 @@ export default function BlogPage() {
           </div>
 
           <div className={itemOuterStyle}>
-            <Link href="/">
+            <Link href="/blog/new-video-semantic-interoperability">
               <PostThumb
                 img={
                   <img
@@ -66,7 +66,7 @@ export default function BlogPage() {
           </div>
 
           <div className={itemOuterStyle}>
-            <Link href="/">
+            <Link href="/blog/a-little-bit-more-on-what-we-are-doing">
               <PostThumb
                 img={
                   <img
@@ -75,14 +75,14 @@ export default function BlogPage() {
                   />
                 }
                 date='Apr 9 - 1 min read'
-                title='A little bit more on what we are doing...?'
+                title='A little bit more on what we are doing...'
                 description="If you want to know a little bit more about what we are doing, specifically the technologies in..."
               />
             </Link>
           </div>
 
           <div className={itemOuterStyle}>
-            <Link href="/">
+            <Link href="/blog/video-what-is-pharmacogenomics">
               <PostThumb
                 img={
                   <img
@@ -98,7 +98,7 @@ export default function BlogPage() {
           </div>
 
           <div className={itemOuterStyle}>
-            <Link href="/">
+            <Link href="/blog/what-is-pharmacogenomics">
               <PostThumb
                 img={
                   <img
@@ -114,7 +114,7 @@ export default function BlogPage() {
           </div>
 
           <div className={itemOuterStyle}>
-            <Link href="/blog/speaking-about-mdip">
+            <Link href="/blog/speaking-about-mdip-at-the-luxembourg-european-digital-health-conference-2025">
               <PostThumb
                 img={
                   <img
@@ -130,7 +130,7 @@ export default function BlogPage() {
           </div>
 
           <div className={itemOuterStyle}>
-            <Link href="/">
+            <Link href="/blog/mdip-project-website-goes-live">
               <PostThumb
                 img={
                   <img
