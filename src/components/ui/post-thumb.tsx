@@ -13,7 +13,7 @@ export default function PostThumb({ img, date, title, description }: PostThumb) 
 
 
   return (
-    <div className="border rounded-md shadow-md overflow-hidden">
+    <div className="border rounded-md shadow-md overflow-hidden bg-white">
 
 			<div className="w-full h-[200px] overflow-hidden rounded-t-md relative">
 				{img}

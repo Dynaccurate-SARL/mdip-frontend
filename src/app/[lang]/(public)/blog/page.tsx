@@ -146,7 +146,7 @@ export default function BlogPage() {
           </div>
 
           <div className={itemOuterStyle}>
-            <Link href="/">
+            <Link href="/blog/dynaccurate-and-pillcheck-begin-work-on-mdip-project">
               <PostThumb
                 img={
                   <img
