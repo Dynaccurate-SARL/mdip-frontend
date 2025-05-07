@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { Card, CardContent } from "./ui/card";
 import { usePathname } from "next/navigation";
 import { Separator } from "./ui/separator";
+import Flag from "react-world-flags";
 
 export default function Footer() {
   const pathName = usePathname();
@@ -41,8 +41,8 @@ export default function Footer() {
 
         <div className="flex flex-col md:flex-row items-center justify-between">
           <div className="flex items-center justify-center gap-2 w-full md:w-2/6">
-            <Image
-              src="/assets/flags/eu-flag.svg"
+            <Flag
+              code="EU"
               alt="EU Flag"
               width={80}
               height={40}
@@ -60,8 +60,8 @@ export default function Footer() {
               Funded by the European Union via NGI Sargasso. Views and opinions
               expressed are however those of the author(s) only and do not
               necessarily reflect those of the European Union or European
-              Union's Horizon Europe research and innovation programme.
-              Neither the European Union nor the granting authority can be held
+              Union's Horizon Europe research and innovation programme. Neither
+              the European Union nor the granting authority can be held
               responsible for them.
             </p>
           </div>
