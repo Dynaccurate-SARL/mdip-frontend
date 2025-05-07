@@ -7,18 +7,20 @@ import { isTokenExpired } from "@/lib/jwt";
 
 async function checkAuth() {
   const userCookies = await cookies();
-
   const access = userCookies.get("x-access-token");
+
   if (!access) {
     clog("Access token not found, redirecting to login page.");
-    redirect("/login")
-  };
+    redirect("/login");
+  }
 
   if (isTokenExpired(access.value)) {
     clog("Token expired, redirecting to login page.");
     redirect("/login");
   }
 }
+
+export const revalidate = 0;
 
 export default async function MainLayout({
   children,

@@ -53,6 +53,7 @@ export default function MobileMenu() {
             <Separator />
             <Link
               href="/admin"
+              prefetch={false}
               className="flex items-center py-2 px-3 rounded-md hover:bg-indigo-50 transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
