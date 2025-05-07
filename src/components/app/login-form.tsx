@@ -84,8 +84,11 @@ export default function LoginForm() {
 
   async function onSubmit(data: FormValues) {
     setIsLoading(true);
-    const res = await doLogin(data.email, data.password);
-    if (res) router.push("/admin");
+    const result = await doLogin(data.email, data.password);
+    if (result) {
+      router.push("/admin");
+      return;
+    }
     setIsLoading(false);
   }
 
@@ -95,7 +98,9 @@ export default function LoginForm() {
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <Card className="shadow-2xl">
             <CardHeader className="space-y-1">
-              <Link href="/" className="flex text-indigo-700 hover:underline"><ChevronLeft /> Back</Link>
+              <Link href="/" className="flex text-indigo-700 hover:underline">
+                <ChevronLeft /> Back
+              </Link>
               <CardTitle className="text-2xl font-bold text-center text-indigo-800">
                 Sign In
               </CardTitle>

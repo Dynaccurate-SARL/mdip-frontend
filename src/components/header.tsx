@@ -7,14 +7,17 @@ function NavLinks({
   href,
   children,
   className = "",
+  prefetch = null,
 }: {
   href: string;
   children: string;
   className?: string;
+  prefetch?: boolean | null;
 }) {
   return (
     <Link
       href={href}
+      prefetch={prefetch}
       className={cn(
         "flex flex-col justify-center items-center text-center h-full px-2 lg:px-3 font-medium",
         "text-muted-foreground transition-colors hover:text-sky-50 hover:bg-sky-500",
@@ -52,7 +55,11 @@ export function Header() {
           <NavLinks href="/technologies">Technologies</NavLinks>
           <NavLinks href="/blog">Blog</NavLinks>
           <NavLinks href="/medication-search">Medication Search</NavLinks>
-          <NavLinks href="/admin" className="hover:bg-indigo-500">
+          <NavLinks
+            href="/admin"
+            prefetch={false}
+            className="hover:bg-indigo-500"
+          >
             Admin
           </NavLinks>
         </nav>
