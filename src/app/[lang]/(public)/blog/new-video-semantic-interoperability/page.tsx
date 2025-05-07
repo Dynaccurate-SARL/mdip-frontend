@@ -16,6 +16,13 @@ export default function BlogPost7() {
               medications have the same active ingredients. This is not easy unless you achieve Semantic 
               Interoperability. In this video, we explain what Semantic Interoperability is.
             </p>
+            <div>
+              <iframe
+                src="https://video.wixstatic.com/video/0a4725_92581ba9c5df4ef49f27e10c51ea4f68/1080p/mp4/file.mp4"
+                allowFullScreen
+                className="w-full h-[200px] md:h-[338px] md:mt-8"
+              />
+            </div>
           </div>
         </PostWrapper>
       </section>
