@@ -6,7 +6,7 @@ import RelatedPost from "@/components/ui/blog-related-post";
 import { Database, Network, PillBottle, Search } from "lucide-react";
 import { LinkButton } from "@/components/ui/link-button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { mdipBlogPosts } from "./blog/page";
+import { mdipBlogArticles } from "./blog/articles";
 
 export default function Home() {
   return (
@@ -180,7 +180,7 @@ export default function Home() {
       </section>
 
       <section className="container max-sm:hidden">
-        <RelatedPost posts={mdipBlogPosts} />
+        <RelatedPost posts={mdipBlogArticles} />
       </section>
 
       <section className="container">
