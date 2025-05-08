@@ -1,12 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-// import drugReceptors from "@assets/illustrations/drug-receptors.png";
-// import drugUptake from "@assets/illustrations/drug-uptake.png";
-// import drugBreakdown from "@assets/illustrations/drug-breakdown.png";
 
 export default function PharmacogenomicsPage() {
   return (
     <section className="flex flex-col gap-y-4 my-8 p-6 w-full bg-white/85 shadow-md items-center">
+      
       <div className="flex flex-col container gap-y-8">
         <div>
           <h2 className="text-xl md:text-2xl lg:text-2xl text-sky-500 font-semibold mt-2 mb-4">

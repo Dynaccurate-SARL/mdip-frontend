@@ -1,4 +1,3 @@
-"use client";
 import PostThumb from "@/components/ui/post-thumb";
 import Link from "next/link";
 

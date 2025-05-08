@@ -1,20 +1,21 @@
-"use client";
 import PostWrapper from "@/components/landing/post-wrapper";
 
 export default function BlogPost9() {
   return (
     <>
-      <section className="my-8 p-6 w-full bg-white/85 shadow-md items-center">
+      <section className="flex flex-col gap-y-4 my-8 p-6 w-full bg-white/85 shadow-md items-center">
         <PostWrapper>
           <h2 className="text-xl md:text-2xl lg:text-2xl text-sky-500 font-semibold mt-2 mb-4">
             Semantic Interoperability in Health AI 
           </h2>
-          <img
-            src="/assets/blog/semantic1a.jpg"
-            alt="pills"
-            width={900}
-            className="my-4"
-          />
+          <figure className="my-6 text-center">
+            <img
+              src="/assets/blog/semantic1a.jpg"
+              alt="pills"
+              width={900}
+              className="my-4 mx-auto"
+            />
+          </figure>
           <div className="space-y-2">
             <p className="section-p font-semibold">Introduction</p>
 

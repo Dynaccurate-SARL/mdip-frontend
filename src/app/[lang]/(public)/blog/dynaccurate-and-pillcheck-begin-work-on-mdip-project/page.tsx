@@ -1,4 +1,3 @@
-"use client";
 import PostWrapper from "@/components/landing/post-wrapper";
 
 export default function BlogPost1() {
