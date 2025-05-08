@@ -43,9 +43,9 @@ export function Header() {
           />
           <div>
             <h1 className="text-lg font-bold text-sky-500">Medications Data</h1>
-            <p className="text-lg font-bold text-sky-500">
+            <h1 className="text-lg font-bold text-sky-500">
               Interoperability Project
-            </p>
+            </h1>
           </div>
         </Link>
 

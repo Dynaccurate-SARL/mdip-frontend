@@ -28,7 +28,7 @@ export function BlogPostPreview({
   author = {
     name: "Dermot Doyle",
     description: "CEO - Dynaccurate",
-    avatar: "/assets/blog/dermot.jpg",
+    avatar: "/assets/avatars/dermot.jpg",
   },
   date,
   readTime,

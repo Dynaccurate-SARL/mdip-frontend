@@ -10,7 +10,7 @@ export default function BlogPost6() {
         <div className="not-prose overflow-hidden rounded-lg border">
           <AspectRatio ratio={16 / 9} className="bg-muted">
             <Image
-              src="/assets/blog/doing.jpg"
+              src="/assets/blog/meeting.jpg"
               alt="post cover image"
               fill
               className="object-cover transition-all hover:scale-105 duration-300"

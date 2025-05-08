@@ -23,13 +23,12 @@ export default function Home() {
             <div className="container py-12 md:py-24 flex flex-col md:flex-row items-center justify-between gap-8">
               <div className="w-full md:w-1/2 text-white space-y-4">
                 <h2 className="text-2xl md:text-3xl font-bold">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                  Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie
-                  vehicula.
+                  Welcome to the Medications Data Interoperability Project! Here
+                  you can look up your existing medications and check to see if
+                  it is associated with any pharmacogenomic flags.
                 </h2>
                 <p className="text-sky-100">
-                  Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor.
-                  Ut in nulla enim. Phasellus molestie magna non est bibendum.
+                  We also have lots of educational resources and information.
                 </p>
               </div>
 

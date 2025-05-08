@@ -34,7 +34,7 @@ export const mdipBlogArticles = [
       "If you want to know a little bit more about what we are doing, specifically the technologies in...",
     date: "Apr 9",
     readTime: "1 min read",
-    imageSrc: "/assets/blog/doing.jpg",
+    imageSrc: "/assets/blog/meeting.jpg",
   },
   {
     href: "/blog/video-what-is-pharmacogenomics",
@@ -53,7 +53,7 @@ export const mdipBlogArticles = [
       "It was a great to be able to introduce our MDIP project and the support we have from NGI...",
     date: "Apr 1",
     readTime: "1 min read",
-    imageSrc: "/assets/blog/conference.jpg",
+    imageSrc: "/assets/blog/dermot-in-conference.jpg",
   },
   {
     href: "/blog/mdip-project-website-goes-live",
@@ -62,7 +62,7 @@ export const mdipBlogArticles = [
       "www.mdip.eu Delighted to have kicked-off our NGI Sargasso project with our new project...",
     date: "Mar 7",
     readTime: "1 min read",
-    imageSrc: "/assets/blog/screenshot.png",
+    imageSrc: "/assets/blog/mdip-screenshot.jpg",
   },
   {
     href: "/blog/dynaccurate-and-pillcheck-begin-work-on-mdip-project",
@@ -71,6 +71,6 @@ export const mdipBlogArticles = [
       "MDIP: Medications Data Interoperability Project The Medications Data Interoperability...",
     date: "Mar 7",
     readTime: "1 min read",
-    imageSrc: "/assets/blog/illustration.png",
+    imageSrc: "/assets/blog/pills-illustration.jpg",
   },
 ] as BlogPostProps[]
