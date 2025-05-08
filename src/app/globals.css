@@ -1,6 +1,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
 @custom-variant dark (&:is(.dark *));
 
 body {
@@ -138,5 +140,9 @@ body {
 }
 
 .prose p {
-  @apply mb-4;
+  @apply mb-4 text-justify;
+}
+
+.prose h1, .prose h2 {
+  @apply text-blue-500;
 }

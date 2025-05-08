@@ -17,6 +17,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import emailjs, { EmailJSResponseStatus } from "@emailjs/browser";
 import { toast } from "sonner";
+import { getOrCreateCookie } from "@/lib/cookies";
 
 const formSchema = z.object({
   firstName: z.string().trim().min(1, "Required"),
@@ -38,43 +39,46 @@ export default function ContactUs() {
     },
   });
 
-  const serviceId = process.env.NEXT_PUBLIC_EMAIL_JS_SERVICE_ID; // service_je8d9ac
-  const templateId = process.env.NEXT_PUBLIC_EMAIL_JS_TEMPLATE_ID; // template_vnbv6ed
-  const publicKey = process.env.NEXT_PUBLIC_EMAIL_JS_PUBLIC_KEY; // 3LvhlaZim95GcAkTn
+  const serviceID = process.env.NEXT_PUBLIC_EMAIL_JS_SERVICE_ID;
+  const templateID = process.env.NEXT_PUBLIC_EMAIL_JS_TEMPLATE_ID;
+  const publicKey = process.env.NEXT_PUBLIC_EMAIL_JS_PUBLIC_KEY;
 
-  if (!serviceId || !templateId || !publicKey) {
+  if (!serviceID || !templateID || !publicKey) {
     return <div className="hidden">EmailJS missing configuration</div>;
   }
 
   function onSubmit(data: FormValues) {
-    emailjs
-      .send(
-        "service_je8d9ac",
-        "template_vnbv6ed",
-        {
-          firstname: data.firstName,
-          lastName: data.lastName,
-          email: data.email,
-          message: data.message,
-        },
-        {
-          publicKey: "3LvhlaZim95GcAkTn",
-          // Do not allow headless browsers
-          blockHeadless: true,
-          limitRate: {
-            // Set the limit rate for the application
-            id: "app",
-            // Allow 1 request per 5 minutes
-            throttle: 5 * 1000 * 60,
+    if (serviceID && templateID && publicKey) {
+      const appId = getOrCreateCookie('_')
+      emailjs
+        .send(
+          serviceID,
+          templateID,
+          {
+            firstname: data.firstName,
+            lastName: data.lastName,
+            email: data.email,
+            message: data.message,
           },
-        }
-      )
-      .then(() => {
-        toast.success("Message sent successfully!");
-      })
-      .catch((error: EmailJSResponseStatus) => {
-        toast.warning(`${error.text}. Try again later!`);
-      });
+          {
+            publicKey,
+            // Do not allow headless browsers
+            blockHeadless: true,
+            limitRate: {
+              // Set the limit rate for the application
+              id: appId,
+              // Allow 1 request per 5 minutes
+              throttle: 5 * 1000 * 60,
+            },
+          }
+        )
+        .then(() => {
+          toast.success("Message sent successfully!");
+        })
+        .catch((error: EmailJSResponseStatus) => {
+          toast.warning(`${error.text}. Try again later!`);
+        });
+    }
   }
 
   return (
