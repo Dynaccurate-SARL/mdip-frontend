@@ -1,39 +1,42 @@
-import PostWrapper from "@/components/landing/post-wrapper";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import Image from "next/image";
 
 export default function BlogPost6() {
   return (
-    <>
-      <section className="my-8 p-6 w-full bg-white/85 shadow-md items-center">
-        <PostWrapper>
-          <h2 className="text-xl md:text-2xl lg:text-2xl text-sky-500 font-semibold mt-2 mb-4">
-            A little bit more on what we are doing...
-          </h2>
-          <img
-            src="/assets/blog/doing.jpg"
-            alt="pills"
-            width={600}
-            className="my-4"
-          />
-          <div className="space-y-2">
-            <p className="section-p">
-              Check out our latest section of the website, where we discuss pharmacogenomics and how 
-              it can impact the type of medications you take.
-            </p>
-            <p className="section-p">
-              If you want to know a little bit more about what we are doing, specifically the technologies 
-              in scope and why, check out our latest website update{" "}
-              <a
-                href="http://sargasso.private.dynaccurate.com/en/technologies/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sky-500 underline"
-              >
-                here
-              </a>.
-            </p>
-          </div>
-        </PostWrapper>
-      </section>
-    </>
+    <div className="flex max-w-2xl mx-auto">
+      <article className="prose prose-sky">
+        <h1>A little bit more on what we are doing...</h1>
+
+        <div className="not-prose overflow-hidden rounded-lg border">
+          <AspectRatio ratio={16 / 9} className="bg-muted">
+            <Image
+              src="/assets/blog/doing.jpg"
+              alt="post cover image"
+              fill
+              className="object-cover transition-all hover:scale-105 duration-300"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            />
+          </AspectRatio>
+        </div>
+        <p>
+          Check out our latest section of the website, where we discuss
+          pharmacogenomics and how it can impact the type of medications you
+          take.
+        </p>
+        <p>
+          If you want to know a little bit more about what we are doing,
+          specifically the technologies in scope and why, check out our latest
+          website update{" "}
+          <a
+            href="/technologies/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            here
+          </a>
+          .
+        </p>
+      </article>
+    </div>
   );
 }

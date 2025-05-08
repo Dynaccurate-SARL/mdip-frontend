@@ -1,28 +1,35 @@
-import PostWrapper from "@/components/landing/post-wrapper";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { Badge } from "@/components/ui/badge";
+import Image from "next/image";
 
 export default function BlogPost3() {
   return (
-    <>
-      <section className="my-8 p-6 w-full bg-white/85 shadow-md items-center">
-        <PostWrapper>
-          <h2 className="text-xl md:text-2xl lg:text-2xl text-sky-500 font-semibold mt-2 mb-4">
-            Speaking about MDIP at the Luxembourg European Digital Health Conference 2025 #europeandigitalhealthtechconference
-          </h2>
-          <img
-            src="/assets/blog/conference.jpg"
-            alt="pills"
-            width={600}
-            className="my-4"
-          />
-          <div className="space-y-2">
-              <p className="section-p">
-                It was a great to be able to introduce our MDIP project and the support we have from 
-                NGI Sargasso for this project. Looking forward to communicating more frequently in the 
-                future as we begin to grapple with the data interoperability!
-              </p>
-          </div>
-        </PostWrapper>
-      </section>
-    </>
+    <div className="flex max-w-2xl mx-auto">
+      <article className="prose prose-sky">
+        <h2 className="flex flex-col gap-2">
+          Speaking about MDIP at the Luxembourg European Digital Health
+          Conference 2025
+          <Badge variant="outline">#europeandigitalhealthtechconference</Badge>
+        </h2>
+
+        <div className="not-prose overflow-hidden rounded-lg border">
+          <AspectRatio ratio={16 / 9} className="bg-muted">
+            <Image
+              src="/assets/blog/conference.jpg"
+              alt="post cover image"
+              fill
+              className="object-cover transition-all hover:scale-105 duration-300"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            />
+          </AspectRatio>
+        </div>
+        <p>
+          It was great to be able to introduce our MDIP project and the support
+          we have from NGI Sargasso for this project. Looking forward to
+          communicating more frequently in the future as we begin to grapple
+          with the data interoperability!
+        </p>
+      </article>
+    </div>
   );
 }

@@ -1,33 +1,32 @@
-import PostWrapper from "@/components/landing/post-wrapper";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import Image from "next/image";
 
 export default function BlogPost2() {
-
   return (
-    <>
-      <section className="my-8 p-6 w-full bg-white/85 shadow-md items-center">
-        <div className="flex justify-center">
-          <PostWrapper>
-            <h2 className="text-xl md:text-2xl lg:text-2xl text-sky-500 font-semibold mt-2 mb-4">
-              MDIP Project Website goes live!
-            </h2>
-            <img
+    <div className="flex max-w-2xl mx-auto">
+      <article className="prose prose-sky">
+        <h1>MDIP Project Website goes live!</h1>
+
+        <div className="not-prose overflow-hidden rounded-lg border">
+          <AspectRatio ratio={16 / 9} className="bg-muted">
+            <Image
               src="/assets/blog/screenshot.png"
-              alt="pills"
-              width={600}
-              className="my-4"
+              alt="post cover image"
+              fill
+              className="object-cover transition-all hover:scale-105 duration-300"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             />
-            <div className="space-y-2">
-                <p className="section-p">
-                  Delighted to have kicked-off our NGI Sargasso project with our new project website. 
-                  Behind the scenes we're already gathering lots of medications data from across the EU,
-                  Canada, UK and USA, all of which will be uploaded to our platform, along with 
-                  pharmacogenomic information from our partners @pillcheck! @Veronika Litinski  
-                  @NGISargasso @luxinnovation #NGISargasso #InternetOfHumans 
-                </p>
-            </div>
-          </PostWrapper>
+          </AspectRatio>
         </div>
-      </section>
-    </>
+        <p>
+          Delighted to have kicked-off our NGI Sargasso project with our new
+          project website. Behind the scenes we're already gathering lots of
+          medications data from across the EU, Canada, UK and USA, all of which
+          will be uploaded to our platform, along with pharmacogenomic
+          information from our partners: @pillcheck! @Veronika Litinski
+          @NGISargasso @luxinnovation #NGISargasso #InternetOfHumans
+        </p>
+      </article>
+    </div>
   );
 }

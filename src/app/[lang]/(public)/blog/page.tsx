@@ -1,133 +1,101 @@
-import BlogPostPreview from "@/components/ui/blog-post-preview";
-import Link from "next/link";
+import {
+  BlogPostPreview,
+  BlogPostProps,
+} from "@/components/ui/blog-post";
+
+export const mdipBlogPosts: BlogPostProps[] = [
+  {
+    href: "/blog/semantic-interoperability-in-health-ai",
+    title: "Semantic Interoperability in Health AI",
+    description: "So this article will be a very high level tutorial to...",
+    date: "Apr 17",
+    readTime: "4 min read",
+    imageSrc: "/assets/blog/semantic1a.jpg",
+  },
+  {
+    href: "/blog/and-the-winner-is",
+    title: "And the winner is...",
+    description:
+      "The Czech State Institute for Drug Control ( STÁTNÍ ÚSTAV PRO KONTROLU LÉČIV ) for being the ...",
+    date: "Apr 16",
+    readTime: "1 min read",
+    imageSrc: "/assets/blog/pills.jpg",
+  },
+  {
+    href: "/blog/new-video-semantic-interoperability",
+    title: "New Video!: Semantic Interoperability",
+    description:
+      "Another video in our series. This week, we look at Semantic Interoperability. In order to find medications which may have ...",
+    date: "Apr 10",
+    readTime: "1 min read",
+    imageSrc: "/assets/blog/inter.png",
+  },
+  {
+    href: "/blog/a-little-bit-more-on-what-we-are-doing",
+    title: "A little bit more on what we are doing...",
+    description:
+      "If you want to know a little bit more about what we are doing, specifically the technologies in...",
+    date: "Apr 9",
+    readTime: "1 min read",
+    imageSrc: "/assets/blog/doing.jpg",
+  },
+  {
+    href: "/blog/video-what-is-pharmacogenomics",
+    title: "Video: What is Pharmacogenomics?",
+    description:
+      "A quick video under 3 minutes to get you up to speed on what is Pharmacogenomics. This is a...",
+    date: "Apr 3",
+    readTime: "1 min read",
+    imageSrc: "/assets/blog/pharmaco.jpg",
+  },
+  {
+    href: "/blog/speaking-about-mdip-at-the-luxembourg-european-digital-health-conference-2025",
+    title:
+      "Speaking about MDIP at the Luxembourg European Digital Health Conference 2025",
+    description:
+      "It was a great to be able to introduce our MDIP project and the support we have from NGI...",
+    date: "Apr 1",
+    readTime: "1 min read",
+    imageSrc: "/assets/blog/conference.jpg",
+  },
+  {
+    href: "/blog/mdip-project-website-goes-live",
+    title: "MDIP Project Website goes live!",
+    description:
+      "www.mdip.eu Delighted to have kicked-off our NGI Sargasso project with our new project...",
+    date: "Mar 7",
+    readTime: "1 min read",
+    imageSrc: "/assets/blog/screenshot.png",
+  },
+  {
+    href: "/blog/dynaccurate-and-pillcheck-begin-work-on-mdip-project",
+    title: "Dynaccurate and Pillcheck begin work on MDIP project",
+    description:
+      "MDIP: Medications Data Interoperability Project The Medications Data Interoperability...",
+    date: "Mar 7",
+    readTime: "1 min read",
+    imageSrc: "/assets/blog/illustration.png",
+  },
+];
 
 export default function BlogPage() {
-
-  const itemOuterStyle = "my-4 md:p-4 w-full md:max-w-1/2 lg:max-w-1/3";
-
   return (
     <>
-      <section className="flex flex-col gap-y-4 my-8 p-6 w-full bg-white/85 shadow-md items-center">
-        <div className="flex flex-col container gap-y-8">
+      <h1 className="text-4xl mx-auto font-bold mb-12 text-sky-500">Blog</h1>
 
-          <h2 className="text-xl md:text-2xl lg:text-2xl text-sky-500 font-semibold mt-2 mb-4">
-            Blog
-          </h2>
-
-          <div className="flex flex-wrap w-full">
-            
-            <div className={itemOuterStyle}>
-              <Link href="/blog/semantic-interoperability-in-health-ai">
-                <BlogPostPreview
-                  title="Semantic Interoperability"
-                  description="So this article will be a very high level tutorial to..."
-                  date="Apr 17"
-                  readTime="4 min read"
-                  headerImage="/assets/blog/semantic1a.jpg"
-                />
-              </Link>
-            </div>
-
-            <div className={itemOuterStyle}>
-              <Link href="/blog/and-the-winner-is">
-                <BlogPostPreview
-                  title='And the winner is...'
-                  description="The Czech State Institute for Drug Control ( STÁTNÍ ÚSTAV PRO KONTROLU LÉČIV ) for being the ..."
-                  date='Apr 16'
-                  readTime="1 min read"
-                  headerImage="/assets/blog/pills.jpg"
-                />
-              </Link>
-            </div>
-
-            <div className={itemOuterStyle}>
-              <Link href="/blog/new-video-semantic-interoperability">
-                <BlogPostPreview
-                  date='Apr 10'
-                  title='New Video!: Semantic Interoperability'
-                  description="Another video in our series. This week, we look at Semantic Interoperability. In order to find medications which may have ..."
-                  readTime="1 min read"
-                  headerImage="/assets/blog/inter.png"
-                />
-              </Link>
-            </div>
-
-            <div className={itemOuterStyle}>
-              <Link href="/blog/a-little-bit-more-on-what-we-are-doing">
-                <BlogPostPreview
-                  date='Apr 9'
-                  title='A little bit more on what we are doing...'
-                  description="If you want to know a little bit more about what we are doing, specifically the technologies in..."
-                  readTime="1 min read"
-                  headerImage="/assets/blog/doing.jpg"
-                />
-              </Link>
-            </div>
-
-            <div className={itemOuterStyle}>
-              <Link href="/blog/video-what-is-pharmacogenomics">
-                <BlogPostPreview
-                  date='Apr 3'
-                  title='Video: What is Pharmacogenomics?'
-                  description="A quick video under 3 minutes to get you up to speed on what is Pharmacogenomics. This is a..."
-                  readTime="1 min read"
-                  headerImage="/assets/blog/pharmaco.jpg"
-                />
-              </Link>
-            </div>
-
-            <div className={itemOuterStyle}>
-              <Link href="/blog/what-is-pharmacogenomics">
-                <BlogPostPreview
-                  date='Apr 2'
-                  title='What is Pharmacogenomics?'
-                  description="Check out our latest section of the website, where we discuss pharmacogenomics and how it can..."
-                  readTime="1 min read"
-                  headerImage="/assets/blog/pharmacogenomics.jpg"
-                />
-              </Link>
-            </div>
-
-            <div className={itemOuterStyle}>
-              <Link href="/blog/speaking-about-mdip-at-the-luxembourg-european-digital-health-conference-2025">
-                <BlogPostPreview
-                  date='Apr 1'
-                  title='Speaking about MDIP at the Luxembourg European Digital Health Conference 2025'
-                  description="It was a great to be able to introduce our MDIP project and the support we have from NGI..."
-                  readTime="1 min read"
-                  headerImage="/assets/blog/conference.jpg"
-                />
-              </Link>
-            </div>
-
-            <div className={itemOuterStyle}>
-              <Link href="/blog/mdip-project-website-goes-live">
-                <BlogPostPreview
-                  date='Mar 7'
-                  title='MDIP Project Website goes live!'
-                  description="www.mdip.eu Delighted to have kicked-off our NGI Sargasso project with our new project..."
-                  readTime="1 min read"
-                  headerImage="/assets/blog/screenshot.png"
-                />
-              </Link>
-            </div>
-
-            <div className={itemOuterStyle}>
-              <Link href="/blog/dynaccurate-and-pillcheck-begin-work-on-mdip-project">
-                <BlogPostPreview
-                  date='Mar 7'
-                  title='Dynaccurate and Pillcheck begin work on MDIP project'
-                  description="MDIP: Medications Data Interoperability Project The Medications Data Interoperability..."
-                  readTime="1 min read"
-                  headerImage="/assets/blog/illustration.png"
-                />
-              </Link>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {mdipBlogPosts.map((post) => (
+          <BlogPostPreview
+            key={post.href}
+            href={post.href}
+            title={post.title}
+            description={post.description}
+            date={post.date}
+            readTime={post.readTime}
+            imageSrc={post.imageSrc}
+          />
+        ))}
+      </div>
     </>
   );
 }

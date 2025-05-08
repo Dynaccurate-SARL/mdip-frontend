@@ -2,48 +2,11 @@
 
 import ContactUs from "@/components/landing/contact-us";
 import Image from "next/image";
-import RelatedPosts from "@/components/landing/related-posts";
+import RelatedPost from "@/components/ui/blog-related-post";
 import { Database, Network, PillBottle, Search } from "lucide-react";
 import { LinkButton } from "@/components/ui/link-button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
-const relatedPosts = [
-  {
-    id: 1,
-    title: "Advanced Next.js Routing Strategies",
-    likes: 25,
-    image: "https://picsum.photos/854/480",
-    href: "https://www.amazon.com.br/",
-  },
-  {
-    id: 2,
-    title: "Optimizing Images in Next.js Applications",
-    likes: 30,
-    image: "https://picsum.photos/854/480",
-    href: "https://www.amazon.com.br/",
-  },
-  {
-    id: 3,
-    title: "Building a Blog with Next.js and Tailwind",
-    likes: 35,
-    image: "https://picsum.photos/854/480",
-    href: "https://www.amazon.com.br/",
-  },
-  {
-    id: 4,
-    title: "Server Components vs. Client Components",
-    likes: 40,
-    image: "https://picsum.photos/854/480",
-    href: "https://www.amazon.com.br/",
-  },
-  {
-    id: 5,
-    title: "Next.js Authentication Patterns",
-    likes: 45,
-    image: "https://picsum.photos/854/480",
-    href: "https://www.amazon.com.br/",
-  },
-];
+import { mdipBlogPosts } from "./blog/page";
 
 export default function Home() {
   return (
@@ -176,10 +139,10 @@ export default function Home() {
                 </p>
                 <p className="mt-4">
                   Pharmacogenomics refers to the branch of genetics which
-                  studies the way in which an individual's genetic
-                  attributes may affect their personal response to therapeutic
-                  drugs. This is also known as a gene/drug reaction, and it can
-                  be an adverse effect for a patient, similar to drug/drug and
+                  studies the way in which an individual's genetic attributes
+                  may affect their personal response to therapeutic drugs. This
+                  is also known as a gene/drug reaction, and it can be an
+                  adverse effect for a patient, similar to drug/drug and
                   food/drug reactions.
                 </p>
                 <p className="mt-4">
@@ -216,8 +179,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="container">
-        <RelatedPosts posts={relatedPosts} />
+      <section className="container max-sm:hidden">
+        <RelatedPost posts={mdipBlogPosts} />
       </section>
 
       <section className="container">

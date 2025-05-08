@@ -4,7 +4,6 @@ import Link from "next/link";
 export default function PharmacogenomicsPage() {
   return (
     <section className="flex flex-col gap-y-4 my-8 p-6 w-full bg-white/85 shadow-md items-center">
-      
       <div className="flex flex-col container gap-y-8">
         <div>
           <h2 className="text-xl md:text-2xl lg:text-2xl text-sky-500 font-semibold mt-2 mb-4">
@@ -157,83 +156,56 @@ export default function PharmacogenomicsPage() {
           <h3 className="text-sky-500 text-lg">Citations</h3>
 
           <div className="flex flex-col gap-y-2 text-sm text-justify text-slate-600">
-            <p className="section-p">
-              [1] Pharmacogenomics, Cleveland Clinic,{" "}
-              <Link
-                href="https://my.clevelandclinic.org/health/articles/pharmacogenomics"
-                passHref
-                legacyBehavior
-              >
-                <a
+            <ol className="list-decimal list-inside">
+              <li className="section-p">
+                <Link
+                  href="https://my.clevelandclinic.org/health/articles/pharmacogenomics"
                   target="_blank"
                   className="text-sky-600 hover:underline"
                   rel="noopener noreferrer"
                 >
-                  https://my.clevelandclinic.org/health/articles/pharmacogenomics
-                </a>
-              </Link>
-              , accessed 01 April 2025
-            </p>
+                  Pharmacogenomics, Cleveland Clinic, accessed 01 April 2025
+                </Link>
+              </li>
 
-            <p className="section-p">
-              [2] Center for Disease Control, Genomics and Your Health,
-              Pharmacogenomics,
-              <Link
-                href="https://www.cdc.gov/genomics-and-health/pharmacogenomics/index.html"
-                passHref
-                legacyBehavior
-              >
-                <a
+              <li className="section-p">
+                <Link
+                  href="https://www.cdc.gov/genomics-and-health/pharmacogenomics/index.html"
                   target="_blank"
                   className="text-sky-600 hover:underline"
                   rel="noopener noreferrer"
                 >
-                  {" "}
-                  https://www.cdc.gov/genomics-and-health/pharmacogenomics/index.html
-                </a>
-              </Link>
-              , accessed 01 April 2025
-            </p>
+                  Center for Disease Control, Genomics and Your Health,
+                  Pharmacogenomics, accessed 01 April 2025
+                </Link>
+              </li>
 
-            <p className="section-p">
-              [3] Multi-stakeholder workshop on Pharmacogenomics 24 September
-              2024 Hybrid meeting / EMA, Amsterdam, available at{" "}
-              <Link
-                href="https://www.ema.europa.eu/en/documents/report/report-joint-ec-hma-ema-multi-stakeholder-workshop-pharmacogenomics-24-september-2024_en.pdf"
-                passHref
-                legacyBehavior
-              >
-                <a
+              <li className="section-p">
+                <Link
+                  href="https://www.ema.europa.eu/en/documents/report/report-joint-ec-hma-ema-multi-stakeholder-workshop-pharmacogenomics-24-september-2024_en.pdf"
                   target="_blank"
                   className="text-sky-600 hover:underline"
                   rel="noopener noreferrer"
                 >
-                  {" "}
-                  https://www.ema.europa.eu/en/documents/report/report-joint-ec-hma-ema-multi-stakeholder-workshop-pharmacogenomics-24-september-2024_en.pdf
-                </a>
-              </Link>
-            </p>
+                  Multi-stakeholder workshop on Pharmacogenomics 24 September
+                  2024 Hybrid meeting / EMA, Amsterdam
+                </Link>
+              </li>
 
-            <p className="section-p">
-              [4] Swen et al, A 12-gene pharmacogenetic panel to prevent adverse
-              drug reactions: an open-label, multicentre, controlled,
-              cluster-randomised crossover implementation study, The Lancet,
-              Volume 401, Issue 10374, 2023,{" "}
-              <Link
-                href="https://www.sciencedirect.com/science/article/pii/S0140673622018414?via%3Dihub"
-                passHref
-                legacyBehavior
-              >
-                <a
+              <li className="section-p">
+                <Link
+                  href="https://www.sciencedirect.com/science/article/pii/S0140673622018414?via%3Dihub"
                   target="_blank"
                   className="text-sky-600 hover:underline"
                   rel="noopener noreferrer"
                 >
-                  {" "}
-                  https://www.sciencedirect.com/science/article/pii/S0140673622018414?via%3Dihub
-                </a>
-              </Link>
-            </p>
+                  Swen et al, A 12-gene pharmacogenetic panel to prevent adverse
+                  drug reactions: an open-label, multicentre, controlled,
+                  cluster-randomised crossover implementation study, The Lancet,
+                  Volume 401, Issue 10374, 2023
+                </Link>
+              </li>
+            </ol>
           </div>
         </div>
       </div>
