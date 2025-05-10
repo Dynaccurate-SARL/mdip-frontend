@@ -127,6 +127,26 @@ body {
   }
 }
 
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-20px) rotate(10deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.5;
+  }
+}
+
+.absolute {
+  animation: float infinite linear;
+}
+
+
 .section-p {
   @apply text-sm md:text-base text-justify text-gray-700 leading-relaxed;
 }

@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { TreeView } from "./tree-view";
 import {
   Card,
@@ -11,6 +10,8 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { cn } from "@/lib/utils";
 
 interface TreeItem {
   id: string;
@@ -40,12 +41,13 @@ export function DataTreeView({
   headerClassName,
   contentClassName,
 }: DataTreeViewProps) {
-  const [searchTerm, setSearchTerm] = React.useState("");
-  const [treeItems, setTreeItems] = React.useState<TreeItem[]>([]);
-  const [expandedIds] = React.useState<string[]>([]);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [expandAll] = useState(false);
+  const [treeItems, setTreeItems] = useState<TreeItem[]>([]);
+  const [expandedIds, setExpandedIds] = useState<string[]>([]);
 
   // Convert data object to tree items format
-  React.useEffect(() => {
+  useEffect(() => {
     const convertToTreeItems = (
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       obj: any,
@@ -130,7 +132,26 @@ export function DataTreeView({
 
     const rootItems = convertToTreeItems(data, "", true);
     setTreeItems(rootItems);
-  }, [data]);
+
+    // Generate expanded IDs for expand all functionality
+    if (expandAll) {
+      const getAllIds = (items: TreeItem[]): string[] => {
+        let ids: string[] = [];
+        items.forEach((item) => {
+          ids.push(item.id);
+          if (item.children) {
+            ids = [...ids, ...getAllIds(item.children)];
+          }
+        });
+        return ids;
+      };
+
+      setExpandedIds(getAllIds(rootItems));
+    } else {
+      // Only expand top-level items by default
+      setExpandedIds(rootItems.map((item) => item.id));
+    }
+  }, [data, expandAll]);
 
   // Filter tree items based on search term
   const filterTreeItems = (items: TreeItem[], term: string): TreeItem[] => {
@@ -172,7 +193,7 @@ export function DataTreeView({
       .filter((item): item is TreeItem => item !== null);
   };
 
-  const filteredItems = React.useMemo(() => {
+  const filteredItems = useMemo(() => {
     return filterTreeItems(treeItems, searchTerm);
   }, [treeItems, searchTerm]);
 
@@ -186,26 +207,24 @@ export function DataTreeView({
           </div>
         </div>
         <div className="relative mt-2">
-          <Search className="absolute left-2 top-2.5 h-5 w-5 text-muted-foreground" />
+          <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
           <Input
-            id="object-properties"
-            name="object-properties"
             placeholder="Search..."
-            className="pl-9"
+            className="pl-8"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
       </CardHeader>
-      <CardContent className={contentClassName}>
+      <CardContent className={cn(contentClassName, "overflow-x-auto")}>
         {filteredItems.length > 0 ? (
           <TreeView
             items={filteredItems}
             defaultExpandedIds={expandedIds}
-            className="max-h-[500px] overflow-auto pr-2"
+            className="max-h-[500px] overflow-y-auto pr-2 min-w-fit"
           />
         ) : (
-          <div className="text-center py-4 text-muted-foreground">
+          <div className="text-center py-8 text-muted-foreground">
             No results found
           </div>
         )}

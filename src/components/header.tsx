@@ -24,35 +24,36 @@ function NavLinks({
         className
       )}
     >
-      {children}
+      <span className="transition-transform duration-200 hover:scale-105">
+        {children}
+      </span>
     </Link>
   );
 }
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-white/85 backdrop-blur shadow-lg">
-      <div className="container flex h-24 items-center justify-between">
+    <header className="sticky top-0 z-50 w-full  bg-white/85 backdrop-blur shadow-lg">
+      <div className="container flex h-16 md:h-24 items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
           <Image
             src="/assets/logo.png"
             alt="Logo"
             width={40}
             height={40}
-            className="object-contain -rotate-15 mr-2"
+            className="hidden md:block object-contain -rotate-15 mr-2"
           />
-          <div>
-            <h1 className="text-lg font-bold text-sky-500">Medications Data</h1>
-            <h1 className="text-lg font-bold text-sky-500">
-              Interoperability Project
-            </h1>
-          </div>
+
+          <h1 className="w-full md:w-56 text-lg font-bold text-sky-500 break-words">
+            Medications Data Interoperability Project
+          </h1>
         </Link>
 
         <nav className="hidden lg:flex items-center h-full">
-          <NavLinks href="/about">About Us</NavLinks>
+          <NavLinks href="/">Home</NavLinks>
           <NavLinks href="/pharmacogenomics">Pharmacogenomics</NavLinks>
           <NavLinks href="/technologies">Technologies</NavLinks>
+          <NavLinks href="/about">About Us</NavLinks>
           <NavLinks href="/blog">Blog</NavLinks>
           <NavLinks href="/medication-search">Medication Search</NavLinks>
           <NavLinks

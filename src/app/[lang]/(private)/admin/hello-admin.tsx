@@ -11,10 +11,10 @@ export function HelloAdmin() {
   return (
     <div className="flex items-center justify-between">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-gray-900">
+        <h1 className="text-3xl font-bold tracking-tight text-indigo-800">
           Admin Dashboard
         </h1>
-        <p className="mt-1 text-lg text-gray-500">
+        <p className="mt-1 text-lg text-indigo-800">
           Hello, {name}! Welcome back.
         </p>
       </div>

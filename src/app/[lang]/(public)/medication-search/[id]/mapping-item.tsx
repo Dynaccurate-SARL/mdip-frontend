@@ -1,5 +1,4 @@
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
-import { DrugMapping } from "./page";
 import { Badge } from "@/components/ui/badge";
 import {
   AccordionContent,
@@ -7,6 +6,8 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { DataTreeView } from "@/components/tree-view/data-tree-view";
+import { DrugMapping } from "@/services/mapping";
+import { textNormalize } from "@/lib/utils";
 
 export function MappingItem({ mapping }: { mapping: DrugMapping }) {
   return (
@@ -15,7 +16,7 @@ export function MappingItem({ mapping }: { mapping: DrugMapping }) {
         <AccordionTrigger>
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle>{mapping.drug_name}</CardTitle>
+              <CardTitle className="break-words">{textNormalize(mapping.drug_name)}</CardTitle>
               <CardDescription>
                 <Badge variant="outline" className="text-sm mt-2">
                   {mapping.drug_code}

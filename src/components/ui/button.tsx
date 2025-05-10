@@ -9,7 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         defaultIndigo:
-          "bg-indigo-800 text-primary-foreground shadow-xs hover:bg-indigo-800/80",
+          "bg-indigo-800 text-primary-foreground shadow-xs hover:bg-indigo-800/80 transition-transform duration-200 hover:scale-105",
         default:
           "bg-sky-500 hover:bg-sky-600/90 text-white ",
         destructive:

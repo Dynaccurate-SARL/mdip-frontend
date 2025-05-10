@@ -28,9 +28,9 @@ import { toast } from "sonner";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import DropFileInput from "@/components/ui/drop-file-input";
-import { createCatalog } from "@/services/catalogs";
-import { authApi } from "@/services/api";
 import { useQuery } from "@tanstack/react-query";
+import { CentralCatalogStats, DashboardService } from "@/services/dashboard";
+import { CatalogService } from "@/services/catalogs";
 
 const formSchema = z.object({
   catalogName: z.string().trim().min(1, "Name is required"),
@@ -61,20 +61,6 @@ const countryOptions = [
 
 const acceptFiles = ".json,.csv,.xlsx,.txt,.xml";
 
-interface CentralCatalogStats {
-  central_catalog: {
-    status: "created" | "processing" | "completed" | null;
-  };
-}
-
-async function getAdminCentralCatalogStats(): Promise<CentralCatalogStats> {
-  const response = await authApi<CentralCatalogStats>("/admin/stats?kind=central");
-  if (!response.ok)
-    return { central_catalog: { status: null } } as CentralCatalogStats;
-  const data = await response.json();
-  return data
-}
-
 export default function UploadMappingsForm() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -93,13 +79,13 @@ export default function UploadMappingsForm() {
 
   const { data: statsData, isLoading } = useQuery({
     queryKey: ["/admin/stats?kind=central"],
-    queryFn: getAdminCentralCatalogStats,
+    queryFn: DashboardService.centralCatalogStats,
     staleTime: 0,
     initialData: { central_catalog: { status: null } } as CentralCatalogStats,
   });
 
   async function onSubmit(data: FormValues) {
-    const result = await createCatalog(data);
+    const result = await CatalogService.create(data);
     if (result.ok) {
       toast.success("Catalog has been created");
       router.push("/admin");
@@ -109,7 +95,7 @@ export default function UploadMappingsForm() {
     toast.error(json.detail);
   }
 
-  if (isLoading) return <></>
+  if (isLoading) return <></>;
 
   return (
     <main className="w-full max-w-4xl mx-auto">
@@ -236,7 +222,10 @@ export default function UploadMappingsForm() {
                   <Checkbox
                     checked={field.value}
                     onCheckedChange={field.onChange}
-                    disabled={!!searchParams.get("isCentral") || !!statsData.central_catalog.status}
+                    disabled={
+                      !!searchParams.get("isCentral") ||
+                      !!statsData.central_catalog.status
+                    }
                   />
                 </FormControl>
                 <div className="space-y-1 leading-none">

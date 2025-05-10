@@ -6,39 +6,17 @@ import {
 } from "@/components/ui/auto-suggest-input";
 import { Button } from "@/components/ui/button";
 import { clog } from "@/lib/utils";
-import { api } from "@/services/api";
 import { Search } from "lucide-react";
 import React, { useState } from "react";
 import SearchItem from "./search-item";
 import { useRouter } from "next/navigation";
-
-interface DrugsSuggestions {
-  drug_id: string;
-  drug_name: string;
-  drug_code: string;
-}
-
-async function fetchSuggestions(query: string): Promise<Suggestion[]> {
-  const response = await api<DrugsSuggestions[]>(
-    `/drugs?drugnc=${query}&limit=10`
-  );
-  if (!response.ok) {
-    return [];
-  }
-  const data = await response.json();
-  return data.map((item) => {
-    return {
-      id: item.drug_id,
-      text: item.drug_name,
-    };
-  });
-}
+import { DrugsApiResponse, DrugService } from "@/services/drugs";
 
 export default function MedicationSearchPage() {
-  const [searchResults, setSearchResults] = useState<DrugsSuggestions[]>([]);
+  const [searchResults, setSearchResults] = useState<DrugsApiResponse[]>([]);
   const [hasSuggestions, setHasSuggestions] = useState(false);
   const [value, setValue] = useState("");
-  const router = useRouter()
+  const router = useRouter();
 
   function handleSuggestionChosen(suggestion: Suggestion) {
     clog("Selected suggestion:", suggestion);
@@ -53,9 +31,8 @@ export default function MedicationSearchPage() {
   async function handleOnSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     clog("Form submitted with value:", value);
-    const response = await api<DrugsSuggestions[]>(`/drugs?drugnc=${value}`);
-    if (!response.ok) setSearchResults([]);
-    setSearchResults(await response.json());
+    const results = await DrugService.search(value);
+    setSearchResults(results);
   }
 
   return (
@@ -78,7 +55,7 @@ export default function MedicationSearchPage() {
             <div className="flex-1 relative">
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
               <AutoSuggestInput
-                loadSuggestions={fetchSuggestions}
+                loadSuggestions={DrugService.searchSuggestions}
                 onChosen={handleSuggestionChosen}
                 onChange={handleOnChange}
                 hasSuggestions={setHasSuggestions}

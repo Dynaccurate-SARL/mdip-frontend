@@ -5,6 +5,13 @@ export interface TypedResponse<T> extends Response {
   json<J = T>(): Promise<J>;
 }
 
+export interface PaginationResponse<TData> {
+  data: TData[];
+  page: number;
+  limit: number;
+  total: number;
+}
+
 function buildOptions(accessToken?: string, init?: RequestInit) {
   if (init?.body && init.body instanceof FormData) {
     const headers = {

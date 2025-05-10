@@ -1,50 +1,7 @@
-import { authApi } from "./api";
-import { UUID } from "crypto";
+import { authApi, PaginationResponse } from "./api";
 
-interface PageResponse {
-  data: CatalogData[];
-}
-
-export interface CatalogData {
-  id: string;
-  name: string;
-  country: string;
-  version: string;
-  notes: string;
-  is_central: boolean;
-  status: string;
-}
-
-export interface Catalogs {
-  central: CatalogData;
-  catalogs: CatalogData[];
-}
-
-export async function getCatalogs() {
-  const response = await authApi<PageResponse>(
-    "/p/catalogs?page=1&psize=10000"
-  );
-  if (!response.ok) return null;
-
-  const data = await response.json();
-
-  return {
-    central: data.data.find((c) => c.is_central),
-    catalogs: data.data.filter((c) => !c.is_central),
-  } as Catalogs;
-}
-
-interface CatalogCreate {
-  catalogName: string;
-  catalogVersion: string;
-  country: string;
-  file: File;
-  notes?: string;
-  isCentral?: boolean;
-}
-
-type CountryType =
-  | "ATC"
+export type CatalogStatus = "created" | "processing" | "completed" | "failed";
+export type CountryType =
   | "CA"
   | "EU"
   | "FR"
@@ -57,18 +14,52 @@ type CountryType =
   | "IE"
   | "ES"
   | "BE";
-export interface CatalogCreated {
+
+export interface CatalogData {
   id: string;
   name: string;
   country: CountryType;
   version: string;
   notes: string;
-  is_central: true;
-  status: "created" | "processing" | "completed";
-  transaction_id: UUID;
+  is_central: boolean;
+  status: CatalogStatus;
 }
 
-export async function createCatalog(payload: CatalogCreate) {
+async function paged(page: number, itemsPerPage: number, name: string = "") {
+  const response = await authApi<PaginationResponse<CatalogData>>(
+    `/p/catalogs?page=${page}&psize=${itemsPerPage}&name=${name}`
+  );
+  if (!response.ok) return null;
+  const jsonData = await response.json();
+  return jsonData;
+}
+
+interface CatalogOptions {
+  central: CatalogData;
+  catalogs: CatalogData[];
+}
+
+async function selectOptions() {
+  const result = await paged(1, 10000);
+  console.log(result);
+  if (!result) return null;
+
+  return {
+    central: result.data.find((c) => c.is_central),
+    catalogs: result.data.filter((c) => !c.is_central),
+  } as CatalogOptions;
+}
+
+interface CatalogCreate {
+  catalogName: string;
+  catalogVersion: string;
+  country: string;
+  file: File;
+  notes?: string;
+  isCentral?: boolean;
+}
+
+async function create(payload: CatalogCreate) {
   const formData = new FormData();
 
   formData.append("name", payload.catalogName);
@@ -80,8 +71,14 @@ export async function createCatalog(payload: CatalogCreate) {
     formData.append("notes", payload.notes);
   }
 
-  return await authApi<CatalogCreated>("/catalogs", {
+  return await authApi<CatalogData>("/catalogs", {
     method: "POST",
     body: formData,
   });
 }
+
+export const CatalogService = {
+  create,
+  paged,
+  selectOptions,
+};

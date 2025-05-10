@@ -5,15 +5,16 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Card } from "@/components/ui/card";
-import { Countries, DrugMapping } from "./page";
 import { MappingItem } from "./mapping-item";
 import Flag from "react-world-flags";
+import { CountryType } from "@/services/catalogs";
+import { DrugMapping } from "@/services/mapping";
 
 export function CategoryItem({
   country,
   mappings,
 }: {
-  country: Countries;
+  country: CountryType;
   mappings: DrugMapping[];
 }) {
   return (

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Book, Check, GitBranch, Info } from "lucide-react";
+import { Book, BookOpenText, Check, GitBranch, Info } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -9,41 +9,16 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { authApi } from "@/services/api";
 import { cookies } from "next/headers";
 import { HelloAdmin } from "./hello-admin";
-
-interface AdminStats {
-  central_catalog: {
-    status: "created" | "processing" | "completed" | null;
-  };
-  total_catalogs: {
-    total: number | null;
-  };
-  total_mappins: {
-    total: number | null;
-  };
-}
-
-async function getAdminStats(): Promise<AdminStats> {
-  const serverCookies = await cookies();
-  const response = await authApi<AdminStats>(
-    "/admin/stats?kind=all",
-    undefined,
-    serverCookies
-  );
-  if (!response.ok) {
-    return {
-      central_catalog: { status: null },
-      total_catalogs: { total: null },
-      total_mappins: { total: null },
-    } as AdminStats;
-  }
-  return await response.json();
-}
+import { DashboardService } from "@/services/dashboard";
 
 export default async function AdminPage() {
-  const stats = await getAdminStats();
+  const serverCookies = await cookies();
+  const stats = await DashboardService.stats(serverCookies);
+
+  const hasCatalog =
+    stats.total_catalogs.total && stats.total_catalogs.total > 0 ? true : false;
 
   return (
     <>
@@ -110,7 +85,7 @@ export default async function AdminPage() {
 
       {/* Main Actions */}
       <section>
-        <h2 className="text-xl font-semibold text-gray-800 mt-8 mb-4">
+        <h2 className="text-xl font-semibold text-indigo-800 mt-8 mb-4">
           Main Actions
         </h2>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -128,12 +103,44 @@ export default async function AdminPage() {
                 <CardDescription>Add a new drug catalog.</CardDescription>
               </CardContent>
               <CardFooter>
-                <Button variant="outline" className="w-full">
+                <Button
+                  variant="outline"
+                  className="w-full transition-transform duration-200 hover:scale-105 hover:bg-sky-300/30 hover:border-sky-300"
+                >
                   Access
                 </Button>
               </CardFooter>
             </Card>
           </Link>
+
+          {hasCatalog && (
+            <Link href="/admin/catalogs">
+              <Card className="bg-white shadow-sm hover:shadow-md transition-all hover:translate-y-[-2px] cursor-pointer border-l-4 border-l-purple-600 min-h-60 justify-between">
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="rounded-full bg-purple-100 p-3">
+                      <BookOpenText className="h-6 w-6 text-purple-600" />
+                    </div>
+                    <CardTitle>Inspect Catalogs</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <CardDescription>
+                    View the imported catalogs and the drugs contained within
+                    them.
+                  </CardDescription>
+                </CardContent>
+                <CardFooter>
+                  <Button
+                    variant="outline"
+                    className="w-full transition-transform duration-200 hover:scale-105 hover:bg-purple-300/30 hover:border-purple-300"
+                  >
+                    Access
+                  </Button>
+                </CardFooter>
+              </Card>
+            </Link>
+          )}
 
           <Link href="/admin/upload-mappings">
             <Card className="bg-white shadow-sm hover:shadow-md transition-all hover:translate-y-[-2px] cursor-pointer border-l-4 border-l-emerald-600 min-h-60 justify-between">
@@ -152,7 +159,10 @@ export default async function AdminPage() {
                 </CardDescription>
               </CardContent>
               <CardFooter>
-                <Button variant="outline" className="w-full">
+                <Button
+                  variant="outline"
+                  className="w-full transition-transform duration-200 hover:scale-105 hover:bg-emerald-300/30 hover:border-emerald-300"
+                >
                   Access
                 </Button>
               </CardFooter>

@@ -1,11 +1,12 @@
-import { authApi } from "./api";
+import { api, authApi } from "./api";
+import { CountryType } from "./catalogs";
 
 interface createMappingType {
   file: File;
   catalogTo: string;
 }
 
-export async function createMapping(payload: createMappingType) {
+async function create(payload: createMappingType) {
   const formData = new FormData();
   formData.append("file", payload.file);
 
@@ -19,3 +20,49 @@ export async function createMapping(payload: createMappingType) {
   if (response.ok) return true;
   return false;
 }
+
+export interface DrugMapping {
+  id: string;
+  drug_name: string;
+  drug_code: string;
+  properties?: Record<CountryType, string | number | boolean | null>;
+  country: CountryType;
+}
+
+interface CentralDrugMappingDto {
+  drug: {
+    id: string;
+    drug_name: string;
+    drug_code: string;
+    properties?: Record<CountryType, string | number | boolean | null>;
+  };
+  mappings: DrugMapping[];
+}
+
+function categorizeByCountry(
+  items: DrugMapping[]
+): Record<CountryType, DrugMapping[]> {
+  return items.reduce(
+    (acc: Record<string, DrugMapping[]>, item: DrugMapping) => {
+      if (!acc[item.country]) {
+        acc[item.country] = [];
+      }
+      acc[item.country].push(item);
+      return acc;
+    },
+    {}
+  );
+}
+
+async function getById(id: string) {
+  const response = await api<CentralDrugMappingDto>(`/mappings/${id}`);
+  if (!response.ok) return;
+  const { drug, mappings: uncategorizedMappings } = await response.json();
+  const mappings = categorizeByCountry(uncategorizedMappings);
+  return { drug, mappings };
+}
+
+export const MappingService = {
+  create,
+  getById,
+};

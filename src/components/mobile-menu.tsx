@@ -11,9 +11,9 @@ export default function MobileMenu() {
 
   const navs = [
     { title: "Home", href: "/" },
-    { title: "About", href: "/about" },
     { title: "Pharmacogenomics", href: "/pharmacogenomics" },
     { title: "Technologies", href: "/technologies" },
+    { title: "About Us", href: "/about" },
     { title: "Blog", href: "/blog" },
     { title: "Medication Search", href: "/medication-search" },
   ];

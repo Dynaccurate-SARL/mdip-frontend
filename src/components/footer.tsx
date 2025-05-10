@@ -39,7 +39,7 @@ export default function Footer() {
           </>
         )}
 
-        <div className="flex flex-col md:flex-row items-center justify-between">
+        <div className="flex flex-col md:flex-row gap-3 items-center justify-between">
           <div className="flex items-center justify-center gap-2 w-full md:w-2/6">
             <Flag
               code="EU"
@@ -52,7 +52,7 @@ export default function Footer() {
               Funded by the European Union
             </p>
           </div>
-          <div className="w-4/6 grid gap-2 text-justify">
+          <div className="w-full md:w-4/6 grid gap-2 text-justify">
             <p className="text-xs text-muted-foreground mt-4 md:mt-0">
               Horizon Europe - Grant Agreement number 101092887
             </p>

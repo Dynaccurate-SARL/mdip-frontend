@@ -22,14 +22,14 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { useQuery } from "@tanstack/react-query";
-import { CatalogData, getCatalogs } from "@/services/catalogs";
 import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
-import { createMapping } from "@/services/mapping";
+import { MappingService } from "@/services/mapping";
 import { CatalogToAlert, CentralCatalogAlert } from "./catalog-alert";
 import { toast } from "sonner";
 import DropFileInput from "@/components/ui/drop-file-input";
 import { cn } from "@/lib/utils";
+import { CatalogService } from "@/services/catalogs";
 
 const formSchema = z.object({
   catalogTo: z.string().min(1, { message: "You must select a catalog" }),
@@ -38,7 +38,11 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-function catalogLabel(catalog: CatalogData) {
+function catalogLabel(catalog: {
+  name: string;
+  version: string;
+  country: string;
+}) {
   return `${catalog.name} - ${catalog.version} (${catalog.country})`;
 }
 
@@ -46,7 +50,7 @@ export default function UploadMappingsForm() {
   const router = useRouter();
   const { data, isLoading } = useQuery({
     queryKey: ["/p/catalogs"],
-    queryFn: getCatalogs,
+    queryFn: CatalogService.selectOptions,
   });
 
   const form = useForm<FormValues>({
@@ -58,13 +62,15 @@ export default function UploadMappingsForm() {
 
   async function onSubmit(data: FormValues) {
     toast.success("Catalog mapping has been created");
-    const result = await createMapping(data);
+    const result = await MappingService.create(data);
     if (result) {
       router.push("/admin");
     }
   }
 
   if (isLoading) return <></>;
+
+  const hasCatalogs = data?.catalogs && data?.catalogs.length > 0;
 
   return (
     <main className="w-full max-w-4xl mx-auto">
@@ -75,7 +81,7 @@ export default function UploadMappingsForm() {
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
           {!data?.central && <CentralCatalogAlert />}
-          {!data?.catalogs && <CatalogToAlert />}
+          {!hasCatalogs && <CatalogToAlert />}
 
           <FormItem className="space-y-1">
             <FormLabel>Central catalog</FormLabel>

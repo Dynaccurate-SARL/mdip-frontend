@@ -20,12 +20,11 @@ export default function Home() {
           }}
         >
           <div className="w-full bg-[url('/assets/banner.png')] bg-cover">
-            <div className="container py-12 md:py-24 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div className="container py-12 md:py-24 flex flex-col md:flex-row items-center justify-between gap-8 ">
               <div className="w-full md:w-1/2 text-white space-y-4">
                 <h2 className="text-2xl md:text-3xl font-bold">
-                  Welcome to the Medications Data Interoperability Project! Here
-                  you can look up your existing medications and check to see if
-                  it is associated with any pharmacogenomic flags.
+                  Welcome to the MDIP! Here you can search for medications and
+                  check pharmacogenetic associations.
                 </h2>
                 <p className="text-sky-100">
                   We also have lots of educational resources and information.
@@ -35,7 +34,7 @@ export default function Home() {
               <LinkButton
                 href="/medication-search"
                 variant="secondary"
-                className="rounded-full h-12 px-4 shadow-2xl shadow-indigo-800 bg-indigo-700 text-white hover:bg-indigo-900"
+                className="rounded-full h-12 px-4 md:mr-11 shadow-2xl shadow-indigo-800 bg-indigo-700 text-white hover:bg-indigo-900 transition-transform duration-200 hover:scale-120"
               >
                 <Search />
                 Search for medications

@@ -78,7 +78,7 @@ export function AutoSuggestInput<TSuggestion extends Suggestion>({
 
   // Debounce function to avoid too many API calls
   useEffect(() => {
-    const fetchSuggestionss = async (searchQuery: string) => {
+    const fetcher = async (searchQuery: string) => {
       setLoading(true);
       try {
         const results = await loadSuggestions(searchQuery);
@@ -96,7 +96,7 @@ export function AutoSuggestInput<TSuggestion extends Suggestion>({
 
     const timer = setTimeout(() => {
       if (query.length >= minChars) {
-        fetchSuggestionss(query);
+        fetcher(query);
       } else {
         setSuggestions([]);
         setShowSuggestions(false);
