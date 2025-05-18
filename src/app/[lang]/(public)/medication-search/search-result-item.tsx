@@ -2,7 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { clog, textNormalize } from "@/lib/utils";
 import Link from "next/link";
 
-export default function SearchItem(props: {
+export default function SearchResultItem(props: {
   id: string;
   drug_name: string;
   drug_code: string;

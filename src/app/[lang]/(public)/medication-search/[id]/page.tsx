@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { NoResultsFound } from "@/components/no-results-found";
 import { DataTreeView } from "@/components/tree-view/data-tree-view";
 import { Accordion } from "@/components/ui/accordion";
@@ -6,6 +7,28 @@ import { CategoryItem } from "./category-item";
 import { MappingService } from "@/services/mapping";
 import { CountryType } from "@/services/catalogs";
 import { textNormalize } from "@/lib/utils";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const data = await MappingService.getById(id);
+
+  if (!data) {
+    return {
+      title: "Medication not Found | MDID",
+    };
+  }
+
+  const formattedName = data.drug.drug_name.split(" ")[0];
+
+  return {
+    title: `${formattedName} | MDID`,
+    description: `${data.drug.drug_code} - ${data.drug.drug_name}`,
+  };
+}
 
 export default async function MedicationMappingDetails({
   params,
@@ -39,7 +62,7 @@ export default async function MedicationMappingDetails({
       />
 
       {/* Mappings */}
-      <p className="text-gray-500 mt-6 mb-2">Mappings are listed below:</p>
+      <p className="text-gray-500 mt-6 mb-2">International equivalents are listed below:</p>
 
       <Accordion type="single" className="w-full">
         {Object.entries(data.mappings).map(([countryCode, items]) => {

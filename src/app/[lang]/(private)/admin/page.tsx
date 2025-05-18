@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { Book, BookOpenText, Check, GitBranch, Info } from "lucide-react";
+import { Book, BookOpenText, BrushCleaning, Check, GitBranch, Info } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -8,10 +7,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { cookies } from "next/headers";
 import { HelloAdmin } from "./hello-admin";
 import { DashboardService } from "@/services/dashboard";
+import { LinkButton } from "@/components/ui/link-button";
+import { MedicationSearchResetButton } from "./reset-action";
 
 export default async function AdminPage() {
   const serverCookies = await cookies();
@@ -19,6 +19,8 @@ export default async function AdminPage() {
 
   const hasCatalog =
     stats.total_catalogs.total && stats.total_catalogs.total > 0 ? true : false;
+  const hasMappings =
+    stats.total_mappins.total && stats.total_mappins.total > 0 ? true : false;
 
   return (
     <>
@@ -89,85 +91,104 @@ export default async function AdminPage() {
           Main Actions
         </h2>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <Link href="/admin/create-drug-catalog">
-            <Card className="bg-white shadow-sm hover:shadow-md transition-all hover:translate-y-[-2px] cursor-pointer border-l-4 border-l-sky-600 min-h-60 justify-between">
-              <CardHeader>
-                <div className="flex items-center gap-3">
-                  <div className="rounded-full bg-sky-100 p-3">
-                    <Book className="h-6 w-6 text-sky-600" />
-                  </div>
-                  <CardTitle>Create Drug Catalog</CardTitle>
+          <Card className="bg-white shadow-sm hover:shadow-md transition-all hover:translate-y-[-2px] cursor-pointer border-l-4 border-l-sky-600 min-h-60 justify-between">
+            <CardHeader>
+              <div className="flex items-center gap-3">
+                <div className="rounded-full bg-sky-100 p-3">
+                  <Book className="h-6 w-6 text-sky-600" />
                 </div>
-              </CardHeader>
-              <CardContent>
-                <CardDescription>Add a new drug catalog.</CardDescription>
-              </CardContent>
-              <CardFooter>
-                <Button
-                  variant="outline"
-                  className="w-full transition-transform duration-200 hover:scale-105 hover:bg-sky-300/30 hover:border-sky-300"
-                >
-                  Access
-                </Button>
-              </CardFooter>
-            </Card>
-          </Link>
+                <CardTitle>Create Drug Catalog</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <CardDescription>Add a new drug catalog.</CardDescription>
+            </CardContent>
+            <CardFooter>
+              <LinkButton
+                href="/admin/create-drug-catalog"
+                variant="outline"
+                className="w-full transition-transform duration-200 hover:scale-105 hover:bg-sky-300/30 hover:border-sky-300"
+              >
+                Access
+              </LinkButton>
+            </CardFooter>
+          </Card>
 
           {hasCatalog && (
-            <Link href="/admin/catalogs">
-              <Card className="bg-white shadow-sm hover:shadow-md transition-all hover:translate-y-[-2px] cursor-pointer border-l-4 border-l-purple-600 min-h-60 justify-between">
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="rounded-full bg-purple-100 p-3">
-                      <BookOpenText className="h-6 w-6 text-purple-600" />
-                    </div>
-                    <CardTitle>Inspect Catalogs</CardTitle>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <CardDescription>
-                    View the imported catalogs and the drugs contained within
-                    them.
-                  </CardDescription>
-                </CardContent>
-                <CardFooter>
-                  <Button
-                    variant="outline"
-                    className="w-full transition-transform duration-200 hover:scale-105 hover:bg-purple-300/30 hover:border-purple-300"
-                  >
-                    Access
-                  </Button>
-                </CardFooter>
-              </Card>
-            </Link>
-          )}
-
-          <Link href="/admin/upload-mappings">
-            <Card className="bg-white shadow-sm hover:shadow-md transition-all hover:translate-y-[-2px] cursor-pointer border-l-4 border-l-emerald-600 min-h-60 justify-between">
+            <Card className="bg-white shadow-sm hover:shadow-md transition-all hover:translate-y-[-2px] cursor-pointer border-l-4 border-l-purple-600 min-h-60 justify-between">
               <CardHeader>
                 <div className="flex items-center gap-3">
-                  <div className="rounded-full bg-emerald-100 p-3">
-                    <GitBranch className="h-6 w-6 text-emerald-600" />
+                  <div className="rounded-full bg-purple-100 p-3">
+                    <BookOpenText className="h-6 w-6 text-purple-600" />
                   </div>
-                  <CardTitle>Upload Mappings</CardTitle>
+                  <CardTitle>Inspect Catalogs</CardTitle>
                 </div>
               </CardHeader>
               <CardContent>
                 <CardDescription>
-                  Create relationships between a catalog and the central
-                  catalog.
+                  View the imported catalogs and the drugs contained within
+                  them.
                 </CardDescription>
               </CardContent>
               <CardFooter>
-                <Button
+                <LinkButton
+                  href="/admin/catalogs"
                   variant="outline"
-                  className="w-full transition-transform duration-200 hover:scale-105 hover:bg-emerald-300/30 hover:border-emerald-300"
+                  className="w-full transition-transform duration-200 hover:scale-105 hover:bg-purple-300/30 hover:border-purple-300"
                 >
                   Access
-                </Button>
+                </LinkButton>
               </CardFooter>
             </Card>
-          </Link>
+          )}
+
+          <Card className="bg-white shadow-sm hover:shadow-md transition-all hover:translate-y-[-2px] cursor-pointer border-l-4 border-l-emerald-600 min-h-60 justify-between">
+            <CardHeader>
+              <div className="flex items-center gap-3">
+                <div className="rounded-full bg-emerald-100 p-3">
+                  <GitBranch className="h-6 w-6 text-emerald-600" />
+                </div>
+                <CardTitle>Upload Mappings</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <CardDescription>
+                Create relationships between a catalog and the central catalog.
+              </CardDescription>
+            </CardContent>
+            <CardFooter>
+              <LinkButton
+                href="/admin/upload-mappings"
+                variant="outline"
+                className="w-full transition-transform duration-200 hover:scale-105 hover:bg-emerald-300/30 hover:border-emerald-300"
+              >
+                Access
+              </LinkButton>
+            </CardFooter>
+          </Card>
+
+          {hasMappings && (
+            <Card className="bg-white shadow-sm hover:shadow-md transition-all hover:translate-y-[-2px] cursor-pointer border-l-4 border-l-red-600 min-h-60 justify-between">
+              <CardHeader>
+                <div className="flex items-center gap-3">
+                  <div className="rounded-full bg-red-100 p-3">
+                    <BrushCleaning className="h-6 w-6 text-red-600" />
+                  </div>
+                  <CardTitle>Reset Cache</CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <CardDescription>
+                  This action will reset the cache of the medication search.
+                </CardDescription>
+              </CardContent>
+              <CardFooter>
+                <MedicationSearchResetButton className="w-full transition-transform duration-200 hover:scale-105 hover:bg-red-300/30 hover:border-red-300">
+                  Reset
+                </MedicationSearchResetButton>
+              </CardFooter>
+            </Card>
+          )}
 
           {/* <Card className="bg-white shadow-sm hover:shadow-md transition-all hover:translate-y-[-2px] cursor-pointer border-l-4 border-l-purple-600">
             <CardHeader>

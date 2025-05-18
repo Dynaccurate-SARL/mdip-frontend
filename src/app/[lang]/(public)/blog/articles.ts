@@ -5,7 +5,7 @@ export const mdipBlogArticles = [
     href: "/blog/semantic-interoperability-in-health-ai",
     title: "Semantic Interoperability in Health AI",
     description: "So this article will be a very high level tutorial to...",
-    date: "Apr 17",
+    date: "Apr 17, 2025",
     readTime: "4 min read",
     imageSrc: "/assets/blog/semantic1a.jpg",
   },
@@ -14,7 +14,7 @@ export const mdipBlogArticles = [
     title: "And the winner is...",
     description:
       "The Czech State Institute for Drug Control ( STÁTNÍ ÚSTAV PRO KONTROLU LÉČIV ) for being the ...",
-    date: "Apr 16",
+    date: "Apr 16, 2025",
     readTime: "1 min read",
     imageSrc: "/assets/blog/pills.jpg",
   },
@@ -23,7 +23,7 @@ export const mdipBlogArticles = [
     title: "New Video!: Semantic Interoperability",
     description:
       "Another video in our series. This week, we look at Semantic Interoperability. In order to find medications which may have ...",
-    date: "Apr 10",
+    date: "Apr 10, 2025",
     readTime: "1 min read",
     imageSrc: "/assets/blog/inter.png",
   },
@@ -32,7 +32,7 @@ export const mdipBlogArticles = [
     title: "A little bit more on what we are doing...",
     description:
       "If you want to know a little bit more about what we are doing, specifically the technologies in...",
-    date: "Apr 9",
+    date: "Apr 9, 2025",
     readTime: "1 min read",
     imageSrc: "/assets/blog/meeting.jpg",
   },
@@ -41,7 +41,7 @@ export const mdipBlogArticles = [
     title: "Video: What is Pharmacogenomics?",
     description:
       "A quick video under 3 minutes to get you up to speed on what is Pharmacogenomics. This is a...",
-    date: "Apr 3",
+    date: "Apr 3, 2025",
     readTime: "1 min read",
     imageSrc: "/assets/blog/pharmaco.jpg",
   },
@@ -51,7 +51,7 @@ export const mdipBlogArticles = [
       "Speaking about MDIP at the Luxembourg European Digital Health Conference 2025",
     description:
       "It was a great to be able to introduce our MDIP project and the support we have from NGI...",
-    date: "Apr 1",
+    date: "Apr 1, 2025",
     readTime: "1 min read",
     imageSrc: "/assets/blog/dermot-in-conference.jpg",
   },
@@ -60,7 +60,7 @@ export const mdipBlogArticles = [
     title: "MDIP Project Website goes live!",
     description:
       "www.mdip.eu Delighted to have kicked-off our NGI Sargasso project with our new project...",
-    date: "Mar 7",
+    date: "Mar 7, 2025",
     readTime: "1 min read",
     imageSrc: "/assets/blog/mdip-screenshot.jpg",
   },
@@ -69,7 +69,7 @@ export const mdipBlogArticles = [
     title: "Dynaccurate and Pillcheck begin work on MDIP project",
     description:
       "MDIP: Medications Data Interoperability Project The Medications Data Interoperability...",
-    date: "Mar 7",
+    date: "Mar 7, 2025",
     readTime: "1 min read",
     imageSrc: "/assets/blog/pills-illustration.jpg",
   },

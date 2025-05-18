@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+
+export function generateMetadata(): Metadata {
+  return {
+    title: "Pharmacogenomics | MDID",
+    description: "What is pharmacogenomics?",
+  };
+}
 
 export default function PharmacogenomicsPage() {
   return (

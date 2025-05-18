@@ -1,4 +1,5 @@
-import Footer from "@/components/footer";
+import type { Metadata } from "next";
+import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
@@ -21,6 +22,13 @@ async function checkAuth() {
 }
 
 export const revalidate = 0;
+
+export function generateMetadata(): Metadata {
+  return {
+    title: "Admin | MDID",
+    description: "Admin panel for managing the MDID application.",
+  };
+}
 
 export default async function MainLayout({
   children,

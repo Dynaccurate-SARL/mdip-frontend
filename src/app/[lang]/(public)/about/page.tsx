@@ -1,7 +1,13 @@
-"use client";
-
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+
+export function generateMetadata(): Metadata {
+  return {
+    title: "About | MDID",
+    description: "About the MDIP project.",
+  };
+}
 
 export default function AboutUs() {
   return (

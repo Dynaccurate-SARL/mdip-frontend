@@ -1,6 +1,7 @@
 "use client";
 
 import { api, authApi } from "@/services/api";
+import { usePathname, useRouter } from "next/navigation";
 import Cookies from "js-cookie";
 import {
   createContext,
@@ -25,18 +26,28 @@ export const UserContext = createContext<UserDataType>({} as UserDataType);
 
 export default function UserContextProvider(props: { children?: ReactNode }) {
   const [user, setUser] = useState<UserType | undefined>();
+  const pathname = usePathname();
+  const router = useRouter();
 
-  const update = useCallback(async (accessToken?: string) => {
-    const response = accessToken
-      ? await api<UserType>("/me", {
-          headers: { Authorization: `Bearer ${accessToken}` },
-        })
-      : await authApi<UserType>("/me");
-    if (response.status === 200) {
-      const userData = await response.json();
-      setUser(userData);
-    }
-  }, []);
+  const update = useCallback(
+    async (accessToken?: string) => {
+      const response = accessToken
+        ? await api<UserType>("/me", {
+            headers: { Authorization: `Bearer ${accessToken}` },
+          })
+        : await authApi<UserType>("/me");
+      if (response.status === 200) {
+        const userData = await response.json();
+        setUser(userData);
+      }
+      if (response.status === 401) {
+        setUser(undefined);
+        Cookies.remove("x-access-token");
+        if (pathname.includes("/admin")) router.push("/login");
+      }
+    },
+    [pathname, router]
+  );
 
   const mountUpdate = useCallback(async () => {
     const token = Cookies.get("x-access-token");

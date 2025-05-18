@@ -1,5 +1,12 @@
-"use client";
+import type { Metadata } from "next";
 import { BookCheck, Boxes, DatabaseZap, Share2, Webhook } from "lucide-react";
+
+export function generateMetadata(): Metadata {
+  return {
+    title: "Technologies | MDID",
+    description: "Technologies used in the MDIP project.",
+  };
+}
 
 export default function TechnologiesPage() {
   const itemOuterStyle = "p-2 md:p-4 w-full md:max-w-1/2 lg:max-w-1/3";

@@ -1,11 +1,29 @@
 import { AspectRatio } from "@/components/ui/aspect-ratio";
+import type { Metadata } from "next";
 import Image from "next/image";
+import { ArticleHeader } from "../article-header";
+
+export function generateMetadata(): Metadata {
+  return {
+    title: "Blog - Semantic Interoperability in Health AI | MDID",
+    description: "Semantic Interoperability in Health AI",
+  };
+}
 
 export default function BlogPost9() {
   return (
-    <div className="flex max-w-2xl mx-auto">
+    <div className="flex max-w-3xl mx-auto">
       <article className="prose prose-sky">
-        <h1>Semantic Interoperability in Health AI</h1>
+        <ArticleHeader
+          date="Apr 17, 2025"
+          readTime="1 min read"
+          authorName="Dermot Doyle"
+          authorNameInitials="DD"
+          authorAvatar="/assets/avatars/dermot.jpg"
+          authorDescription="Dynaccurate CEO"
+        >
+          <h1>Semantic Interoperability in Health AI</h1>
+        </ArticleHeader>
 
         <div className="not-prose overflow-hidden rounded-lg border">
           <AspectRatio ratio={16 / 9} className="bg-muted">

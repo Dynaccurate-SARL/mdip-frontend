@@ -1,12 +1,30 @@
 import { AspectRatio } from "@/components/ui/aspect-ratio";
+import type { Metadata } from "next";
+import { ArticleHeader } from "../article-header";
+
+export function generateMetadata(): Metadata {
+  return {
+    title: "Blog - New Video! Semantic Interoperability | MDID",
+    description: "New Video! Semantic Interoperability",
+  };
+}
 
 export default function BlogPost7() {
   return (
-    <div className="flex max-w-2xl mx-auto">
+    <div className="flex max-w-3xl mx-auto">
       <article className="prose prose-sky">
-        <h1 className="text-sky-500 font-semibold mt-2 mb-4">
-          New Video!: Semantic Interoperability
-        </h1>
+        <ArticleHeader
+          date="Apr 10, 2025"
+          readTime="1 min read"
+          authorName="Dermot Doyle"
+          authorNameInitials="DD"
+          authorAvatar="/assets/avatars/dermot.jpg"
+          authorDescription="Dynaccurate CEO"
+        >
+          <h1 className="text-sky-500 font-semibold mt-2 mb-4">
+            New Video!: Semantic Interoperability
+          </h1>
+        </ArticleHeader>
         <p>
           Another video in our series. This week, we look at Semantic
           Interoperability. In order to find medications which may have

@@ -1,10 +1,28 @@
 import { AspectRatio } from "@/components/ui/aspect-ratio";
+import type { Metadata } from "next";
+import { ArticleHeader } from "../article-header";
+
+export function generateMetadata(): Metadata {
+  return {
+    title: "Blog | MDID",
+    description: "Blog posts about the MDIP project.",
+  };
+}
 
 export default function BlogPost5() {
   return (
-    <div className="flex max-w-2xl mx-auto">
+    <div className="flex max-w-3xl mx-auto">
       <article className="prose prose-sky">
-        <h1>Video: What is Pharmacogenomics?</h1>
+        <ArticleHeader
+          date="Apr 3, 2025"
+          readTime="1 min read"
+          authorName="Dermot Doyle"
+          authorNameInitials="DD"
+          authorAvatar="/assets/avatars/dermot.jpg"
+          authorDescription="Dynaccurate CEO"
+        >
+          <h1>Video: What is Pharmacogenomics?</h1>
+        </ArticleHeader>
 
         <div className="not-prose overflow-hidden rounded-lg border">
           <AspectRatio ratio={16 / 9} className="bg-muted">

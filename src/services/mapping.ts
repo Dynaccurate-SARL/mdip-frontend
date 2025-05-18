@@ -55,7 +55,10 @@ function categorizeByCountry(
 }
 
 async function getById(id: string) {
-  const response = await api<CentralDrugMappingDto>(`/mappings/${id}`);
+  const response = await api<CentralDrugMappingDto>(`/mappings/${id}`, {
+    next: { revalidate: 60*60*24*7, tags: ["mappings", id] },
+    cache: "force-cache",
+  });
   if (!response.ok) return;
   const { drug, mappings: uncategorizedMappings } = await response.json();
   const mappings = categorizeByCountry(uncategorizedMappings);

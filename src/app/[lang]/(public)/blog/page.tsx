@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import { BlogPostPreview } from "@/components/ui/blog-post";
 import { mdipBlogArticles } from "./articles";
+
+export function generateMetadata(): Metadata {
+  return {
+    title: "Blog | MDID",
+    description: "Blog posts about the MDIP project.",
+  };
+}
 
 export default function BlogPage() {
   return (

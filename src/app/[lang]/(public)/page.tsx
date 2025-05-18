@@ -1,5 +1,4 @@
-"use client";
-
+import type { Metadata } from "next";
 import ContactUs from "@/components/landing/contact-us";
 import Image from "next/image";
 import RelatedPost from "@/components/ui/blog-related-post";
@@ -7,6 +6,13 @@ import { Database, Network, PillBottle, Search } from "lucide-react";
 import { LinkButton } from "@/components/ui/link-button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { mdipBlogArticles } from "./blog/articles";
+
+export function generateMetadata(): Metadata {
+  return {
+    title: "MDID",
+    description: "Medications Data Interoperability Project",
+  };
+}
 
 export default function Home() {
   return (

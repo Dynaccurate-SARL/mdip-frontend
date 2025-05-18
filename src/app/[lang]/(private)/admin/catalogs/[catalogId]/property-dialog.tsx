@@ -41,6 +41,7 @@ export function DrugPropertyDialog({
           <DataTreeView
             data={properties}
             className="rounded-md p-0 border-0 shadow-none"
+            contentClassName="px-0"
           />
         </div>
         <DialogFooter>

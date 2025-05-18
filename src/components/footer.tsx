@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Separator } from "./ui/separator";
 import Flag from "react-world-flags";
 
-export default function Footer() {
+export function Footer() {
   const pathName = usePathname();
 
   return (
