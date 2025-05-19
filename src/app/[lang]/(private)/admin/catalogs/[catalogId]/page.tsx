@@ -16,6 +16,8 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { Pagination } from "../table-pagination";
 import { NameSearch } from "../name-search";
+import TransactionViewer from "./mapping-transaction-viewer";
+import { TransactionService } from "@/services/transactions";
 
 export default function Page({
   params,
@@ -28,81 +30,98 @@ export default function Page({
   const currentPage = Number(searchParams.get("page") ?? 1);
   const pageLimit = Number(searchParams.get("limit") ?? 10);
 
-  // Function to fetch data (simulated)
   const { data: tableData, isLoading } = useQuery({
     queryKey: ["/p/drugs", catalogId, pageLimit, currentPage, drugnc],
     queryFn: async () => {
-      const result = await DrugService.paged(catalogId, currentPage, pageLimit, drugnc);
+      const result = await DrugService.paged(
+        catalogId,
+        currentPage,
+        pageLimit,
+        drugnc
+      );
       return result;
     },
     placeholderData: keepPreviousData,
   });
 
-  return (
-    <div className="container mx-auto">
-      <div className="flex max-md:flex-col justify-between gap-8 w-full mb-6">
-        <h1 className="text-2xl font-bold text-indigo-500">Catalog Drugs</h1>
-        <NameSearch
-          placeholder="Search by Drug Name and Code"
-          queryParamName="drugnc"
-          pageParamName="page"
-          className="w-3/5 max-md:w-full"
-        />
-      </div>
+  const { data: importTransactions } = useQuery({
+    queryKey: ["importTransactions", catalogId],
+    queryFn: async () => {
+      const result = await TransactionService.mappings(catalogId);
+      return result;
+    },
+    placeholderData: [],
+  });
 
-      <div className="rounded-md border">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="text-indigo-600">Code</TableHead>
-              <TableHead className="text-indigo-600">Name</TableHead>
-              <TableHead className="text-indigo-600">Properties</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {isLoading ? (
+  return (
+    <div className="container mx-auto space-y-16">
+      <div>
+        <div className="flex max-md:flex-col justify-between gap-8 w-full mb-6">
+          <h1 className="text-2xl font-bold text-indigo-500">Catalog Drugs</h1>
+          <NameSearch
+            placeholder="Search by Drug Name and Code"
+            queryParamName="drugnc"
+            pageParamName="page"
+            className="w-3/5 max-md:w-full"
+          />
+        </div>
+
+        <div className="rounded-md border">
+          <Table>
+            <TableHeader>
               <TableRow>
-                <TableCell colSpan={7} className="text-center py-10">
-                  Loading data...
-                </TableCell>
+                <TableHead className="text-indigo-600">Code</TableHead>
+                <TableHead className="text-indigo-600">Name</TableHead>
+                <TableHead className="text-indigo-600">Properties</TableHead>
               </TableRow>
-            ) : tableData?.data.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={7} className="text-center py-10">
-                  No data found
-                </TableCell>
-              </TableRow>
-            ) : (
-              tableData?.data.map((item) => (
-                <TableRow key={item.id}>
-                  <TableCell className="w-60 font-medium">
-                    {item.drug_code}
-                  </TableCell>
-                  <TableCell className="font-medium">
-                    {item.drug_name}
-                  </TableCell>
-                  <TableCell className="w-24">
-                    <DrugPropertyDialog
-                      drugName={item.drug_name}
-                      drugCode={item.drug_code}
-                      properties={item.properties}
-                    />
+            </TableHeader>
+            <TableBody>
+              {isLoading ? (
+                <TableRow>
+                  <TableCell colSpan={7} className="text-center py-10">
+                    Loading data...
                   </TableCell>
                 </TableRow>
-              ))
-            )}
-          </TableBody>
-        </Table>
+              ) : tableData?.data.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={7} className="text-center py-10">
+                    No data found
+                  </TableCell>
+                </TableRow>
+              ) : (
+                tableData?.data.map((item) => (
+                  <TableRow key={item.id}>
+                    <TableCell className="w-60 font-medium">
+                      {item.drug_code}
+                    </TableCell>
+                    <TableCell className="font-medium">
+                      {item.drug_name}
+                    </TableCell>
+                    <TableCell className="w-24">
+                      <DrugPropertyDialog
+                        drugName={item.drug_name}
+                        drugCode={item.drug_code}
+                        properties={item.properties}
+                      />
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
+            </TableBody>
+          </Table>
+        </div>
+        {tableData && (
+          <Pagination
+            loading={isLoading}
+            length={tableData.data.length}
+            page={tableData.page}
+            total={tableData.total}
+            limit={tableData.limit}
+          />
+        )}
       </div>
-      {tableData && (
-        <Pagination
-          loading={isLoading}
-          length={tableData.data.length}
-          page={tableData.page}
-          total={tableData.total}
-          limit={tableData.limit}
-        />
-      )}
+
+      <TransactionViewer transactions={importTransactions ?? []} />
     </div>
   );
 }
