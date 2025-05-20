@@ -143,9 +143,9 @@ export default function ImportTransactionViewer({
     >
       <AccordionItem value="transactions">
         <AccordionTrigger className="hover:no-underline py-1">
-          <h1 className="text-2xl font-bold text-indigo-500">
+          <h2 className="text-2xl font-bold text-indigo-500">
             Import Transactions
-          </h1>
+          </h2>
         </AccordionTrigger>
         <AccordionContent>
           <div className="space-y-2 pt-4">

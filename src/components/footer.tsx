@@ -46,7 +46,7 @@ export function Footer() {
               alt="EU Flag"
               width={80}
               height={40}
-              className="h-10 w-auto"
+              className="h-10 w-auto rounded-xs"
             />
             <p className="text-xs text-muted-foreground">
               Funded by the European Union

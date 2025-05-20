@@ -25,6 +25,19 @@ export interface CatalogData {
   status: CatalogStatus;
 }
 
+async function getById(id: string) {
+  const response = await authApi<CatalogData>(`/catalogs/${id}`, {
+    next: {
+      revalidate: 60 * 60 * 24 * 7,
+      tags: ["catalogBasicInfo", id],
+    },
+    cache: "force-cache",
+  });
+  if (!response.ok) return null;
+  const jsonData = await response.json();
+  return jsonData;
+}
+
 async function paged(page: number, itemsPerPage: number, name: string = "") {
   const response = await authApi<PaginationResponse<CatalogData>>(
     `/p/catalogs?page=${page}&psize=${itemsPerPage}&name=${name}`
@@ -79,6 +92,7 @@ async function create(payload: CatalogCreate) {
 
 export const CatalogService = {
   create,
+  getById,
   paged,
   selectOptions,
 };

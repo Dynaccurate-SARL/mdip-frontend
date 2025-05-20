@@ -23,7 +23,13 @@ export function CategoryItem({
         <AccordionItem value={country}>
           <AccordionTrigger>
             <div className="flex gap-3 items-center">
-              <Flag code={country} height={16} width={36} /> {country}
+              <Flag
+                code={country}
+                height={16}
+                width={36}
+                className="rounded-xs"
+              />
+              {country}
             </div>
           </AccordionTrigger>
           <AccordionContent>
