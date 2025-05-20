@@ -16,8 +16,9 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { Pagination } from "../table-pagination";
 import { NameSearch } from "../name-search";
-import TransactionViewer from "./mapping-transaction-viewer";
+import ImportTransactionViewer from "./import-transaction-viewer";
 import { TransactionService } from "@/services/transactions";
+import MappingTransactionViewer from "./mapping-transaction-viewer";
 
 export default function Page({
   params,
@@ -47,14 +48,23 @@ export default function Page({
   const { data: importTransactions } = useQuery({
     queryKey: ["importTransactions", catalogId],
     queryFn: async () => {
-      const result = await TransactionService.mappings(catalogId);
+      const result = await TransactionService.catalogImport(catalogId);
+      return result;
+    },
+    placeholderData: [],
+  });
+
+  const { data: mappingTransactions } = useQuery({
+    queryKey: ["mappingTransactions", catalogId],
+    queryFn: async () => {
+      const result = await TransactionService.catalogMapping(catalogId);
       return result;
     },
     placeholderData: [],
   });
 
   return (
-    <div className="container mx-auto space-y-16">
+    <div className="container mx-auto space-y-8">
       <div>
         <div className="flex max-md:flex-col justify-between gap-8 w-full mb-6">
           <h1 className="text-2xl font-bold text-indigo-500">Catalog Drugs</h1>
@@ -121,7 +131,12 @@ export default function Page({
         )}
       </div>
 
-      <TransactionViewer transactions={importTransactions ?? []} />
+      <div className="space-y-4">
+        <ImportTransactionViewer transactions={importTransactions ?? []} />
+        <MappingTransactionViewer
+          transactionGroups={mappingTransactions ?? []}
+        />
+      </div>
     </div>
   );
 }
