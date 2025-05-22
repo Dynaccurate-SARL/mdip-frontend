@@ -30,7 +30,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import DropFileInput from "@/components/ui/drop-file-input";
 import { useQuery } from "@tanstack/react-query";
 import { CentralCatalogStats, DashboardService } from "@/services/dashboard";
-import { CatalogService } from "@/services/catalogs";
+import { CatalogService, CountryType } from "@/services/catalogs";
 
 const formSchema = z.object({
   catalogName: z.string().trim().min(1, "Name is required"),
@@ -43,18 +43,33 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-const countryOptions = [
+const countryOptions: { value: CountryType; label: string }[] = [
   { value: "EU", label: "European Union" },
+  { value: "CENTRAL", label: "Pillcheck" },
   // ------------------------------------------
+  { value: "AT", label: "Austria" },
   { value: "BE", label: "Belgium" },
   { value: "CA", label: "Canada" },
+  { value: "HR", label: "Croatia" },
+  { value: "CY", label: "Cyprus" },
+  { value: "CZ", label: "Czech Republic" },
+  { value: "DK", label: "Denmark" },
+  { value: "EE", label: "Estonia" },
+  { value: "FI", label: "Finland" },
   { value: "FR", label: "France" },
+  { value: "GR", label: "Greece" },
+  { value: "HU", label: "Hungary" },
   { value: "IE", label: "Ireland" },
   { value: "LV", label: "Latvia" },
+  { value: "LU", label: "Luxembourg" },
+  { value: "MT", label: "Malta" },
+  { value: "NL", label: "Netherlands" },
   { value: "PL", label: "Poland" },
+  { value: "PT", label: "Portugal" },
   { value: "RO", label: "Romania" },
-  { value: "SE", label: "Sweden" },
+  { value: "SK", label: "Slovakia" },
   { value: "ES", label: "Spain" },
+  { value: "SE", label: "Sweden" },
   { value: "UK", label: "United Kingdom" },
   { value: "US", label: "United States" },
 ];

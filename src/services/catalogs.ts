@@ -2,18 +2,35 @@ import { authApi, PaginationResponse } from "./api";
 
 export type CatalogStatus = "created" | "processing" | "completed" | "failed";
 export type CountryType =
-  | "CA"
+  | "CENTRAL"
   | "EU"
-  | "FR"
-  | "US"
-  | "UK"
-  | "SE"
-  | "RO"
-  | "PL"
-  | "LV"
-  | "IE"
+  //------------
+  | "AT"
+  | "BE"
+  | "CA"
+  | "CY"
+  | "CZ"
+  | "DK"
+  | "EE"
   | "ES"
-  | "BE";
+  | "EU"
+  | "FI"
+  | "FR"
+  | "GR"
+  | "HR"
+  | "HU"
+  | "IE"
+  | "LU"
+  | "LV"
+  | "MT"
+  | "NL"
+  | "PL"
+  | "PT"
+  | "RO"
+  | "SE"
+  | "SK"
+  | "UK"
+  | "US";
 
 export interface CatalogData {
   id: string;
