@@ -10,6 +10,7 @@ import {
   Select,
   SelectContent,
   SelectItem,
+  SelectSeparator,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
@@ -43,10 +44,11 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-const countryOptions: { value: CountryType; label: string }[] = [
+const otherOptions: { value: CountryType; label: string }[] = [
+  { value: "CENTRAL", label: "Central" },
   { value: "EU", label: "European Union" },
-  { value: "CENTRAL", label: "Pillcheck" },
-  // ------------------------------------------
+];
+const countryOptions: { value: CountryType; label: string }[] = [
   { value: "AT", label: "Austria" },
   { value: "BE", label: "Belgium" },
   { value: "CA", label: "Canada" },
@@ -169,6 +171,12 @@ export default function UploadMappingsForm() {
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
+                    {otherOptions.map((country) => (
+                      <SelectItem key={country.value} value={country.value}>
+                        {country.label}
+                      </SelectItem>
+                    ))}
+                    <SelectSeparator />
                     {countryOptions.map((country) => (
                       <SelectItem key={country.value} value={country.value}>
                         {country.label}

@@ -16,7 +16,9 @@ export function MappingItem({ mapping }: { mapping: DrugMapping }) {
         <AccordionTrigger>
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle className="break-words">{textNormalize(mapping.drug_name)}</CardTitle>
+              <CardTitle className="break-words">
+                {textNormalize(mapping.drug_name)}
+              </CardTitle>
               <CardDescription>
                 <Badge variant="outline" className="text-sm mt-2">
                   {mapping.drug_code}

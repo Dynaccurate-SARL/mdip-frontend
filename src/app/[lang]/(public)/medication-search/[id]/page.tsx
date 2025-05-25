@@ -51,9 +51,14 @@ export default async function MedicationMappingDetails({
       <h1 className="text-3xl font-bold break-words">
         {textNormalize(data.drug.drug_name)}
       </h1>
-      <Badge variant="outline" className="text-sm">
-        {data.drug.drug_code}
-      </Badge>
+      <div className="space-x-2">
+        <Badge variant="outline" className="text-sm bg-yellow-300">
+          FGx
+        </Badge>
+        <Badge variant="outline" className="text-sm">
+          {data.drug.drug_code}
+        </Badge>
+      </div>
       <DataTreeView
         data={data.drug.properties}
         className="rounded-none border-0 shadow-none p-0"
@@ -62,7 +67,9 @@ export default async function MedicationMappingDetails({
       />
 
       {/* Mappings */}
-      <p className="text-gray-500 mt-6 mb-2">International equivalents are listed below:</p>
+      <p className="text-gray-500 mt-6 mb-2">
+        International equivalents are listed below:
+      </p>
 
       <Accordion type="single" className="w-full">
         {Object.entries(data.mappings).map(([countryCode, items]) => {
