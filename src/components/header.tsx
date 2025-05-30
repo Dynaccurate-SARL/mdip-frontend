@@ -33,7 +33,7 @@ function NavLinks({
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 w-full  bg-white/85 backdrop-blur shadow-lg">
+    <header className="sticky top-0 z-50 w-full bg-white/70 backdrop-blur shadow-lg">
       <div className="container flex h-16 md:h-24 items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
           <Image

@@ -2,7 +2,7 @@ import { authApi, PaginationResponse } from "./api";
 
 export type CatalogStatus = "created" | "processing" | "completed" | "failed";
 export type CountryType =
-  | "CENTRAL"
+  | "XX"
   | "EU"
   //------------
   | "AT"

@@ -45,7 +45,7 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 const otherOptions: { value: CountryType; label: string }[] = [
-  { value: "CENTRAL", label: "Central" },
+  { value: "XX", label: "Central" },
   { value: "EU", label: "European Union" },
 ];
 const countryOptions: { value: CountryType; label: string }[] = [
