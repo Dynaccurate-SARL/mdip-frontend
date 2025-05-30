@@ -1,3 +1,4 @@
+import { ReadonlyRequestCookies } from "next/dist/server/web/spec-extension/adapters/request-cookies";
 import { authApi, PaginationResponse } from "./api";
 
 export type CatalogStatus = "created" | "processing" | "completed" | "failed";
@@ -42,14 +43,14 @@ export interface CatalogData {
   status: CatalogStatus;
 }
 
-async function getById(id: string) {
+async function getById(id: string, serverCookies?: ReadonlyRequestCookies) {
   const response = await authApi<CatalogData>(`/catalogs/${id}`, {
     next: {
       revalidate: 60 * 60 * 24 * 7,
       tags: ["catalogBasicInfo", id],
     },
     cache: "force-cache",
-  });
+  }, serverCookies);
   if (!response.ok) return null;
   const jsonData = await response.json();
   return jsonData;
