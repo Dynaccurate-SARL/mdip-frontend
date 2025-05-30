@@ -5,6 +5,7 @@ import { CatalogDrugTable } from "./catalog-drug-table";
 import { CatalogTransactions } from "./catalog-transactions";
 import { Separator } from "@/components/ui/separator";
 import Flag from "react-world-flags";
+import { cookies } from "next/headers";
 
 export async function generateMetadata({
   params,
@@ -12,7 +13,8 @@ export async function generateMetadata({
   params: Promise<{ catalogId: string }>;
 }): Promise<Metadata> {
   const { catalogId } = await params;
-  const catalog = await CatalogService.getById(catalogId);
+  const serverCookies = await cookies() 
+  const catalog = await CatalogService.getById(catalogId, serverCookies);
 
   if (!catalog) {
     return {
@@ -31,8 +33,8 @@ export default async function Page({
   params: Promise<{ catalogId: string }>;
 }) {
   const { catalogId } = await params;
-
-  const catalog = await CatalogService.getById(catalogId);
+  const serverCookies = await cookies() 
+  const catalog = await CatalogService.getById(catalogId, serverCookies);
   if (!catalog) return notFound();
 
   return (
