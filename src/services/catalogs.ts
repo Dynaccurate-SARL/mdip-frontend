@@ -44,13 +44,17 @@ export interface CatalogData {
 }
 
 async function getById(id: string, serverCookies?: ReadonlyRequestCookies) {
-  const response = await authApi<CatalogData>(`/catalogs/${id}`, {
-    next: {
-      revalidate: 60 * 60 * 24 * 7,
-      tags: ["catalogBasicInfo", id],
+  const response = await authApi<CatalogData>(
+    `/catalogs/${id}`,
+    {
+      next: {
+        revalidate: 60 * 60 * 24 * 7,
+        tags: ["catalogBasicInfo", id],
+      },
+      cache: "force-cache",
     },
-    cache: "force-cache",
-  }, serverCookies);
+    serverCookies
+  );
   if (!response.ok) return null;
   const jsonData = await response.json();
   return jsonData;
@@ -77,7 +81,9 @@ async function selectOptions() {
 
   return {
     central: result.data.find((c) => c.is_central),
-    catalogs: result.data.filter((c) => !c.is_central),
+    catalogs: result.data.filter(
+      (c) => !c.is_central && c.status === "completed"
+    ),
   } as CatalogOptions;
 }
 
