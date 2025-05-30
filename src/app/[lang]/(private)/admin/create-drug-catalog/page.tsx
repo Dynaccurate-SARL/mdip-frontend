@@ -76,7 +76,7 @@ const countryOptions: { value: CountryType; label: string }[] = [
   { value: "US", label: "United States" },
 ];
 
-const acceptFiles = ".json,.csv,.xlsx,.txt,.xml";
+const acceptFiles = ".json,.csv,.xlsx,.xls,.txt,.xml,.zip";
 
 export default function UploadMappingsForm() {
   const searchParams = useSearchParams();
