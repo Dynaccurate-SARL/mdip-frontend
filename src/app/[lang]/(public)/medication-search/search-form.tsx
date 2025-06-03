@@ -38,7 +38,7 @@ export function MedicationSearchForm() {
     <>
       <section className="w-full py-12 my-auto space-y-16">
         <div className="flex w-full lg:w-4/6 xl:w-3/6 mx-auto text-center flex-col justify-center space-y-4 px-4 md:px-6">
-          <div className="space-y-2">
+          <div className="flex flex-col items-center gap-y-2">
             <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none text-indigo-800">
               Medication Search
             </h1>
