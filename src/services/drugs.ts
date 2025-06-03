@@ -11,7 +11,7 @@ async function searchSuggestions<T extends { id: string; text: string }>(
   maxResults: number = 10
 ) {
   const response = await api<DrugsApiResponse[]>(
-    `/drugs?drugnc=${drugnc}&limit=${maxResults}`
+    `/drugs?drugnc=${drugnc}`
   );
   if (!response.ok) {
     return [];

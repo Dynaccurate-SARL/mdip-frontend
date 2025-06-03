@@ -68,7 +68,7 @@ export function MedicationSearchForm() {
             <Button
               variant="defaultIndigo"
               type="submit"
-              disabled={!hasSuggestions || value.length < 3}
+              // disabled={!hasSuggestions || value.length < 3}
             >
               Search
             </Button>
