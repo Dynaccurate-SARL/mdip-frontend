@@ -2,6 +2,30 @@ import { BlogPostProps } from "@/components/ui/blog-post";
 
 export const mdipBlogArticles = [
   {
+    href: "/blog/how-we-establish-pharmacogenomic-factors-related-to",
+    title: "How we establish pharmacogenomic factors related to...",
+    description: "Ruslan is the Chief Scientific Officer of GeneYouIn, the operators of the...",
+    date: "May 22, 2025",
+    readTime: "4 min read",
+    imageSrc: "/assets/blog/pharmacogenomic-factors.jpg",
+  },
+  {
+    href: "/blog/how-we-are-gathering-our-data",
+    title: "How we are gathering our data",
+    description: "In our execution of the MDIP project, we us a mixture of approaches and tools, both technical and legal. We...",
+    date: "May 16, 2025",
+    readTime: "3 min read",
+    imageSrc: "/assets/blog/gathering-data.jpg",
+  },
+  {
+    href: "/blog/the-human-costs-of-non-interoperable-data",
+    title: "The human costs of non-interoperable data",
+    description: "Check out our latest article on this serious issue here: https://www.linkedin.com/feed/update...",
+    date: "May 8, 2025",
+    readTime: "1 min read",
+    imageSrc: "/assets/blog/human-costs.jpg",
+  },
+  {
     href: "/blog/semantic-interoperability-in-health-ai",
     title: "Semantic Interoperability in Health AI",
     description: "So this article will be a very high level tutorial to...",
