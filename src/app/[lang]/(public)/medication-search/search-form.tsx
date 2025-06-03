@@ -14,7 +14,6 @@ import { DrugsApiResponse, DrugService } from "@/services/drugs";
 
 export function MedicationSearchForm() {
   const [searchResults, setSearchResults] = useState<DrugsApiResponse[]>([]);
-  const [hasSuggestions, setHasSuggestions] = useState(false);
   const [value, setValue] = useState("");
   const router = useRouter();
 
@@ -58,7 +57,6 @@ export function MedicationSearchForm() {
                 loadSuggestions={DrugService.searchSuggestions}
                 onChosen={handleSuggestionChosen}
                 onChange={handleOnChange}
-                hasSuggestions={setHasSuggestions}
                 placeholder="Search for a medication..."
                 className="bg-background"
                 minChars={3}

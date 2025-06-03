@@ -7,12 +7,9 @@ export interface DrugsApiResponse {
 }
 
 async function searchSuggestions<T extends { id: string; text: string }>(
-  drugnc: string,
-  maxResults: number = 10
+  drugnc: string
 ) {
-  const response = await api<DrugsApiResponse[]>(
-    `/drugs?drugnc=${drugnc}`
-  );
+  const response = await api<DrugsApiResponse[]>(`/drugs?drugnc=${drugnc}`);
   if (!response.ok) {
     return [];
   }
