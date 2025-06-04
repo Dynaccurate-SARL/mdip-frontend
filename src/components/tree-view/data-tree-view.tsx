@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
+import { twMerge } from "tailwind-merge";
 
 interface TreeItem {
   id: string;
@@ -29,8 +30,6 @@ interface DataTreeViewProps {
   title?: string;
   description?: React.ReactElement | string;
   className?: string;
-  headerClassName?: string;
-  contentClassName?: string;
 }
 
 export function DataTreeView({
@@ -38,8 +37,6 @@ export function DataTreeView({
   title,
   description,
   className,
-  headerClassName,
-  contentClassName,
 }: DataTreeViewProps) {
   const [searchTerm, setSearchTerm] = useState("");
   const [expandAll] = useState(false);
@@ -198,37 +195,37 @@ export function DataTreeView({
   }, [treeItems, searchTerm]);
 
   return (
-    <Card className={className}>
-      <CardHeader className={headerClassName}>
+    <div className={twMerge("border-1 border-slate-300 shadow-none rounded-md py-2 px-4", className)}>
+      <div>
         <div className="flex items-center justify-between">
           <div>
-            {title && <CardTitle>{title}</CardTitle>}
-            {description && <CardDescription>{description}</CardDescription>}
+            {title && <div>{title}</div>}
+            {description && <div>{description}</div>}
           </div>
         </div>
         <div className="relative mt-2">
           <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Search..."
-            className="pl-8"
+            placeholder="Filter by name..."
+            className="pl-8 border-1 border-slate-300"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
-      </CardHeader>
-      <CardContent className={cn(contentClassName, "overflow-x-auto")}>
+      </div>
+      <div className={cn("overflow-x-auto")}>
         {filteredItems.length > 0 ? (
           <TreeView
             items={filteredItems}
             defaultExpandedIds={expandedIds}
-            className="max-h-[500px] overflow-y-auto pr-2 min-w-fit"
+            className="max-h-[500px] overflow-y-auto pr-2 min-w-fit mt-2"
           />
         ) : (
-          <div className="text-center py-8 text-muted-foreground">
+          <div className="text-center py-8 text-muted-foreground mt-2">
             No results found
           </div>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }

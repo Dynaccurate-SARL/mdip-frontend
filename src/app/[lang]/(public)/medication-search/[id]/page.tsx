@@ -46,12 +46,12 @@ export default async function MedicationMappingDetails({
     );
 
   return (
-    <div className="flex-1 flex py-8 flex-col gap-2 mx-auto container bg-white/85 shadow-md">
+    <div className="flex-1 flex py-8 flex-col mx-auto container bg-white/85 shadow-md">
       {/* Drug Info */}
-      <h1 className="text-3xl font-bold break-words">
+      <h2 className="text-xl md:text-2xl lg:text-2xl text-blue-500 font-bold mt-2 mb-4">
         {textNormalize(data.drug.drug_name)}
-      </h1>
-      <div className="space-x-2">
+      </h2>
+      <div className="space-x-2 mt-2">
         <Badge variant="outline" className="text-sm bg-yellow-300">
           FGx
         </Badge>
@@ -61,9 +61,7 @@ export default async function MedicationMappingDetails({
       </div>
       <DataTreeView
         data={data.drug.properties}
-        className="rounded-none border-0 shadow-none p-0"
-        headerClassName="p-1"
-        contentClassName="px-2"
+        className="mt-4"
       />
 
       {/* Mappings */}
@@ -71,7 +69,7 @@ export default async function MedicationMappingDetails({
         International equivalents are listed below:
       </p>
 
-      <Accordion type="single" className="w-full">
+      <Accordion type="multiple" className="flex flex-col gap-y-2 w-full">
         {Object.entries(data.mappings).map(([countryCode, items]) => {
           return (
             <CategoryItem

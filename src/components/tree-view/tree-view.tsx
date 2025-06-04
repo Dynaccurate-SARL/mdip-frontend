@@ -116,7 +116,7 @@ function TreeNode({ item, level, expandedIds, toggleExpand, onNodeSelect }: Tree
     <div className="whitespace-nowrap">
       <div
         className={cn(
-          "flex items-center py-1 px-2 rounded-md cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors",
+          "flex items-start py-1 px-2 rounded-md cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors",
           "group",
         )}
         onClick={handleClick}
@@ -129,7 +129,7 @@ function TreeNode({ item, level, expandedIds, toggleExpand, onNodeSelect }: Tree
             </motion.div>
           </div>
         ) : (
-          <div className="w-4 mr-1" />
+          <></>
         )}
 
         <motion.div
