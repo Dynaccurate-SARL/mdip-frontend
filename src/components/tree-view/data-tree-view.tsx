@@ -1,13 +1,6 @@
 "use client";
 
 import { TreeView } from "./tree-view";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
