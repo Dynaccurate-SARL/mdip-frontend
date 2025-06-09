@@ -9,6 +9,8 @@ import { MappingItem } from "./mapping-item";
 import Flag from "react-world-flags";
 import { CountryType } from "@/services/catalogs";
 import { DrugMapping } from "@/services/mapping";
+import { countryNames } from "@/services/catalogs";
+
 
 export function CategoryItem({
   country,
@@ -19,7 +21,7 @@ export function CategoryItem({
 }) {
   return (
     <>
-      <Card className="px-3 py-0 rounded-sm border-1 border-slate-500 shadow-blue-700">
+      <Card className="px-3 py-0 rounded-sm border-1 border-slate-300 shadow-none">
         <AccordionItem value={country}>
           <AccordionTrigger>
             <div className="flex gap-3 items-center">
@@ -29,11 +31,11 @@ export function CategoryItem({
                 width={36}
                 className="rounded-xs"
               />
-              {country}
+              {countryNames[country]} ({country})
             </div>
           </AccordionTrigger>
           <AccordionContent>
-            <Accordion type="single" className="w-full space-y-4">
+            <Accordion type="multiple" className="w-full space-y-4">
               {mappings.map((mapping) => (
                 <MappingItem key={mapping.id} mapping={mapping} />
               ))}

@@ -11,7 +11,7 @@ import { textNormalize } from "@/lib/utils";
 
 export function MappingItem({ mapping }: { mapping: DrugMapping }) {
   return (
-    <Card className="px-3 py-0 rounded-sm border-1 border-slate-400 shadow-none">
+    <Card className="px-3 py-0 rounded-sm border-1 border-slate-300 shadow-none">
       <AccordionItem value={mapping.id}>
         <AccordionTrigger>
           <div className="flex items-center justify-between">

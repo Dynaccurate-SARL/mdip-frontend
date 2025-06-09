@@ -40,8 +40,7 @@ export function DrugPropertyDialog({
         <div className="overflow-auto max-h-[60vh]">
           <DataTreeView
             data={properties}
-            className="rounded-md p-0 border-0 shadow-none"
-            contentClassName="px-0"
+            className="rounded-md p-0 border-0 shadow-none px-0"
           />
         </div>
         <DialogFooter>

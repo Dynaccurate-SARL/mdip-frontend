@@ -33,6 +33,37 @@ export type CountryType =
   | "UK"
   | "US";
 
+export const countryNames: Record<CountryType, string> = {
+  XX: "Central",
+  EU: "European Union",
+  AT: "Austria",
+  BE: "Belgium",
+  CA: "Canada",
+  CY: "Cyprus",
+  CZ: "Czech Republic",
+  DK: "Denmark",
+  EE: "Estonia",
+  ES: "Spain",
+  FI: "Finland",
+  FR: "France",
+  GR: "Greece",
+  HR: "Croatia",
+  HU: "Hungary",
+  IE: "Ireland",
+  LU: "Luxembourg",
+  LV: "Latvia",
+  MT: "Malta",
+  NL: "Netherlands",
+  PL: "Poland",
+  PT: "Portugal",
+  RO: "Romania",
+  SE: "Sweden",
+  SK: "Slovakia",
+  UK: "United Kingdom",
+  US: "United States"
+};
+
+
 export interface CatalogData {
   id: string;
   name: string;
