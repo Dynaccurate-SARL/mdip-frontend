@@ -53,7 +53,7 @@ export default async function MedicationMappingDetails({
       </h2>
       <div className="space-x-2 mt-2">
         <Badge variant="outline" className="text-sm bg-yellow-300">
-          FGx
+          PGx
         </Badge>
         <Badge variant="outline" className="text-sm">
           {data.drug.drug_code}
