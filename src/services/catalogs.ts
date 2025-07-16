@@ -8,6 +8,7 @@ export type CountryType =
   //------------
   | "AT"
   | "BE"
+  | "BG"
   | "CA"
   | "CY"
   | "CZ"
@@ -21,6 +22,8 @@ export type CountryType =
   | "HR"
   | "HU"
   | "IE"
+  | "IT"
+  | "LT"
   | "LU"
   | "LV"
   | "MT"
@@ -29,6 +32,7 @@ export type CountryType =
   | "PT"
   | "RO"
   | "SE"
+  | "SI"
   | "SK"
   | "UK"
   | "US";
@@ -38,6 +42,7 @@ export const countryNames: Record<CountryType, string> = {
   EU: "European Union",
   AT: "Austria",
   BE: "Belgium",
+  BG: "Bulgaria",
   CA: "Canada",
   CY: "Cyprus",
   CZ: "Czech Republic",
@@ -50,6 +55,8 @@ export const countryNames: Record<CountryType, string> = {
   HR: "Croatia",
   HU: "Hungary",
   IE: "Ireland",
+  IT: "Italy",
+  LT: "Lithuania",
   LU: "Luxembourg",
   LV: "Latvia",
   MT: "Malta",
@@ -59,6 +66,7 @@ export const countryNames: Record<CountryType, string> = {
   RO: "Romania",
   SE: "Sweden",
   SK: "Slovakia",
+  SI: "Slovenia",
   UK: "United Kingdom",
   US: "United States"
 };
