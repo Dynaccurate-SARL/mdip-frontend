@@ -1,6 +1,5 @@
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { ArticleHeader } from "../article-header";
 
 export function generateMetadata(): Metadata {
