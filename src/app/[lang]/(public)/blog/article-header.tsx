@@ -24,7 +24,7 @@ export function ArticleHeader(props: ArticleHeaderProps) {
   return (
     <>
       {/* Categories and Published Date */}
-      <div className="flex max-md:flex-col items-center mb-6 gap-3">
+      <div className="flex max-md:flex-col items-center mb-6 gap-3 mt-8">
         <div className="flex flex-wrap md:max-w-[60%] gap-3">
           {props.categories?.map((category, index) => (
             <Badge
