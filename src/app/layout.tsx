@@ -1,41 +1,29 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import ProvidersWrapper from "@/providers";
-import { cookies } from "next/headers";
-import { Locale } from "@/locale/i18n-config";
-import getDictionary from "@/locale/dictionary";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-async function getLocaleCookie() {
-  const cookieStore = await cookies();
-  const lang = cookieStore.get("lang");
-  return (lang ? lang.value : "en") as Locale;
-}
+import UserContextProvider from "@/providers/user-provider";
+import QueryProvider from "@/providers/query-provider";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
+import { Toaster } from "@/components/ui/sonner";
 
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const lang = await getLocaleCookie();
-  const dictionary = await getDictionary(lang);
-
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className="antialiased"
+        style={{
+          background:
+            "linear-gradient(90deg,rgba(4, 226, 255, 0.185) 0%, rgba(255, 255, 255, 1) 50%, rgba(4, 226, 255, 0.185) 100%)",
+        }}
       >
-        <ProvidersWrapper dictionary={dictionary}>{children}</ProvidersWrapper>
+        <NuqsAdapter>
+          <QueryProvider>
+            <UserContextProvider>{children}</UserContextProvider>
+          </QueryProvider>
+        </NuqsAdapter>
+        <Toaster position="top-center" richColors theme="light" />
       </body>
     </html>
   );
