@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "About | MDID",
+    title: "About | MDIP",
     description: "About the MDIP project.",
   };
 }

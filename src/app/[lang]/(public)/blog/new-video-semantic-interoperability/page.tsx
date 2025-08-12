@@ -4,7 +4,7 @@ import { ArticleHeader } from "../article-header";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Blog - New Video! Semantic Interoperability | MDID",
+    title: "Blog - New Video! Semantic Interoperability | MDIP",
     description: "New Video! Semantic Interoperability",
   };
 }

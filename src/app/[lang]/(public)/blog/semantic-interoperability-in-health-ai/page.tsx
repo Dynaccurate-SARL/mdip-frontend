@@ -5,7 +5,7 @@ import { ArticleHeader } from "../article-header";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Blog - Semantic Interoperability in Health AI | MDID",
+    title: "Blog - Semantic Interoperability in Health AI | MDIP",
     description: "Semantic Interoperability in Health AI",
   };
 }

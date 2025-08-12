@@ -5,7 +5,7 @@ import { ArticleHeader } from "../article-header";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Blog - And the winner is... | MDID",
+    title: "Blog - And the winner is... | MDIP",
     description: "And the winner is...",
   };
 }

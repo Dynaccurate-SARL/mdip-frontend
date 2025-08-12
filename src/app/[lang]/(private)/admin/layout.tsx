@@ -25,8 +25,8 @@ export const revalidate = 0;
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Admin | MDID",
-    description: "Admin panel for managing the MDID application.",
+    title: "Admin | MDIP",
+    description: "Admin panel for managing the MDIP application.",
   };
 }
 

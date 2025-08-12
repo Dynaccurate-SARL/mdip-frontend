@@ -3,7 +3,7 @@ import { MedicationSearchForm } from "./search-form";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Medication Search | MDID",
+    title: "Medication Search | MDIP",
     description:
       "Find international equivalents by searching for a medication.",
   };

@@ -5,7 +5,7 @@ import { ArticleHeader } from "../article-header";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Blog - Dynaccurate and Pillcheck begin work on MDIP project | MDID",
+    title: "Blog - Dynaccurate and Pillcheck begin work on MDIP project | MDIP",
     description: "Dynaccurate and Pillcheck begin work on MDIP project",
   };
 }

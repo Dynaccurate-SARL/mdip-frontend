@@ -18,14 +18,14 @@ export async function generateMetadata({
 
   if (!data) {
     return {
-      title: "Medication not Found | MDID",
+      title: "Medication not Found | MDIP",
     };
   }
 
   const formattedName = data.drug.drug_name.split(" ")[0];
 
   return {
-    title: `${formattedName} | MDID`,
+    title: `${formattedName} | MDIP`,
     description: `${data.drug.drug_code} - ${data.drug.drug_name}`,
   };
 }

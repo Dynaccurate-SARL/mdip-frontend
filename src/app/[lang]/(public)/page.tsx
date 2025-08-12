@@ -9,7 +9,7 @@ import { mdipBlogArticles } from "./blog/articles";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "MDID",
+    title: "MDIP",
     description: "Medications Data Interoperability Project",
   };
 }

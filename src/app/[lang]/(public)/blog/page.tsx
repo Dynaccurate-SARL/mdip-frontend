@@ -4,7 +4,7 @@ import { mdipBlogArticles } from "./articles";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Blog | MDID",
+    title: "Blog | MDIP",
     description: "Blog posts about the MDIP project.",
   };
 }

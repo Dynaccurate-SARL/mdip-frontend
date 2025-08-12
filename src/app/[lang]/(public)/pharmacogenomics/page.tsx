@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Pharmacogenomics | MDID",
+    title: "Pharmacogenomics | MDIP",
     description: "What is pharmacogenomics?",
   };
 }
