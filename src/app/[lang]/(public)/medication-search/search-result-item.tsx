@@ -24,7 +24,7 @@ export default function SearchResultItem(props: {
         </div>
         <div className="flex flex-wrap gap-2">
           <Badge variant="outline" className="text-xs bg-yellow-300">
-            FGx
+            PGx
           </Badge>
           <Badge variant="outline" className="text-xs">
             {props.drug_code}
