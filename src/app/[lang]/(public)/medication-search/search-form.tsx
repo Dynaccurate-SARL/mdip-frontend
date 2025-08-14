@@ -1,38 +1,95 @@
 "use client";
-
-import {
-  AutoSuggestInput,
-  Suggestion,
-} from "@/components/ui/auto-suggest-input";
 import { Button } from "@/components/ui/button";
-import { clog } from "@/lib/utils";
-import { Search } from "lucide-react";
-import React, { useState } from "react";
+import React from "react";
 import SearchResultItem from "./search-result-item";
 import { useRouter } from "next/navigation";
 import { DrugsApiResponse, DrugService } from "@/services/drugs";
+import { Input } from "@/components/ui/input";
+import { z } from "zod";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger } from "@/components/ui/select";
+
+
+const searchFormSchema = z.object({
+  country: z.string(),
+  name: z.string().trim().min(3, "Required"),
+  // limit?
+});
+
+type SearchFormSchema = z.infer<typeof searchFormSchema>;
+
+type CountryOption = {
+  value: string;
+  label: string;
+  flag: string; 
+};
+
+const otherOptions: CountryOption[] = [
+  { value: "EU", label: "EU", flag: "🇪🇺" },
+];
+const countryOptions: CountryOption[] = [
+  { value: "AT", label: "AT", flag: "🇦🇹" }, // Austria
+  { value: "BE", label: "BE", flag: "🇧🇪" }, // Belgium
+  { value: "BG", label: "BG", flag: "🇧🇬" }, // Bulgaria
+  { value: "CA", label: "CA", flag: "🇨🇦" }, // Canada
+  { value: "HR", label: "HR", flag: "🇭🇷" }, // Croatia
+  { value: "CY", label: "CY", flag: "🇨🇾" }, // Cyprus
+  { value: "CZ", label: "CZ", flag: "🇨🇿" }, // Czech Republic
+  { value: "DK", label: "DK", flag: "🇩🇰" }, // Denmark
+  { value: "EE", label: "EE", flag: "🇪🇪" }, // Estonia
+  { value: "FI", label: "FI", flag: "🇫🇮" }, // Finland
+  { value: "FR", label: "FR", flag: "🇫🇷" }, // France
+  { value: "GR", label: "GR", flag: "🇬🇷" }, // Greece
+  { value: "HU", label: "HU", flag: "🇭🇺" }, // Hungary
+  { value: "IE", label: "IE", flag: "🇮🇪" }, // Ireland
+  { value: "IT", label: "IT", flag: "🇮🇹" }, // Italy
+  { value: "LT", label: "LT", flag: "🇱🇹" }, // Lithuania
+  { value: "LV", label: "LV", flag: "🇱🇻" }, // Latvia
+  { value: "LU", label: "LU", flag: "🇱🇺" }, // Luxembourg
+  { value: "MT", label: "MT", flag: "🇲🇹" }, // Malta
+  { value: "NL", label: "NL", flag: "🇳🇱" }, // Netherlands
+  { value: "PL", label: "PL", flag: "🇵🇱" }, // Poland
+  { value: "PT", label: "PT", flag: "🇵🇹" }, // Portugal
+  { value: "RO", label: "RO", flag: "🇷🇴" }, // Romania
+  { value: "SK", label: "SK", flag: "🇸🇰" }, // Slovakia
+  { value: "SI", label: "SI", flag: "🇸🇮" }, // Slovenia
+  { value: "ES", label: "ES", flag: "🇪🇸" }, // Spain
+  { value: "SE", label: "SE", flag: "🇸🇪" }, // Sweden
+  { value: "UK", label: "UK", flag: "🇬🇧" }, // United Kingdom
+  { value: "US", label: "US", flag: "🇺🇸" }, // United States
+];
 
 export function MedicationSearchForm() {
-  const [searchResults, setSearchResults] = useState<DrugsApiResponse[]>([]);
-  const [value, setValue] = useState("");
-  const router = useRouter();
 
-  function handleSuggestionChosen(suggestion: Suggestion) {
-    clog("Selected suggestion:", suggestion);
-    router.push(`/medication-search/${suggestion.id}`);
+  const form = useForm<SearchFormSchema>({
+    resolver: zodResolver(searchFormSchema),
+    defaultValues: {
+      country: "",
+      name: ""
+    },
+  });
+
+  console.log(form.watch())
+
+  async function searchMedication(formData: SearchFormSchema) {
+    // const result = await DrugService.search({
+    //   country: formData.country,
+    //   name: formData.name,
+    // });
+    // if (result.status === 201) {
+    //   console.log('y')
+    // }
+    console.log('')
   }
 
-  function handleOnChange(value: string) {
-    clog("Value:", value);
-    setValue(value);
-  }
-
-  async function handleOnSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    clog("Form submitted with value:", value);
-    const results = await DrugService.search(value);
-    setSearchResults(results);
-  }
+  const FlagWithLabel = ({ flag, label }: { flag: string; label: string }) => (
+    <div className="flex items-center gap-2">
+      <span className="text-xl">{flag}</span>
+      <span>{label}</span>
+    </div>
+  );
 
   return (
     <>
@@ -42,37 +99,102 @@ export function MedicationSearchForm() {
             <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none text-indigo-800">
               Medication Search
             </h1>
-            <p className="max-w-[600px] text-muted-foreground md:text-xl">
-              Find international equivalents by searching for a medication
-              below.
+            <p className="max-w-[600px] text-muted-foreground md:text-lg">
+              Select your country and enter your medication name
             </p>
           </div>
-          <form
-            onSubmit={handleOnSubmit}
-            className="flex gap-2 max-md:flex-col"
-          >
-            <div className="flex-1 relative">
-              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-              <AutoSuggestInput
-                loadSuggestions={DrugService.searchSuggestions}
-                onChosen={handleSuggestionChosen}
-                onChange={handleOnChange}
-                placeholder="Search for a medication..."
-                className="bg-background"
-                minChars={3}
-                debounceTime={300}
-              />
-            </div>
-            <Button
-              variant="defaultIndigo"
-              type="submit"
-              // disabled={!hasSuggestions || value.length < 3}
+          <Form {...form}>
+            <form
+              onSubmit={form.handleSubmit(searchMedication)}
+              className="flex gap-2 max-md:flex-col mt-4 justify-between"
             >
-              Search
-            </Button>
-          </form>
+              <div className="w-[25%]">
+                  <FormField
+                    control={form.control}
+                    name="country"
+                    render={({ field }) => (
+                      <FormItem className="flex items-center gap-2">
+                        <FormLabel className="text-muted-foreground whitespace-nowrap">
+                          Country
+                        </FormLabel>
+                        <Select onValueChange={field.onChange} value={field.value}>
+                          <FormControl>
+                            <SelectTrigger className="w-full bg-white flex items-center gap-2">
+                              {field.value ? (
+                                <div className="flex items-center gap-2">
+                                  <span className="text-xl">
+                                    {[...otherOptions, ...countryOptions].find(
+                                      (c) => c.value === field.value
+                                    )?.flag || "🌐"}
+                                  </span>
+                                  <span>
+                                    {[...otherOptions, ...countryOptions].find(
+                                      (c) => c.value === field.value
+                                    )?.label || ""}
+                                  </span>
+                                </div>
+                              ) : (
+                                <span>Select...</span>
+                              )}
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <div className="max-h-[300px] overflow-y-auto">
+                              <div className="font-medium text-sm px-2 py-1">Groups</div>
+                                {otherOptions.map((country) => (
+                                  <SelectItem key={country.value} value={country.value}> 
+                                    <FlagWithLabel flag={country.flag} label={country.label} />
+                                  </SelectItem>
+                                ))}
+                              
+                              <SelectSeparator />
+                              
+                              <div className="font-medium text-sm px-2 py-1">Countries</div>
+                              {countryOptions.map((country) => (
+                                <SelectItem key={country.value} value={country.value} data-tooltip={country.value} >
+                                  <FlagWithLabel flag={country.flag} label={country.label} />
+                                </SelectItem>
+                              ))}
+                            </div>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+              </div>
+
+              <div className="w-[65%]">
+                <FormField
+                  control={form.control}
+                  name="name"
+                  render={({ field }) => (
+                    <FormItem className="flex text-sm h-full">
+                      <FormLabel className="text-muted-foreground ">
+                        Name
+                      </FormLabel>
+                      <FormControl>
+                        <Input className="h-[40px] bg-white" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              <Button
+                variant="defaultIndigo"
+                type="submit"
+                className="w-[10%]"
+                // disabled={!hasSuggestions || value.length < 3}
+              >
+                Search
+              </Button>
+            </form>
+          </Form>
         </div>
-        <div className="lg:w-4/6 xl:w-3/6 mx-auto space-y-5">
+        {/* <div className="lg:w-4/6 xl:w-3/6 mx-auto space-y-5">
           {searchResults.map((item) => (
             <SearchResultItem
               key={item.drug_id}
@@ -81,7 +203,7 @@ export function MedicationSearchForm() {
               drug_code={item.drug_code}
             />
           ))}
-        </div>
+        </div> */}
       </section>
     </>
   );
