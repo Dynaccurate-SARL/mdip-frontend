@@ -14,11 +14,11 @@ import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger } fro
 
 const searchFormSchema = z.object({
   country: z.string(),
-  name: z.string().trim().min(3, "Required"),
-  // limit?
+  //name: z.string().trim().min(3, "Required"),
+  name: z.string()
 });
 
-type SearchFormSchema = z.infer<typeof searchFormSchema>;
+export type SearchFormSchema = z.infer<typeof searchFormSchema>;
 
 type CountryOption = {
   value: string;
@@ -74,14 +74,16 @@ export function MedicationSearchForm() {
   console.log(form.watch())
 
   async function searchMedication(formData: SearchFormSchema) {
-    // const result = await DrugService.search({
-    //   country: formData.country,
-    //   name: formData.name,
-    // });
-    // if (result.status === 201) {
-    //   console.log('y')
-    // }
-    console.log('')
+    const result1 = await DrugService.getDrugByCountry(formData);
+    console.log(result1)
+    if (result1.length > 0) {
+      console.log('list')
+      // const params = result1.map
+      // const result2 = await DrugService.drugById('');
+    } else {
+      console.log('empty')
+      // push to medication not found page
+    }
   }
 
   const FlagWithLabel = ({ flag, label }: { flag: string; label: string }) => (
