@@ -8,7 +8,7 @@ import { Card } from "@/components/ui/card";
 import { MappingItem } from "./mapping-item";
 import Flag from "react-world-flags";
 import { CountryType } from "@/services/catalogs";
-import { DrugMapping } from "@/services/mapping";
+import { CentralDrugMappingDto, DrugMapping } from "@/services/mapping";
 import { countryNames } from "@/services/catalogs";
 
 
@@ -17,7 +17,7 @@ export function CategoryItem({
   mappings,
 }: {
   country: CountryType;
-  mappings: DrugMapping[];
+  mappings: CentralDrugMappingDto[];
 }) {
   return (
     <>

@@ -1,7 +1,6 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import React, { useState } from "react";
-import { useRouter } from "next/navigation";
 import { DrugsApiResponse, DrugService } from "@/services/drugs";
 import { Input } from "@/components/ui/input";
 import { z } from "zod";
@@ -14,8 +13,7 @@ import SearchResultItem from "./search-result-item";
 
 const searchFormSchema = z.object({
   country: z.string(),
-  //name: z.string().trim().min(3, "Required"),
-  name: z.string()
+  name: z.string().trim()
 });
 
 export type SearchFormSchema = z.infer<typeof searchFormSchema>;
@@ -64,8 +62,6 @@ const countryOptions: CountryOption[] = [
 export function MedicationSearchForm() {
   const [hasCountrySelected, setHasCountrySelected] = useState(false);
   const [searchResults, setSearchResults] = useState<DrugsApiResponse[] | "">("");
-
-  const router = useRouter();
 
   const form = useForm<SearchFormSchema>({
     resolver: zodResolver(searchFormSchema),

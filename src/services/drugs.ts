@@ -6,6 +6,16 @@ export interface DrugsApiResponse {
   drug_code: string;
 }
 
+export type DrugByIdResponse = {
+  id: string;
+  catalog_id: string;
+  country: string;
+  mapping_parents: string[];
+  drug_code: string;
+  drug_name: string;
+  properties: object;
+};
+
 type SearchDrugsPayload = {
   name: string;
   country: string;
@@ -39,8 +49,7 @@ async function searchDrugs(payload: SearchDrugsPayload) {
 }
 
 async function getDrugById(drug_id: string) {
-  const response = await api(`/drugs/${drug_id}`);
-  if (!response.ok) return [];
+  const response = await api<DrugByIdResponse>(`/drugs/${drug_id}`);
   return await response.json();
 }
 

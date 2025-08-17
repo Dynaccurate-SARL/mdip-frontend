@@ -29,7 +29,7 @@ export interface DrugMapping {
   country: CountryType;
 }
 
-interface CentralDrugMappingDto {
+export interface CentralDrugMappingDto {
   drug: {
     id: string;
     drug_name: string;
