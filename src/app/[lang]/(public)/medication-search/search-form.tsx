@@ -1,9 +1,8 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import React from "react";
-import SearchResultItem from "./search-result-item";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { DrugsApiResponse, DrugService } from "@/services/drugs";
+import { DrugService } from "@/services/drugs";
 import { Input } from "@/components/ui/input";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
@@ -62,6 +61,9 @@ const countryOptions: CountryOption[] = [
 ];
 
 export function MedicationSearchForm() {
+  const [hasCountrySelected, setHasCountrySelected] = useState(false);
+
+  const router = useRouter();
 
   const form = useForm<SearchFormSchema>({
     resolver: zodResolver(searchFormSchema),
@@ -70,6 +72,9 @@ export function MedicationSearchForm() {
       name: ""
     },
   });
+
+  const nameValue = form.watch("name");
+  const hasMin3Letters = nameValue.length >= 3;
 
   console.log(form.watch())
 
@@ -111,73 +116,82 @@ export function MedicationSearchForm() {
               className="flex gap-2 max-md:flex-col mt-4 justify-between"
             >
               <div className="w-[25%]">
-                  <FormField
-                    control={form.control}
-                    name="country"
-                    render={({ field }) => (
-                      <FormItem className="flex items-center gap-2">
-                        <FormLabel className="text-muted-foreground whitespace-nowrap">
-                          Country
-                        </FormLabel>
-                        <Select onValueChange={field.onChange} value={field.value}>
-                          <FormControl>
-                            <SelectTrigger className="w-full bg-white flex items-center gap-2">
-                              {field.value ? (
-                                <div className="flex items-center gap-2">
-                                  <span className="text-xl">
-                                    {[...otherOptions, ...countryOptions].find(
-                                      (c) => c.value === field.value
-                                    )?.flag || "🌐"}
-                                  </span>
-                                  <span>
-                                    {[...otherOptions, ...countryOptions].find(
-                                      (c) => c.value === field.value
-                                    )?.label || ""}
-                                  </span>
-                                </div>
-                              ) : (
-                                <span>Select...</span>
-                              )}
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            <div className="max-h-[300px] overflow-y-auto">
-                              <div className="font-medium text-sm px-2 py-1">Groups</div>
-                                {otherOptions.map((country) => (
-                                  <SelectItem key={country.value} value={country.value}> 
-                                    <FlagWithLabel flag={country.flag} label={country.label} />
-                                  </SelectItem>
-                                ))}
-                              
-                              <SelectSeparator />
-                              
-                              <div className="font-medium text-sm px-2 py-1">Countries</div>
-                              {countryOptions.map((country) => (
-                                <SelectItem key={country.value} value={country.value} data-tooltip={country.value} >
+                <FormField
+                  control={form.control}
+                  name="country"
+                  render={({ field }) => (
+                    <FormItem className="flex items-center gap-2">
+                      <FormLabel className="text-muted-foreground whitespace-nowrap">
+                        Country
+                      </FormLabel>
+                      <Select 
+                        onValueChange={(value) => {
+                          field.onChange(value); 
+                          setHasCountrySelected(!!value); 
+                        }}  
+                        value={field.value}
+                      >
+                        <FormControl>
+                          <SelectTrigger className="w-full bg-white flex items-center gap-2">
+                            {field.value ? (
+                              <div className="flex items-center gap-2">
+                                <span className="text-xl">
+                                  {[...otherOptions, ...countryOptions].find(
+                                    (c) => c.value === field.value
+                                  )?.flag || "🌐"}
+                                </span>
+                                <span>
+                                  {[...otherOptions, ...countryOptions].find(
+                                    (c) => c.value === field.value
+                                  )?.label || ""}
+                                </span>
+                              </div>
+                            ) : (
+                              <span>Select...</span>
+                            )}
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <div className="max-h-[300px] overflow-y-auto">
+                            <div className="font-medium text-sm px-2 py-1">Groups</div>
+                              {otherOptions.map((country) => (
+                                <SelectItem key={country.value} value={country.value}> 
                                   <FlagWithLabel flag={country.flag} label={country.label} />
                                 </SelectItem>
                               ))}
-                            </div>
-                          </SelectContent>
-                        </Select>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
+                            
+                            <SelectSeparator />
+                            
+                            <div className="font-medium text-sm px-2 py-1">Countries</div>
+                            {countryOptions.map((country) => (
+                              <SelectItem key={country.value} value={country.value} data-tooltip={country.value} >
+                                <FlagWithLabel flag={country.flag} label={country.label} />
+                              </SelectItem>
+                            ))}
+                          </div>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
               </div>
 
               <div className="w-[65%]">
                 <FormField
                   control={form.control}
                   name="name"
+                  disabled={!hasCountrySelected}
                   render={({ field }) => (
                     <FormItem className="flex text-sm h-full">
                       <FormLabel className="text-muted-foreground ">
                         Name
                       </FormLabel>
                       <FormControl>
-                        <Input className="h-[40px] bg-white" {...field} />
+                        <Input 
+                          className="h-[40px] bg-white disabled:bg-slate-50" 
+                          {...field} 
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -189,7 +203,7 @@ export function MedicationSearchForm() {
                 variant="defaultIndigo"
                 type="submit"
                 className="w-[10%]"
-                // disabled={!hasSuggestions || value.length < 3}
+                disabled={!hasMin3Letters}
               >
                 Search
               </Button>
