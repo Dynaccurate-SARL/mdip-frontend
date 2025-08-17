@@ -1,14 +1,15 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { DrugService } from "@/services/drugs";
+import { DrugsApiResponse, DrugService } from "@/services/drugs";
 import { Input } from "@/components/ui/input";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger } from "@/components/ui/select";
+import SearchResultItem from "./search-result-item";
 
 
 const searchFormSchema = z.object({
@@ -62,6 +63,7 @@ const countryOptions: CountryOption[] = [
 
 export function MedicationSearchForm() {
   const [hasCountrySelected, setHasCountrySelected] = useState(false);
+  const [searchResults, setSearchResults] = useState<DrugsApiResponse[] | "">("");
 
   const router = useRouter();
 
@@ -76,18 +78,13 @@ export function MedicationSearchForm() {
   const nameValue = form.watch("name");
   const hasMin3Letters = nameValue.length >= 3;
 
-  console.log(form.watch())
-
   async function searchMedication(formData: SearchFormSchema) {
     const result1 = await DrugService.getDrugByCountry(formData);
     console.log(result1)
     if (result1.length > 0) {
-      console.log('list')
-      // const params = result1.map
-      // const result2 = await DrugService.drugById('');
+      setSearchResults(result1)
     } else {
-      console.log('empty')
-      // push to medication not found page
+      setSearchResults([])
     }
   }
 
@@ -100,7 +97,7 @@ export function MedicationSearchForm() {
 
   return (
     <>
-      <section className="w-full py-12 my-auto space-y-16">
+      <section className="w-full py-12 my-[30px] space-y-12">
         <div className="flex w-full lg:w-4/6 xl:w-3/6 mx-auto text-center flex-col justify-center space-y-4 px-4 md:px-6">
           <div className="flex flex-col items-center gap-y-2">
             <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none text-indigo-800">
@@ -210,16 +207,22 @@ export function MedicationSearchForm() {
             </form>
           </Form>
         </div>
-        {/* <div className="lg:w-4/6 xl:w-3/6 mx-auto space-y-5">
-          {searchResults.map((item) => (
+        <div className="lg:w-4/6 xl:w-3/6 mx-auto space-y-5">
+          {Array.isArray(searchResults) && searchResults.length > 0 && (
+            searchResults.map((item) => (
             <SearchResultItem
               key={item.drug_id}
               id={item.drug_id}
               drug_name={item.drug_name}
               drug_code={item.drug_code}
             />
-          ))}
-        </div> */}
+          )))}
+          {Array.isArray(searchResults) && searchResults.length === 0 && (
+            <div className="border rounded-lg p-4 bg-white text-slate-600">
+              Medication not found.
+            </div>
+          )}
+        </div>
       </section>
     </>
   );
