@@ -3,7 +3,7 @@ import { BookCheck, Boxes, DatabaseZap, Share2, Webhook } from "lucide-react";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Technologies | MDID",
+    title: "Technologies | MDIP",
     description: "Technologies used in the MDIP project.",
   };
 }

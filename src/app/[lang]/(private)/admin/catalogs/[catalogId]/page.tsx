@@ -18,12 +18,12 @@ export async function generateMetadata({
 
   if (!catalog) {
     return {
-      title: "Catalog not Found | MDID",
+      title: "Catalog not Found | MDIP",
     };
   }
 
   return {
-    title: `${catalog.name} - v${catalog.version} | MDID`,
+    title: `${catalog.name} - v${catalog.version} | MDIP`,
   };
 }
 

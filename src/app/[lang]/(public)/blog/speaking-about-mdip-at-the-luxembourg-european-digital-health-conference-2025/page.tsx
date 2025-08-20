@@ -6,7 +6,7 @@ import { ArticleHeader } from "../article-header";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Blog - Speaking about MDIP | MDID",
+    title: "Blog - Speaking about MDIP | MDIP",
     description:
       "Speaking about MDIP at the Luxembourg European Digital Health Conference 2025",
   };

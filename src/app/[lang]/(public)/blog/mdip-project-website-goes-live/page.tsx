@@ -5,7 +5,7 @@ import { ArticleHeader } from "../article-header";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Blog - MDIP Project Website goes live! | MDID",
+    title: "Blog - MDIP Project Website goes live! | MDIP",
     description: "MDIP Project Website goes live!",
   };
 }
