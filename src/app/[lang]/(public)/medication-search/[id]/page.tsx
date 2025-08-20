@@ -32,10 +32,10 @@ export default async function MedicationMappingDetails({
   searchParams, 
 }: {
   params: Promise<{ id: string }>;
-  searchParams: { country?: string };
+  searchParams: Promise<{ country?: string }>;
 }) {
   const { id } = await params;
-  const { country } = searchParams; 
+  const { country } = await searchParams; 
   
   const drugData = await DrugService.getDrugById(id);
 
