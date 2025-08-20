@@ -6,7 +6,7 @@ import { CategoryItem } from "./category-item";
 import { MappingService } from "@/services/mapping";
 import { CountryType } from "@/services/catalogs";
 import { textNormalize } from "@/lib/utils";
-import { DrugByIdResponse, DrugService } from "@/services/drugs";
+import { DrugService } from "@/services/drugs";
 
 export async function generateMetadata({
   params,
@@ -14,19 +14,13 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const data = await MappingService.getById(id);
+  const data = await DrugService.getDrugById(id);
 
-  if (!data) {
-    return {
-      title: "Medication not Found | MDID",
-    };
-  }
-
-  const formattedName = data.drug.drug_name.split(" ")[0];
+  const formattedName = data.drug_name
 
   return {
     title: `${formattedName} | MDID`,
-    description: `${data.drug.drug_code} - ${data.drug.drug_name}`,
+    description: `${data.drug_code} - ${data.drug_name}`,
   };
 }
 
@@ -42,10 +36,12 @@ export default async function MedicationMappingDetails({
   const parentMappings = drugData.mapping_parents?.length > 0
     ? await Promise.all(
         drugData.mapping_parents.map(parentId => 
-          MappingService.getById(parentId).catch(() => null)
+          MappingService.getById(parentId).catch(() => undefined)
         )
       )
-    : null;
+    : []
+
+  console.log(parentMappings)
 
   return (
     <div className="flex-1 flex py-8 flex-col mx-auto container bg-white/85 shadow-md">
@@ -60,32 +56,38 @@ export default async function MedicationMappingDetails({
           </Badge>
         }
         <Badge variant="outline" className="text-sm">
-          {drugData.drug_code}
+          <div className="text-xs text-muted-foreground">Code:</div> {drugData.drug_code}
         </Badge>
       </div>
       <DataTreeView
+        title="Properties"
         data={drugData?.properties}
         className="mt-4"
       />
 
       {/* Mappings */}
       <p className="text-blue-500 text-md font-bold mt-6 mb-2">
-        Mappings
+        Other countries equivalents
       </p>
 
-      {parentMappings ? (
+      {parentMappings[0] ? (
         <>
-        <Accordion type="multiple" className="flex flex-col gap-y-2 w-full">
-          {Object.entries(parentMappings).map(([countryCode, items]) => {
-            return (
-              <CategoryItem
-                key={countryCode}
-                country={countryCode as CountryType}
-                mappings={items}
-              />
-            );
-          })}
-        </Accordion>
+          {Object.entries(parentMappings[0].mappings).map(([countryCode, mappingsArray]) => 
+            mappingsArray.map((mappingItem, index) => (
+              <div key={`${countryCode}-${index}`}>
+                <Accordion
+                  type="multiple"
+                  className="flex flex-col gap-y-2 w-full mt-3"
+                >
+                  <CategoryItem
+                    key={`${countryCode}-${index}`}
+                    country={countryCode as CountryType}
+                    mapping={mappingItem} 
+                  />
+                </Accordion>
+              </div>
+            ))
+          )}
         </>
       ) : (
         <div className="text-sm text-slate-500">

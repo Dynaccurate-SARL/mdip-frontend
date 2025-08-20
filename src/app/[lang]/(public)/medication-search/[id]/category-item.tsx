@@ -8,38 +8,46 @@ import { Card } from "@/components/ui/card";
 import { MappingItem } from "./mapping-item";
 import Flag from "react-world-flags";
 import { CountryType } from "@/services/catalogs";
-import { CentralDrugMappingDto, DrugMapping } from "@/services/mapping";
+import { DrugMapping } from "@/services/mapping";
 import { countryNames } from "@/services/catalogs";
+import { DataTreeView } from "@/components/tree-view/data-tree-view";
 
 
 export function CategoryItem({
   country,
-  mappings,
+  mapping,
 }: {
   country: CountryType;
-  mappings: CentralDrugMappingDto[];
+  mapping: DrugMapping;
 }) {
+
   return (
     <>
       <Card className="px-3 py-0 rounded-sm border-1 border-slate-300 shadow-none">
         <AccordionItem value={country}>
-          <AccordionTrigger>
-            <div className="flex gap-3 items-center">
-              <Flag
-                code={country}
-                height={16}
-                width={36}
-                className="rounded-xs"
-              />
-              {countryNames[country]} ({country})
+          <AccordionTrigger className="cursor-pointer no-underline hover:no-underline">
+            <div className="flex flex-col gap-3 w-full h-full">
+              <div className="flex gap-x-2 text-xs text-muted-foreground items-center">
+                <Flag
+                  code={country}
+                  height={16}
+                  width={36}
+                  className="rounded-xs"
+                />
+                <div>{countryNames[country]} ({country})</div>
+              </div>
+              {mapping.drug_name}
             </div>
           </AccordionTrigger>
-          <AccordionContent>
-            <Accordion type="multiple" className="w-full space-y-4">
-              {mappings.map((mapping) => (
-                <MappingItem key={mapping.id} mapping={mapping} />
-              ))}
-            </Accordion>
+          <AccordionContent className="flex flex-col gap-y-3 text-xs">
+            <div>Drug code: {mapping.drug_code}</div>
+            <div>Drug ID: {mapping.id}</div>
+            <DataTreeView
+              title="Properties"
+              data={mapping.properties}
+              className="mt-2"
+            />
+
           </AccordionContent>
         </AccordionItem>
       </Card>

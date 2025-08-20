@@ -188,30 +188,30 @@ export function DataTreeView({
   }, [treeItems, searchTerm]);
 
   return (
-    <div className={twMerge("border-1 border-slate-300 shadow-none rounded-md py-2 px-4", className)}>
-      <div>
-        <div className="flex items-center justify-between">
-          <div>
-            {title && <div>{title}</div>}
-            {description && <div>{description}</div>}
-          </div>
+    <div className={twMerge("border-1 border-slate-300 shadow-none rounded-md pb-2", className)}>
+
+      <div className="flex relative justify-between bg-slate-100 p-3 rounded-t-md">
+        <div className="flex flex-col justify-center w-1/2 ml-1">
+          {title && <div className="text-md font-semibold text-blue-400">{title}</div>}
+          {description && <div>{description}</div>}
         </div>
-        <div className="relative mt-2">
-          <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+        <div className="flex w-1/4 relative">
+          <Search className="absolute left-2 top-2.5 h-5 w-5 text-muted-foreground" />
           <Input
             placeholder="Filter by name..."
-            className="pl-8 border-1 border-slate-300"
+            className="pl-9 border-1 border-slate-300 bg-white text-sm placeholder:text-xs"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
       </div>
+
       <div className={cn("overflow-x-auto")}>
         {filteredItems.length > 0 ? (
           <TreeView
             items={filteredItems}
             defaultExpandedIds={expandedIds}
-            className="max-h-[500px] overflow-y-auto pr-2 min-w-fit mt-2"
+            className="max-h-[250px] overflow-y-auto pr-2 min-w-fit mt-2"
           />
         ) : (
           <div className="text-center py-8 text-muted-foreground mt-2">

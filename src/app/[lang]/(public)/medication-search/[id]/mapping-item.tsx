@@ -9,6 +9,7 @@ import { DataTreeView } from "@/components/tree-view/data-tree-view";
 import { DrugMapping } from "@/services/mapping";
 import { textNormalize } from "@/lib/utils";
 
+
 export function MappingItem({ mapping }: { mapping: DrugMapping }) {
   return (
     <Card className="px-3 py-0 rounded-sm border-1 border-slate-300 shadow-none">
