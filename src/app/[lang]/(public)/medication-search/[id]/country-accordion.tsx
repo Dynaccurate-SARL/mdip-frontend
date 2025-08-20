@@ -11,6 +11,7 @@ import { DrugMapping } from "@/services/mapping";
 import { countryNames } from "@/services/catalogs";
 import { DataTreeView } from "@/components/tree-view/data-tree-view";
 import { Accordion } from "@/components/ui/accordion";
+import { cn } from "@/lib/utils";
 
 export function CountryAccordion({
   country,
@@ -21,7 +22,13 @@ export function CountryAccordion({
 }) {
   return (
     <AccordionItem value={country}>
-      <AccordionTrigger className="border rounded-md cursor-pointer no-underline hover:no-underline p-4">
+      <AccordionTrigger 
+        className={cn(
+          "border cursor-pointer no-underline hover:no-underline p-4",
+          "data-[state=closed]:rounded-b-md", 
+          "data-[state=open]:rounded-b-none" 
+        )}
+      >
         <div className="flex items-center gap-3 w-full">
           <Flag
             code={country === "UK" ? "GBR" : country} //fix
@@ -38,7 +45,7 @@ export function CountryAccordion({
         </div>
       </AccordionTrigger>
       <AccordionContent>
-        <Accordion type="multiple" className="flex flex-col gap-2 mt-2">
+        <Accordion type="multiple" className="p-2 border-x border-b rounded-b-md flex flex-col gap-2 bg-slate-100">
           {mappings.map((mapping, index) => (
             <Card key={mapping.id} className="px-3 py-2 rounded-sm border-1 border-slate-200 shadow-none">
               <AccordionItem value={mapping.id}>
@@ -51,7 +58,7 @@ export function CountryAccordion({
                   <DataTreeView
                     title="Properties"
                     data={mapping.properties}
-                    className="mt-2"
+                    className=""
                   />
                 </AccordionContent>
               </AccordionItem>
