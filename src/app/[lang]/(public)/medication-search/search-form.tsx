@@ -1,14 +1,16 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import React, { useState } from "react";
+import React, { CSSProperties, useState } from "react";
 import { DrugsApiResponse, DrugService } from "@/services/drugs";
 import { Input } from "@/components/ui/input";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger } from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
 import SearchResultItem from "./search-result-item";
+import Flag from "react-world-flags";
+import { JSX } from "react/jsx-runtime";
 
 
 const searchFormSchema = z.object({
@@ -18,45 +20,138 @@ const searchFormSchema = z.object({
 
 export type SearchFormSchema = z.infer<typeof searchFormSchema>;
 
-type CountryOption = {
+interface CountryOption {
   value: string;
-  label: string;
-  flag: string; 
+  flag: JSX.Element;
+}
+
+const flagStyle: CSSProperties = { 
+  width: '20px', 
+  height: '15px', 
+  objectFit: 'cover' as const 
 };
 
-const otherOptions: CountryOption[] = [
-  { value: "EU", label: "EU", flag: "🇪🇺" },
-];
 const countryOptions: CountryOption[] = [
-  { value: "AT", label: "AT", flag: "🇦🇹" }, // Austria
-  { value: "BE", label: "BE", flag: "🇧🇪" }, // Belgium
-  { value: "BG", label: "BG", flag: "🇧🇬" }, // Bulgaria
-  { value: "CA", label: "CA", flag: "🇨🇦" }, // Canada
-  { value: "HR", label: "HR", flag: "🇭🇷" }, // Croatia
-  { value: "CY", label: "CY", flag: "🇨🇾" }, // Cyprus
-  { value: "CZ", label: "CZ", flag: "🇨🇿" }, // Czech Republic
-  { value: "DK", label: "DK", flag: "🇩🇰" }, // Denmark
-  { value: "EE", label: "EE", flag: "🇪🇪" }, // Estonia
-  { value: "FI", label: "FI", flag: "🇫🇮" }, // Finland
-  { value: "FR", label: "FR", flag: "🇫🇷" }, // France
-  { value: "GR", label: "GR", flag: "🇬🇷" }, // Greece
-  { value: "HU", label: "HU", flag: "🇭🇺" }, // Hungary
-  { value: "IE", label: "IE", flag: "🇮🇪" }, // Ireland
-  { value: "IT", label: "IT", flag: "🇮🇹" }, // Italy
-  { value: "LT", label: "LT", flag: "🇱🇹" }, // Lithuania
-  { value: "LV", label: "LV", flag: "🇱🇻" }, // Latvia
-  { value: "LU", label: "LU", flag: "🇱🇺" }, // Luxembourg
-  { value: "MT", label: "MT", flag: "🇲🇹" }, // Malta
-  { value: "NL", label: "NL", flag: "🇳🇱" }, // Netherlands
-  { value: "PL", label: "PL", flag: "🇵🇱" }, // Poland
-  { value: "PT", label: "PT", flag: "🇵🇹" }, // Portugal
-  { value: "RO", label: "RO", flag: "🇷🇴" }, // Romania
-  { value: "SK", label: "SK", flag: "🇸🇰" }, // Slovakia
-  { value: "SI", label: "SI", flag: "🇸🇮" }, // Slovenia
-  { value: "ES", label: "ES", flag: "🇪🇸" }, // Spain
-  { value: "SE", label: "SE", flag: "🇸🇪" }, // Sweden
-  { value: "UK", label: "UK", flag: "🇬🇧" }, // United Kingdom
-  { value: "US", label: "US", flag: "🇺🇸" }, // United States
+  { 
+    value: "EU", 
+    flag: <Flag code="EU" style={flagStyle} /> 
+  },
+  { 
+    value: "AT", 
+    flag: <Flag code="AUT" style={flagStyle} /> 
+  },
+  { 
+    value: "BE", 
+    flag: <Flag code="BEL" style={flagStyle} /> 
+  },
+  { 
+    value: "BG", 
+    flag: <Flag code="BGR" style={flagStyle} /> 
+  },
+  { 
+    value: "CA", 
+    flag: <Flag code="CAN" style={flagStyle} /> 
+  },
+  { 
+    value: "HR", 
+    flag: <Flag code="HRV" style={flagStyle} /> 
+  },
+  { 
+    value: "CY", 
+    flag: <Flag code="CYP" style={flagStyle} /> 
+  },
+  { 
+    value: "CZ", 
+    flag: <Flag code="CZE" style={flagStyle} /> 
+  },
+  { 
+    value: "DK", 
+    flag: <Flag code="DNK" style={flagStyle} /> 
+  },
+  { 
+    value: "EE", 
+    flag: <Flag code="EST" style={flagStyle} /> 
+  },
+  { 
+    value: "FI", 
+    flag: <Flag code="FIN" style={flagStyle} /> 
+  },
+  { 
+    value: "FR", 
+    flag: <Flag code="FRA" style={flagStyle} /> 
+  },
+  { 
+    value: "GR", 
+    flag: <Flag code="GRC" style={flagStyle} /> 
+  },
+  { 
+    value: "HU", 
+    flag: <Flag code="HUN" style={flagStyle} /> 
+  },
+  { 
+    value: "IE", 
+    flag: <Flag code="IRL" style={flagStyle} /> 
+  },
+  { 
+    value: "IT", 
+    flag: <Flag code="ITA" style={flagStyle} /> 
+  },
+  { 
+    value: "LT", 
+    flag: <Flag code="LTU" style={flagStyle} /> 
+  },
+  { 
+    value: "LV", 
+    flag: <Flag code="LVA" style={flagStyle} /> 
+  },
+  { 
+    value: "LU", 
+    flag: <Flag code="LUX" style={flagStyle} /> 
+  },
+  { 
+    value: "MT", 
+    flag: <Flag code="MLT" style={flagStyle} /> 
+  },
+  { 
+    value: "NL", 
+    flag: <Flag code="NLD" style={flagStyle} /> 
+  },
+  { 
+    value: "PL", 
+    flag: <Flag code="POL" style={flagStyle} /> 
+  },
+  { 
+    value: "PT", 
+    flag: <Flag code="PRT" style={flagStyle} /> 
+  },
+  { 
+    value: "RO", 
+    flag: <Flag code="ROU" style={flagStyle} /> 
+  },
+  { 
+    value: "SK", 
+    flag: <Flag code="SVK" style={flagStyle} /> 
+  },
+  { 
+    value: "SI", 
+    flag: <Flag code="SVN" style={flagStyle} /> 
+  },
+  { 
+    value: "ES", 
+    flag: <Flag code="ESP" style={flagStyle} /> 
+  },
+  { 
+    value: "SE", 
+    flag: <Flag code="SWE" style={flagStyle} /> 
+  },
+  { 
+    value: "UK", 
+    flag: <Flag code="GBR" style={flagStyle} /> 
+  },
+  { 
+    value: "US", 
+    flag: <Flag code="USA" style={flagStyle} /> 
+  }
 ];
 
 export function MedicationSearchForm() {
@@ -84,13 +179,6 @@ export function MedicationSearchForm() {
       setSearchResults([])
     }
   }
-
-  const FlagWithLabel = ({ flag, label }: { flag: string; label: string }) => (
-    <div className="flex items-center gap-2">
-      <span className="text-xl">{flag}</span>
-      <span>{label}</span>
-    </div>
-  );
 
   return (
     <>
@@ -130,14 +218,14 @@ export function MedicationSearchForm() {
                             {field.value ? (
                               <div className="flex items-center gap-2">
                                 <span className="text-xl">
-                                  {[...otherOptions, ...countryOptions].find(
+                                  {[...countryOptions].find(
                                     (c) => c.value === field.value
                                   )?.flag || "🌐"}
                                 </span>
                                 <span>
-                                  {[...otherOptions, ...countryOptions].find(
+                                  {[...countryOptions].find(
                                     (c) => c.value === field.value
-                                  )?.label || ""}
+                                  )?.value || ""}
                                 </span>
                               </div>
                             ) : (
@@ -147,19 +235,10 @@ export function MedicationSearchForm() {
                         </FormControl>
                         <SelectContent>
                           <div className="max-h-[300px] overflow-y-auto">
-                            <div className="font-medium text-sm px-2 py-1">Groups</div>
-                              {otherOptions.map((country) => (
-                                <SelectItem key={country.value} value={country.value}> 
-                                  <FlagWithLabel flag={country.flag} label={country.label} />
-                                </SelectItem>
-                              ))}
-                            
-                            <SelectSeparator />
-                            
                             <div className="font-medium text-sm px-2 py-1">Countries</div>
                             {countryOptions.map((country) => (
                               <SelectItem key={country.value} value={country.value} data-tooltip={country.value} >
-                                <FlagWithLabel flag={country.flag} label={country.label} />
+                                <span>{country.flag}</span> {country.value}
                               </SelectItem>
                             ))}
                           </div>
