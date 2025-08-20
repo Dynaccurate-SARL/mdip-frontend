@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { DataTreeView } from "@/components/tree-view/data-tree-view";
 import { Accordion } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
-import { CategoryItem } from "./category-item";
-import { MappingService } from "@/services/mapping";
+import { DrugMapping, MappingService } from "@/services/mapping";
 import { CountryType } from "@/services/catalogs";
 import { textNormalize } from "@/lib/utils";
 import { DrugService } from "@/services/drugs";
 import Flag from "react-world-flags";
+import { CountryAccordion } from "./country-accordion";
 
 
 export async function generateMetadata({
@@ -47,6 +47,21 @@ export default async function MedicationMappingDetails({
       )
     : [];
 
+  const groupedByCountry: Record<string, DrugMapping[]> = {};
+  
+  if (parentMappings[0]?.mappings) {
+    Object.entries(parentMappings[0].mappings).forEach(([countryCode, mappingsArray]) => {
+      if (country && countryCode === country) return; 
+      
+      if (!groupedByCountry[countryCode]) {
+        groupedByCountry[countryCode] = [];
+      }
+      groupedByCountry[countryCode].push(...mappingsArray);
+    });
+  }
+
+  console.log(groupedByCountry)
+
   return (
     <div className="flex-1 flex py-8 flex-col mx-auto container bg-white/85 shadow-md">
       {/* Drug Info */}
@@ -72,7 +87,6 @@ export default async function MedicationMappingDetails({
         <Badge variant="outline" className="text-sm">
           <div className="text-xs text-muted-foreground">Code:</div> {drugData.drug_code}
         </Badge>
-
       </div>
       <DataTreeView
         title="Properties"
@@ -85,30 +99,20 @@ export default async function MedicationMappingDetails({
         Other countries equivalents
       </p>
 
-      {parentMappings[0] ? (
-  <>
-    {Object.entries(parentMappings[0].mappings).map(([countryCode, mappingsArray]) => {
-      const filteredMappings = country 
-        ? mappingsArray.filter(mapping => mapping.country !== country)
-        : mappingsArray;
-      
-      return filteredMappings.map((mappingItem, index) => (
-        <div key={`${countryCode}-${index}`}>
-          <Accordion
-            type="multiple"
-            className="flex flex-col gap-y-2 w-full mt-3"
-          >
-            <CategoryItem
-              key={`${countryCode}-${index}`}
+      {Object.keys(groupedByCountry).length > 0 ? (
+        <Accordion
+          type="multiple"
+          className="flex flex-col gap-y-2 w-full mt-3"
+        >
+          {Object.entries(groupedByCountry).map(([countryCode, mappings]) => (
+            <CountryAccordion
+              key={countryCode}
               country={countryCode as CountryType}
-              mapping={mappingItem} 
+              mappings={mappings}
             />
-          </Accordion>
-        </div>
-      ));
-    })}
-      </>
-    ) : (
+          ))}
+        </Accordion>
+      ) : (
         <div className="text-sm text-slate-500">
           This drug does not have a Pharmacogenomics Flag, 
           and we don't provide further information about it.
