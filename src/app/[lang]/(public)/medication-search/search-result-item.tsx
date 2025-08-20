@@ -17,7 +17,7 @@ export default function SearchResultItem(props: {
           <Link
             target="_blank"
             href={`/medication-search/${props.id}?country=${props.country}`}
-            className="font-bold text-lg truncate hover:underline text-blue-500"
+            className="font-bold text-sm md:text-lg truncate hover:underline text-blue-500"
             title={drug_name}
           >
             {drug_name}
