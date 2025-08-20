@@ -1,11 +1,9 @@
 import {
-  Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Card } from "@/components/ui/card";
-import { MappingItem } from "./mapping-item";
 import Flag from "react-world-flags";
 import { CountryType } from "@/services/catalogs";
 import { DrugMapping } from "@/services/mapping";
