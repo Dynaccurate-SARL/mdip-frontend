@@ -26,14 +26,15 @@ export async function generateMetadata({
   };
 }
 
+
 export default async function MedicationMappingDetails({
   params,
   searchParams, 
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
   searchParams: { country?: string };
 }) {
-  const { id } = params;
+  const { id } = await params;
   const { country } = searchParams; 
   
   const drugData = await DrugService.getDrugById(id);
@@ -45,8 +46,6 @@ export default async function MedicationMappingDetails({
         )
       )
     : [];
-
-  console.log(parentMappings);
 
   return (
     <div className="flex-1 flex py-8 flex-col mx-auto container bg-white/85 shadow-md">
