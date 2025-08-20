@@ -9,6 +9,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger } from "@/components/ui/select";
 import SearchResultItem from "./search-result-item";
+import { CountryType } from "@/services/catalogs";
 
 
 const searchFormSchema = z.object({
@@ -62,6 +63,7 @@ const countryOptions: CountryOption[] = [
 export function MedicationSearchForm() {
   const [hasCountrySelected, setHasCountrySelected] = useState(false);
   const [searchResults, setSearchResults] = useState<DrugsApiResponse[] | "">("");
+  const [countrySearch, setCountrySearch] = useState<string | "">("");
 
   const form = useForm<SearchFormSchema>({
     resolver: zodResolver(searchFormSchema),
@@ -76,7 +78,7 @@ export function MedicationSearchForm() {
 
   async function searchMedication(formData: SearchFormSchema) {
     const result1 = await DrugService.getDrugByCountry(formData);
-    console.log(result1)
+    setCountrySearch(formData.country)
     if (result1.length > 0) {
       setSearchResults(result1)
     } else {
@@ -207,6 +209,7 @@ export function MedicationSearchForm() {
           {Array.isArray(searchResults) && searchResults.length > 0 && (
             searchResults.map((item) => (
             <SearchResultItem
+              country={countrySearch}
               key={item.drug_id}
               id={item.drug_id}
               drug_name={item.drug_name}
