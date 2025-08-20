@@ -35,6 +35,7 @@ export function DataTreeView({
   const [expandAll] = useState(false);
   const [treeItems, setTreeItems] = useState<TreeItem[]>([]);
   const [expandedIds, setExpandedIds] = useState<string[]>([]);
+  const [isLoading, setIsLoading] = useState(true); 
 
   // Convert data object to tree items format
   useEffect(() => {
@@ -120,6 +121,8 @@ export function DataTreeView({
       });
     };
 
+    setIsLoading(true); 
+    
     const rootItems = convertToTreeItems(data, "", true);
     setTreeItems(rootItems);
 
@@ -141,6 +144,12 @@ export function DataTreeView({
       // Only expand top-level items by default
       setExpandedIds(rootItems.map((item) => item.id));
     }
+
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 100);
+
+    return () => clearTimeout(timer);
   }, [data, expandAll]);
 
   // Filter tree items based on search term
@@ -207,7 +216,11 @@ export function DataTreeView({
       </div>
 
       <div className={cn("overflow-x-auto")}>
-        {filteredItems.length > 0 ? (
+        {isLoading ? ( 
+          <div className="text-center py-4 text-muted-foreground mt-2">
+            Loading data...
+          </div>
+        ) : filteredItems.length > 0 ? (
           <TreeView
             items={filteredItems}
             defaultExpandedIds={expandedIds}
