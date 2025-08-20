@@ -46,7 +46,7 @@ export function CountryAccordion({
       </AccordionTrigger>
       <AccordionContent>
         <Accordion type="multiple" className="p-2 border-x border-b rounded-b-md flex flex-col gap-2 bg-slate-100">
-          {mappings.map((mapping, index) => (
+          {mappings.map((mapping) => (
             <Card key={mapping.id} className="px-3 py-2 rounded-sm border-1 border-slate-200 shadow-none">
               <AccordionItem value={mapping.id}>
                 <AccordionTrigger className="py-2 text-sm cursor-pointer no-underline hover:no-underline">
