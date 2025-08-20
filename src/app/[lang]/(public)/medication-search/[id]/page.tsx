@@ -60,8 +60,6 @@ export default async function MedicationMappingDetails({
     });
   }
 
-  console.log(groupedByCountry)
-
   return (
     <div className="flex-1 flex py-8 flex-col mx-auto container bg-white/85 shadow-md">
       {/* Drug Info */}

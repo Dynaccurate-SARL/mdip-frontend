@@ -214,7 +214,7 @@ export function MedicationSearchForm() {
                         value={field.value}
                       >
                         <FormControl>
-                          <SelectTrigger className="w-full bg-white flex items-center gap-2">
+                          <SelectTrigger className="w-full bg-white border-slate-300 flex items-center gap-2">
                             {field.value ? (
                               <div className="flex items-center gap-2">
                                 <span className="text-xl">
@@ -262,7 +262,7 @@ export function MedicationSearchForm() {
                       </FormLabel>
                       <FormControl>
                         <Input 
-                          className="h-[40px] bg-white disabled:bg-slate-50" 
+                          className="h-[40px] bg-white disabled:bg-slate-50 border-slate-300" 
                           {...field} 
                         />
                       </FormControl>
