@@ -107,7 +107,7 @@ export function MedicationSearchForm() {
           <Form {...form}>
             <form
               onSubmit={form.handleSubmit(searchMedication)}
-              className="flex flex-col xl:flex-row gap-4 mt-4 items-end xl:justify-between "
+              className="flex flex-col xl:flex-row gap-4 mt-4 items-end xl:justify-between"
             >
               <div className="w-full xl:w-[30%]">
                 <FormField

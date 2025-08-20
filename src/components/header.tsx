@@ -19,7 +19,7 @@ function NavLinks({
       href={href}
       prefetch={prefetch}
       className={cn(
-        "flex flex-col justify-center items-center text-center h-full px-2 lg:px-3 font-medium",
+        "flex flex-col justify-center items-center text-center h-full lg:px-2 text-sm xl:px-3.5 font-medium",
         "text-muted-foreground transition-colors hover:text-sky-50 hover:bg-sky-500",
         className
       )}
@@ -45,7 +45,7 @@ export function Header() {
           />
 
           <h1 className="w-full md:w-56 text-lg font-bold text-sky-500 break-words">
-            Medications Data Interoperability Project
+            Medications Data Interoperability&nbsp;Project
           </h1>
         </Link>
 
@@ -53,9 +53,9 @@ export function Header() {
           <NavLinks href="/">Home</NavLinks>
           <NavLinks href="/pharmacogenomics">Pharmacogenomics</NavLinks>
           <NavLinks href="/technologies">Technologies</NavLinks>
-          <NavLinks href="/about">About Us</NavLinks>
+          <NavLinks href="/about">About&nbsp;Us</NavLinks>
           <NavLinks href="/blog">Blog</NavLinks>
-          <NavLinks href="/medication-search">Medication Search</NavLinks>
+          <NavLinks href="/medication-search">Medication&nbsp;Search</NavLinks>
           <NavLinks
             href="/admin"
             prefetch={false}
