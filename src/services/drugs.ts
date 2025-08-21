@@ -16,10 +16,6 @@ export type DrugByIdResponse = {
   properties: object;
 };
 
-type getDrugsByCountryPayload = {
-  
-};
-
 async function searchSuggestions<T extends { id: string; text: string }>(
   drugnc: string
 ) {

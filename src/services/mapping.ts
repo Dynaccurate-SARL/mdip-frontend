@@ -29,7 +29,7 @@ export interface DrugMapping {
   country: CountryType;
 }
 
-export interface CentralDrugMappingAPI {
+interface DrugMappingAPI {
   drug: {
     id: string;
     drug_name: string;
@@ -37,16 +37,6 @@ export interface CentralDrugMappingAPI {
     properties?: Record<CountryType, string | number | boolean | null>;
   };
   mappings: DrugMapping[];
-}
-
-export type CentralDrugMapping = {
-  drug: {
-      id: string;
-      drug_name: string;
-      drug_code: string;
-      properties?: Record<CountryType, string | number | boolean | null> | undefined;
-  };
-  mappings: Record<CountryType, DrugMapping[]>;
 }
 
 function categorizeByCountry(
@@ -65,7 +55,7 @@ function categorizeByCountry(
 }
 
 async function getById(id: string) {
-  const response = await api<CentralDrugMappingAPI>(`/mappings/${id}`, {
+  const response = await api<DrugMappingAPI>(`/mappings/${id}`, {
     next: {
       revalidate: 60 * 60 * 24 * 7,
       tags: ["mappings", id],

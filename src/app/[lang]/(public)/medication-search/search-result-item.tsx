@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { clog, textNormalize } from "@/lib/utils";
 import Link from "next/link";
 import Flag from "react-world-flags";

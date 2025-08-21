@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import SearchResultItem from "./search-result-item";
 import { DrugsApiResponse, DrugService } from "@/services/drugs";
 import { z } from "zod";
@@ -10,7 +10,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -73,34 +72,30 @@ async function detectUserCountry(): Promise<(typeof countries)[number]> {
     const res = await fetch("https://ipapi.co/json/");
     const data = await res.json();
     const countryCode = data.country_code as string;
-    if (countries.includes(countryCode as any)) {
+    if (countries.includes(countryCode as (typeof countries)[number])) {
       return countryCode as (typeof countries)[number];
     }
-  } catch (e) {
-    // ignore errors and fallback
-  }
+  } catch {}
   return "EU";
 }
 
 export function MedicationSearchForm() {
-  const [searchResults, setSearchResults] = useState<DrugsApiResponse[]>([]);
+  const [searchResults, setSearchResults] = useState<{
+    country: (typeof countries)[number];
+    results: DrugsApiResponse[];
+  }>({ country: "EU", results: [] });
   const [loading, setLoading] = useState(false);
 
   const form = useForm<searchFormType>({
     resolver: zodResolver(searchFormSchema),
-    defaultValues: {
-      country: "EU",
-      medication: "",
+    defaultValues: async () => {
+      const country = await detectUserCountry();
+      return {
+        country: country,
+        medication: "",
+      };
     },
   });
-
-  useEffect(() => {
-    async function run() {
-      const country = await detectUserCountry();
-      form.setValue("country", country);
-    }
-    run();
-  }, []);
 
   async function onSubmit(data: searchFormType) {
     setLoading(true);
@@ -108,7 +103,7 @@ export function MedicationSearchForm() {
       data.country,
       data.medication
     );
-    setSearchResults(results);
+    setSearchResults({ country: data.country, results });
     setLoading(false);
   }
 
@@ -186,7 +181,7 @@ export function MedicationSearchForm() {
             </Button>
           </form>
         </Form>
-        
+
         {loading && (
           <div className="flex justify-center items-center py-8">
             <span className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-indigo-800 mr-3"></span>
@@ -198,9 +193,9 @@ export function MedicationSearchForm() {
       </div>
 
       <div className="w-full lg:w-3/4 mx-auto space-y-5 py-12">
-        {searchResults.map((item) => (
+        {searchResults.results.map((item) => (
           <SearchResultItem
-            country={form.getValues("country")}
+            country={searchResults.country}
             key={item.drug_id}
             id={item.drug_id}
             drug_name={item.drug_name}
