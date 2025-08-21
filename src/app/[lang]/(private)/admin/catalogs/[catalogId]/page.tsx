@@ -42,7 +42,7 @@ export default async function Page({
       <div className="space-y-1">
         <div className="flex items-center gap-3">
           <Flag
-            code={catalog.country}
+            code={catalog.country === "UK" ? "GB" : catalog.country}
             alt={`${catalog.name} Flag`}
             width={60}
             height={30}

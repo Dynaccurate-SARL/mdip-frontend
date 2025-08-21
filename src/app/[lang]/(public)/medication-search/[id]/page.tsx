@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import { NoResultsFound } from "@/components/no-results-found";
 import { DataTreeView } from "@/components/tree-view/data-tree-view";
 import { Accordion } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
-import { CategoryItem } from "./category-item";
-import { MappingService } from "@/services/mapping";
+import { DrugMapping, MappingService } from "@/services/mapping";
 import { CountryType } from "@/services/catalogs";
 import { textNormalize } from "@/lib/utils";
+import { DrugService } from "@/services/drugs";
+import Flag from "react-world-flags";
+import { CountryAccordion } from "./country-accordion";
+
 
 export async function generateMetadata({
   params,
@@ -14,74 +16,106 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const data = await MappingService.getById(id);
+  const data = await DrugService.getDrugById(id);
 
-  if (!data) {
-    return {
-      title: "Medication not Found | MDIP",
-    };
-  }
-
-  const formattedName = data.drug.drug_name.split(" ")[0];
+  const formattedName = data.drug_name
 
   return {
-    title: `${formattedName} | MDIP`,
-    description: `${data.drug.drug_code} - ${data.drug.drug_name}`,
+    title: `${formattedName} | MDID`,
+    description: `${data.drug_code} - ${data.drug_name}`,
   };
 }
 
+
 export default async function MedicationMappingDetails({
   params,
+  searchParams, 
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ country?: string }>;
 }) {
   const { id } = await params;
-  const data = await MappingService.getById(id);
+  const { country } = await searchParams; 
+  
+  const drugData = await DrugService.getDrugById(id);
 
-  if (!data)
-    return (
-      <div className="text-center text-lg">
-        <NoResultsFound searchTerm={id} message="No medications found" />
-      </div>
-    );
+  const parentMappings = drugData.mapping_parents?.length > 0
+    ? await Promise.all(
+        drugData.mapping_parents.map(parentId => 
+          MappingService.getById(parentId).catch(() => undefined)
+        )
+      )
+    : [];
+
+  const groupedByCountry: Record<string, DrugMapping[]> = {};
+  
+  if (parentMappings[0]?.mappings) {
+    Object.entries(parentMappings[0].mappings).forEach(([countryCode, mappingsArray]) => {
+      if (country && countryCode === country) return; 
+      
+      if (!groupedByCountry[countryCode]) {
+        groupedByCountry[countryCode] = [];
+      }
+      groupedByCountry[countryCode].push(...mappingsArray);
+    });
+  }
 
   return (
     <div className="flex-1 flex py-8 flex-col mx-auto container bg-white/85 shadow-md">
       {/* Drug Info */}
       <h2 className="text-xl md:text-2xl lg:text-2xl text-blue-500 font-bold mt-2 mb-4">
-        {textNormalize(data.drug.drug_name)}
+        {textNormalize(drugData.drug_name)}
       </h2>
       <div className="space-x-2 mt-2">
-        <Badge variant="outline" className="text-sm bg-yellow-300">
-          PGx
-        </Badge>
+        {country && ( 
+          <Badge variant="outline" className="text-sm py-1">
+            <div className="text-xs text-muted-foreground">Country:</div>
+            <Flag
+              code={country === "UK" ? "GB" : country}
+              width={25}
+              className="rounded-xs"
+            />
+          </Badge>
+        )}
+        {Array.isArray(drugData.mapping_parents) && drugData.mapping_parents.length > 0 &&
+          <Badge variant="outline" className="text-sm bg-yellow-300">
+            PGx
+          </Badge>
+        }
         <Badge variant="outline" className="text-sm">
-          {data.drug.drug_code}
+          <div className="text-xs text-muted-foreground">Code:</div> {drugData.drug_code}
         </Badge>
       </div>
       <DataTreeView
-        data={data.drug.properties}
+        title="Properties"
+        data={drugData?.properties}
         className="mt-4"
       />
 
       {/* Mappings */}
-      <p className="text-gray-500 mt-6 mb-2">
-        International equivalents are listed below:
+      <p className="text-blue-500 text-md font-bold mt-6 mb-2">
+        Other countries equivalents
       </p>
 
-      <Accordion type="multiple" className="flex flex-col gap-y-2 w-full">
-        {Object.entries(data.mappings).map(([countryCode, items]) => {
-          return (
-            <CategoryItem
+      {Object.keys(groupedByCountry).length > 0 ? (
+        <Accordion
+          type="multiple"
+          className="flex flex-col gap-y-2 w-full mt-3"
+        >
+          {Object.entries(groupedByCountry).map(([countryCode, mappings]) => (
+            <CountryAccordion
               key={countryCode}
               country={countryCode as CountryType}
-              mappings={items}
+              mappings={mappings}
             />
-          );
-        })}
-      </Accordion>
-
-      <div className="space-y-6"></div>
+          ))}
+        </Accordion>
+      ) : (
+        <div className="text-sm text-slate-500">
+          This drug does not have a Pharmacogenomics Flag, 
+          and we don't provide further information about it.
+        </div>
+      )}
     </div>
   );
 }
