@@ -31,7 +31,7 @@ export function CountryAccordion({
       >
         <div className="flex items-center gap-3 w-full">
           <Flag
-            code={country === "UK" ? "GBR" : country} //fix
+            code={country === "UK" ? "GB" : country}
             height={24}
             width={36}
             className="rounded-xs"

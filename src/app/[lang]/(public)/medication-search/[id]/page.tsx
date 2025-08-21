@@ -71,7 +71,7 @@ export default async function MedicationMappingDetails({
           <Badge variant="outline" className="text-sm py-1">
             <div className="text-xs text-muted-foreground">Country:</div>
             <Flag
-              code={country}
+              code={country === "UK" ? "GB" : country}
               width={25}
               className="rounded-xs"
             />

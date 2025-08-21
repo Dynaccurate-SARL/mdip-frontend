@@ -67,18 +67,6 @@ const searchFormSchema = z.object({
 });
 type searchFormType = z.infer<typeof searchFormSchema>;
 
-async function detectUserCountry(): Promise<(typeof countries)[number]> {
-  try {
-    const res = await fetch("https://ipapi.co/json/");
-    const data = await res.json();
-    const countryCode = data.country_code as string;
-    if (countries.includes(countryCode as (typeof countries)[number])) {
-      return countryCode as (typeof countries)[number];
-    }
-  } catch {}
-  return "EU";
-}
-
 export function MedicationSearchForm() {
   const [searchResults, setSearchResults] = useState<{
     country: (typeof countries)[number];
@@ -88,12 +76,9 @@ export function MedicationSearchForm() {
 
   const form = useForm<searchFormType>({
     resolver: zodResolver(searchFormSchema),
-    defaultValues: async () => {
-      const country = await detectUserCountry();
-      return {
-        country: country,
-        medication: "",
-      };
+    defaultValues: {
+      country: "EU",
+      medication: "",
     },
   });
 
@@ -143,7 +128,7 @@ export function MedicationSearchForm() {
                       {countries.map((country) => (
                         <SelectItem key={country} value={country}>
                           <Flag
-                            code={country}
+                            code={country === "UK" ? "GB" : country}
                             width={25}
                             className="rounded-xs"
                           />
