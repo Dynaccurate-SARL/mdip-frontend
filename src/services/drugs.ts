@@ -16,12 +16,9 @@ export type DrugByIdResponse = {
   properties: object;
 };
 
-type SearchDrugsPayload = {
-  name: string;
-  country: string;
-}
-
-/////
+type getDrugsByCountryPayload = {
+  
+};
 
 async function searchSuggestions<T extends { id: string; text: string }>(
   drugnc: string
@@ -39,9 +36,9 @@ async function searchSuggestions<T extends { id: string; text: string }>(
   });
 }
 
-async function searchDrugs(payload: SearchDrugsPayload) {
+async function getDrugsByCountry(country: string, drugnc: string) {
   const response = await api<DrugsApiResponse[]>(
-    `/drugs/country/${payload.country}?drugnc=${payload.name}`
+    `/drugs/country/${country}?drugnc=${drugnc}`
   );
   const result = await response.json();
   if (!response.ok) return [];
@@ -79,7 +76,7 @@ async function paged(
 
 export const DrugService = {
   searchSuggestions,
-  getDrugByCountry: searchDrugs,
+  getDrugsByCountry,
   getDrugById,
   paged,
 };
