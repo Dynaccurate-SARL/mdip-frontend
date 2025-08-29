@@ -6,6 +6,16 @@ export interface DrugsApiResponse {
   drug_code: string;
 }
 
+export type DrugByIdResponse = {
+  id: string;
+  catalog_id: string;
+  country: string;
+  mapping_parents: string[];
+  drug_code: string;
+  drug_name: string;
+  properties: object;
+};
+
 async function searchSuggestions<T extends { id: string; text: string }>(
   drugnc: string
 ) {
@@ -22,9 +32,17 @@ async function searchSuggestions<T extends { id: string; text: string }>(
   });
 }
 
-async function search(drugnc: string) {
-  const response = await api<DrugsApiResponse[]>(`/drugs?drugnc=${drugnc}`);
+async function getDrugsByCountry(country: string, drugnc: string) {
+  const response = await api<DrugsApiResponse[]>(
+    `/drugs/country/${country}?drugnc=${drugnc}`
+  );
+  const result = await response.json();
   if (!response.ok) return [];
+  return result;
+}
+
+async function getDrugById(drug_id: string) {
+  const response = await api<DrugByIdResponse>(`/drugs/${drug_id}`);
   return await response.json();
 }
 
@@ -54,6 +72,7 @@ async function paged(
 
 export const DrugService = {
   searchSuggestions,
-  search,
+  getDrugsByCountry,
+  getDrugById,
   paged,
 };

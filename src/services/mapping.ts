@@ -29,7 +29,7 @@ export interface DrugMapping {
   country: CountryType;
 }
 
-interface CentralDrugMappingDto {
+interface DrugMappingAPI {
   drug: {
     id: string;
     drug_name: string;
@@ -55,7 +55,7 @@ function categorizeByCountry(
 }
 
 async function getById(id: string) {
-  const response = await api<CentralDrugMappingDto>(`/mappings/${id}`, {
+  const response = await api<DrugMappingAPI>(`/mappings/${id}`, {
     next: {
       revalidate: 60 * 60 * 24 * 7,
       tags: ["mappings", id],

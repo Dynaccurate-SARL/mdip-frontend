@@ -170,7 +170,7 @@ export default function BlogPost9() {
         </ul>
 
         <figure className="my-6 text-center">
-          <img
+          <Image
             src="/assets/blog/semantic1a.jpg"
             alt="semantic"
             className="mx-auto"
