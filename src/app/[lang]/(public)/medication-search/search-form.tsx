@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import Flag from "react-world-flags";
+import Link from "next/link";
 
 const countries = [
   "AT",
@@ -99,8 +100,18 @@ export function MedicationSearchForm() {
           <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none text-indigo-800">
             Medication Search
           </h1>
-          <p className="w-full text-muted-foreground  md:text-xl text-start">
-            Search for a medication to discover its international equivalents.
+          <p className="w-full text-muted-foreground md:text-xl text-justify italic px-8">
+            Please search using the name of your medication as it is on the
+            package (i.e. retail name). If you wish to search by active
+            substance, you can visit the website of{" "}
+            <Link
+              href={"https://www.pillcheck.ca/medications/"}
+              target="_blank"
+              className="underline text-blue-500"
+            >
+              Pillcheck
+            </Link>{" "}
+            which provides a database of that type.
           </p>
         </div>
 
@@ -177,16 +188,39 @@ export function MedicationSearchForm() {
         )}
       </div>
 
-      <div className="w-full lg:w-3/4 mx-auto space-y-5 py-12">
-        {searchResults.results.map((item) => (
-          <SearchResultItem
-            country={searchResults.country}
-            key={item.drug_id}
-            id={item.drug_id}
-            drug_name={item.drug_name}
-            drug_code={item.drug_code}
-          />
-        ))}
+      {searchResults.results.length > 0 && (
+        <div className="w-full lg:w-3/4 mx-auto space-y-5 py-12">
+          {searchResults.results.map((item) => (
+            <SearchResultItem
+              country={searchResults.country}
+              key={item.drug_id}
+              id={item.drug_id}
+              drug_name={item.drug_name}
+              drug_code={item.drug_code}
+            />
+          ))}
+        </div>
+      )}
+
+      <div className="flex w-full lg:w-3/4 mx-auto text-center flex-col justify-center space-y-8 px-4 md:px-6">
+        <p className="w-full text-muted-foreground text-sm text-justify">
+          This service is given for information purposes only.{" "}
+          <strong className="font-bold">
+            Please do not make any changes in your medical routine based on this
+            database
+          </strong>
+          .{" "}
+          <span className="underline">
+            All queries regarding your medications should be addressed by a
+            medical professional
+          </span>
+          . Also, even if your medication does have a pharmacogenomic flag, this
+          does not mean that you are suffering from any pharmacogenomic effect.
+          Only a pharmacogenomic test can establish if you have such a
+          vulnerability. The database contains data for the EU (not including
+          Germany, Greece or Cyprus due as these regulators do not provide
+          access to complete datasets), US, Canada and the UK.
+        </p>
       </div>
     </section>
   );

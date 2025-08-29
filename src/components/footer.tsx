@@ -39,6 +39,29 @@ export function Footer() {
           </>
         )}
 
+        {pathName !== "/en/medication-search" && (
+          <div className="space-y-2">
+            <p className="text-xs text-muted-foreground italic text-justify">
+              This service is given for information purposes only. Please do not
+              make any changes in your medical routine based on this database.
+              All queries regarding your medications should be addressed by a
+              medical professional. Also, even if your medication does have a
+              pharmacogenomic flag, this does not mean that you are suffering
+              from any pharmacogenomic effect. Only a pharmacogenomic test can
+              establish if you have such a vulnerability. The database contains
+              data for the EU (not including Germany, Greece or Cyprus due as
+              these regulators do not provide access to complete datasets), US,
+              Canada and the UK.
+            </p>
+            <p className="text-xs text-muted-foreground italic">
+              Please search using the name of your medication as it is on the
+              package (i.e. retail name). If you wish to search by active
+              substance, you can visit the website of Pillcheck, which provides
+              a database of that type.
+            </p>
+          </div>
+        )}
+
         <div className="flex flex-col md:flex-row gap-3 items-center justify-between">
           <div className="flex items-center justify-center gap-2 w-full md:w-2/6">
             <Flag
