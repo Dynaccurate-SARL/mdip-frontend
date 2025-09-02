@@ -24,7 +24,6 @@ export default function BlogPage() {
                 title={post.title}
                 description={post.description}
                 date={post.date}
-                readTime={post.readTime}
                 imageSrc={post.imageSrc}
               />
             ))}

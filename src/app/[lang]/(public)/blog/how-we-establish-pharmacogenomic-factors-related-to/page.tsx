@@ -5,7 +5,7 @@ import { ArticleHeader } from "../article-header";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Blog - How we establish pharmacogenomic factors related to medications",
+    title: "Blog - How we establish pharmacogenomic factors related to medications | MDIP",
     description: "How we establish pharmacogenomic factors related to medications",
   };
 }
@@ -19,7 +19,6 @@ export default function BlogPost12() {
       <article className="prose prose-sky">
         <ArticleHeader
           date="May 22, 2025"
-          readTime="4 min read"
           authorName="Dermot Doyle"
           authorNameInitials="DD"
           authorAvatar="/assets/avatars/dermot.jpg"

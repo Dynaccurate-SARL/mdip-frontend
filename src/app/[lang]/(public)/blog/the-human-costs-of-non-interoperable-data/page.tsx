@@ -5,8 +5,8 @@ import { ArticleHeader } from "../article-header";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Blog - The human costs of non-interoperable data",
-    description: "The human costs of non-interoperable data",
+    title: "Blog - The human costs of non-interoperable data | MDIP",
+    description: "",
   };
 }
 
@@ -16,7 +16,6 @@ export default function BlogPost10() {
       <article className="prose prose-sky">
         <ArticleHeader
           date="May 8, 2025"
-          readTime="1 min read"
           authorName="Dermot Doyle"
           authorNameInitials="DD"
           authorAvatar="/assets/avatars/dermot.jpg"

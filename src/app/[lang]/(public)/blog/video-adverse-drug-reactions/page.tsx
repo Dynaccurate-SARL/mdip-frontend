@@ -4,7 +4,7 @@ import { ArticleHeader } from "../article-header";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Video: Adverse Drug Reactions",
+    title: "Blog - Video: Adverse Drug Reactions | MDIP",
     description: "Learn more about ADRS in a short video presentation by MADDI.",
   };
 }
@@ -15,7 +15,6 @@ export default function BlogPost18() {
       <article className="prose prose-sky">
         <ArticleHeader
           date="Jul 10, 2025"
-          readTime="1 min read"
           authorName="Dermot Doyle"
           authorNameInitials="DD"
           authorAvatar="/assets/avatars/dermot.jpg"

@@ -16,7 +16,6 @@ export interface BlogPostProps {
   description: string;
   author?: Author;
   date: string;
-  readTime: string;
   imageSrc: string;
   category?: string;
 }
@@ -31,7 +30,6 @@ export function BlogPostPreview({
     avatar: "/assets/avatars/dermot.jpg",
   },
   date,
-  readTime,
   imageSrc,
   category,
 }: BlogPostProps) {
@@ -79,11 +77,6 @@ export function BlogPostPreview({
                 <CalendarIcon size={14} />
                 <span>{date}</span>
               </div>
-              <span>•</span>
-              <div className="flex items-center gap-1">
-                <Clock size={14} />
-                <span>{readTime}</span>
-              </div>
             </div>
           </div>
         </div>
@@ -96,50 +89,6 @@ export function BlogPostPreview({
           {description}
         </p>
       </div>
-
-      {/* Author and Content Section */}
-
-      {/* Author Section */}
-      {/* <div className="flex items-center gap-3 h-2/12 px-5">
-        <div className="h-12 w-12 overflow-hidden rounded-full border-2 border-gray-200 shadow-sm">
-          <Image
-            src={author.image || "/placeholder.svg"}
-            alt={author.name}
-            width={48}
-            height={48}
-            className="h-full w-full object-cover rounded-full"
-          />
-        </div>
-        <div className="flex flex-col">
-          <span className="font-medium text-gray-900">{author.name}</span>
-          <div className="flex items-center gap-2 text-sm text-gray-500">
-            <div className="flex items-center gap-1">
-              <CalendarIcon size={14} />
-              <span>{date}</span>
-            </div>
-            <span>•</span>
-            <div className="flex items-center gap-1">
-              <Clock size={14} />
-              <span>{readTime}</span>
-            </div>
-          </div>
-        </div>
-      </div> */}
-
-      {/* Content Section */}
-      {/* <div className="h-5/12 px-5">
-        <h2 className="text-xl font-bold text-gray-900 line-clamp-3 overflow-hidden text-ellipsis">
-          {title}
-        </h2>
-        <div className="mt-2">
-          <span className="font-medium text-gray-800">
-            {author.name}, {author.role}, {author.company}
-          </span>
-          <p className="mt-1 text-gray-600 overflow-hidden text-ellipsis">
-            {description}
-          </p>
-        </div>
-      </div> */}
     </Link>
   );
 }

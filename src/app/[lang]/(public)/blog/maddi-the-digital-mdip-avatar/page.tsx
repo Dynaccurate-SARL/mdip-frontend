@@ -4,7 +4,7 @@ import { ArticleHeader } from "../article-header";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Maddi - the MDIP Digital Avatar!",
+    title: "Blog - Maddi, the MDIP Digital Avatar! | MDIP",
     description: "Introducing Maddi - the MDIP Digital Avatar! Our newest member of the team, she will be narrating our future videos!",
   };
 }
@@ -15,13 +15,12 @@ export default function BlogPost14() {
       <article className="prose prose-sky">
         <ArticleHeader
           date="Jun 26, 2025"
-          readTime="1 min read"
           authorName="Dermot Doyle"
           authorNameInitials="DD"
           authorAvatar="/assets/avatars/dermot.jpg"
           authorDescription="Dynaccurate CEO"
         >
-          <h1>Maddi - the MDIP Digital Avatar!</h1>
+          <h1>Maddi, the MDIP Digital Avatar!</h1>
         </ArticleHeader>
         <div className="not-prose overflow-hidden rounded-lg border">
           <AspectRatio ratio={16 / 9} className="bg-muted">

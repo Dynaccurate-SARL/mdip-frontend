@@ -4,8 +4,8 @@ import { ArticleHeader } from "../article-header";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Blog | MDIP",
-    description: "Blog posts about the MDIP project.",
+    title: "Blog - What is Pharmacogenomics? | MDIP",
+    description: "",
   };
 }
 
@@ -15,7 +15,6 @@ export default function BlogPost5() {
       <article className="prose prose-sky">
         <ArticleHeader
           date="Apr 3, 2025"
-          readTime="1 min read"
           authorName="Dermot Doyle"
           authorNameInitials="DD"
           authorAvatar="/assets/avatars/dermot.jpg"

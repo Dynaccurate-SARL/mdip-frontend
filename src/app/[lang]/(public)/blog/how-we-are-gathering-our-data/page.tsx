@@ -5,7 +5,7 @@ import { ArticleHeader } from "../article-header";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Blog - How we are gathering our data",
+    title: "Blog - How we are gathering our data | MDIP",
     description: "How we are gathering our data",
   };
 }
@@ -16,7 +16,6 @@ export default function BlogPost11() {
       <article className="prose prose-sky">
         <ArticleHeader
           date="May 16, 2025"
-          readTime="3 min read"
           authorName="Dermot Doyle"
           authorNameInitials="DD"
           authorAvatar="/assets/avatars/dermot.jpg"

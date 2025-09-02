@@ -4,7 +4,7 @@ import { ArticleHeader } from "../article-header";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Blockchain for resilience in Healthcare",
+    title: "Blog - Blockchain for resilience in Healthcare | MDIP",
     description: "MADDI discusses resilience in Healthcare data and interoperability. This video demonstrates why we...",
   };
 }
@@ -15,7 +15,6 @@ export default function BlogPost16() {
       <article className="prose prose-sky">
         <ArticleHeader
           date="Jul 2, 2025"
-          readTime="1 min read"
           authorName="Dermot Doyle"
           authorNameInitials="DD"
           authorAvatar="/assets/avatars/dermot.jpg"
