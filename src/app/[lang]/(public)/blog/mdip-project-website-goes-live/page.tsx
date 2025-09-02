@@ -13,7 +13,7 @@ export function generateMetadata(): Metadata {
 export default function BlogPost2() {
   return (
     <div className="flex max-w-3xl mx-auto">
-      <article className="prose prose-sky">
+      <article className="prose prose-sky pb-16">
         <ArticleHeader
           date="Mar 7, 2025"
           authorName="Dermot Doyle"

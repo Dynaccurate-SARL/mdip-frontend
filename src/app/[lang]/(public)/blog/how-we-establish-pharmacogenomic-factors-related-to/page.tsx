@@ -15,7 +15,7 @@ export default function BlogPost12() {
   const tStyle= 'w-1/2 text-left border border-gray-300 p-2'
 
   return (
-    <div className="flex max-w-3xl mx-auto">
+    <div className="flex max-w-3xl mx-auto pb-16">
       <article className="prose prose-sky">
         <ArticleHeader
           date="May 22, 2025"

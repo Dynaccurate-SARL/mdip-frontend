@@ -27,10 +27,11 @@ export default function BlogPost5() {
         <div className="not-prose overflow-hidden rounded-lg border">
           <AspectRatio ratio={16 / 9} className="bg-muted">
             <iframe
-              src="/assets/videos/maddi-project-resuls.mp4"
-              allowFullScreen
+              src="https://player.vimeo.com/video/1115179807?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
               className="w-full h-full"
-            />
+              title="mdip-technology-feasibility"
+            ></iframe>
           </AspectRatio>
         </div>
       </article>
