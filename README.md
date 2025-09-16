@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MDIP App
 
-## Getting Started
+The Medications Data Interoperability Project (MDIP) is funded project conducted by Dynaccurate and Pillcheck to create a large scale database of linked medications sourced from the EU, Canada, UK and USA which will flag medications associated with potential pharmacogenomic impacts.
 
-First, run the development server:
+## Environment Variables
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Below are the required and optional environment variables for running the project. These should be set in a `.env` file at the project root.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Core Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable                              | Required | Description                                                                 |
+|---------------------------------------|----------|-----------------------------------------------------------------------------|
+| `NEXT_PUBLIC_BASE_URL`                | Yes      | Base URL for the backend API. Example: `https://api.example.com`            |
+| `NEXT_PUBLIC_EMAIL_JS_SERVICE_ID`     | No       | EmailJS service ID for sending emails via the Contact Us form.              |
+| `NEXT_PUBLIC_EMAIL_JS_TEMPLATE_ID`    | No       | EmailJS template ID for formatting Contact Us emails.                       |
+| `NEXT_PUBLIC_EMAIL_JS_PUBLIC_KEY`     | No       | EmailJS public key for authentication when sending Contact Us emails.       |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+## How to Run the Project
 
-To learn more about Next.js, take a look at the following resources:
+1. **Install dependencies:**
+	```bash
+	npm install
+	```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. **Configure environment variables:**
+	- Create a `.env.local` file in the root directory.
+	- Add all required and any optional environment variables as needed.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **Run the development server:**
+	```bash
+	npm run dev
+	```
+	The app will be available at [http://localhost:3000](http://localhost:3000).
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. **Build for production:**
+	```bash
+	npm run build
+	npm start
+	```
