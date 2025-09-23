@@ -5,7 +5,7 @@ import { ArticleHeader } from "../article-header";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Genome Sequencing and Personal Health",
+    title: "Blog - Genome Sequencing and Personal Health | MDIP",
     description: "Really great video here on genome sequencing here from the Journal of the American Medical Association...",
   };
 }
@@ -13,10 +13,9 @@ export function generateMetadata(): Metadata {
 export default function BlogPost12() {
   return (
     <div className="flex max-w-3xl mx-auto">
-      <article className="prose prose-sky">
+      <article className="prose prose-sky pb-16">
         <ArticleHeader
           date="Jun 13, 2025"
-          readTime="1 min read"
           authorName="Dermot Doyle"
           authorNameInitials="DD"
           authorAvatar="/assets/avatars/dermot.jpg"

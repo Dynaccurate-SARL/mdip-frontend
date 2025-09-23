@@ -73,7 +73,6 @@ export default function RelatedPost({ posts }: { posts: BlogPostProps[] }) {
                 title={post.title}
                 description={post.description}
                 date={post.date}
-                readTime={post.readTime}
                 imageSrc={post.imageSrc}
               />
             ))}

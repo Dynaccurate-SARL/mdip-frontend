@@ -18,7 +18,6 @@ export default function BlogPost3() {
       <article className="prose prose-sky">
         <ArticleHeader
           date="Apr 1, 2025"
-          readTime="1 min read"
           authorName="Dermot Doyle"
           authorNameInitials="DD"
           authorAvatar="/assets/avatars/dermot.jpg"

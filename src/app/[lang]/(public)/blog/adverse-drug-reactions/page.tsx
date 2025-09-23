@@ -5,7 +5,7 @@ import { ArticleHeader } from "../article-header";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Adverse Drug Reactions",
+    title: "Blog - Adverse Drug Reactions | MDIP",
     description: "Check out our new article on Adverse Drug Reactions. They are dangerous, difficult to manage and...",
   };
 }
@@ -13,10 +13,9 @@ export function generateMetadata(): Metadata {
 export default function BlogPost17() {
   return (
     <div className="flex max-w-3xl mx-auto">
-      <article className="prose prose-sky">
+      <article className="prose prose-sky pb-16">
         <ArticleHeader
           date="Jul 3, 2025"
-          readTime="1 min read"
           authorName="Dermot Doyle"
           authorNameInitials="DD"
           authorAvatar="/assets/avatars/dermot.jpg"

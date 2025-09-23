@@ -4,37 +4,38 @@ import { ArticleHeader } from "../article-header";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Maddi - the MDIP Digital Avatar!",
-    description: "Introducing Maddi - the MDIP Digital Avatar! Our newest member of the team, she will be narrating our future videos!",
+    title: "Blog - Maddi, the MDIP Digital Avatar! | MDIP",
+    description:
+      "Introducing Maddi - the MDIP Digital Avatar! Our newest member of the team, she will be narrating our future videos!",
   };
 }
 
 export default function BlogPost14() {
   return (
     <div className="flex max-w-3xl mx-auto">
-      <article className="prose prose-sky">
+      <article className="prose prose-sky pb-16">
         <ArticleHeader
           date="Jun 26, 2025"
-          readTime="1 min read"
           authorName="Dermot Doyle"
           authorNameInitials="DD"
           authorAvatar="/assets/avatars/dermot.jpg"
           authorDescription="Dynaccurate CEO"
         >
-          <h1>Maddi - the MDIP Digital Avatar!</h1>
+          <h1>Maddi, the MDIP Digital Avatar!</h1>
         </ArticleHeader>
         <div className="not-prose overflow-hidden rounded-lg border">
           <AspectRatio ratio={16 / 9} className="bg-muted">
             <iframe
-              src="https://video.wixstatic.com/video/0a4725_1b0ece3cb4024f94a05a90b853c0fff9/1080p/mp4/file.mp4"
-              allowFullScreen
+              src="https://player.vimeo.com/video/1115181779?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
               className="w-full h-full"
-            />
+              title="mdip-technology-feasibility"
+            ></iframe>
           </AspectRatio>
         </div>
         <p>
-          Introducing Maddi - the MDIP Digital Avatar! Our newest member of the team, 
-          she will be narrating our future videos!
+          Introducing Maddi - the MDIP Digital Avatar! Our newest member of the
+          team, she will be narrating our future videos!
         </p>
       </article>
     </div>

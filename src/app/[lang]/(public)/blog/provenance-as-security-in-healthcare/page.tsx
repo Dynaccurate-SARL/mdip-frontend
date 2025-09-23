@@ -5,7 +5,7 @@ import { ArticleHeader } from "../article-header";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Provenance as Security in Healthcare",
+    title: "Blog - Provenance as Security in Healthcare | MDIP",
     description: "Why securing cascade systems will be crucial to our future health services. Another article on relating...",
   };
 }
@@ -13,10 +13,9 @@ export function generateMetadata(): Metadata {
 export default function BlogPost15() {
   return (
     <div className="flex max-w-3xl mx-auto">
-      <article className="prose prose-sky">
+      <article className="prose prose-sky pb-16">
         <ArticleHeader
           date="Jun 30, 2025"
-          readTime="1 min read"
           authorName="Dermot Doyle"
           authorNameInitials="DD"
           authorAvatar="/assets/avatars/dermot.jpg"

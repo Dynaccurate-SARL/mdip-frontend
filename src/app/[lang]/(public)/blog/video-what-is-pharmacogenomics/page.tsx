@@ -4,18 +4,17 @@ import { ArticleHeader } from "../article-header";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Blog | MDIP",
-    description: "Blog posts about the MDIP project.",
+    title: "Blog - What is Pharmacogenomics? | MDIP",
+    description: "",
   };
 }
 
 export default function BlogPost5() {
   return (
     <div className="flex max-w-3xl mx-auto">
-      <article className="prose prose-sky">
+      <article className="prose prose-sky pb-16">
         <ArticleHeader
           date="Apr 3, 2025"
-          readTime="1 min read"
           authorName="Dermot Doyle"
           authorNameInitials="DD"
           authorAvatar="/assets/avatars/dermot.jpg"
@@ -27,10 +26,11 @@ export default function BlogPost5() {
         <div className="not-prose overflow-hidden rounded-lg border">
           <AspectRatio ratio={16 / 9} className="bg-muted">
             <iframe
-              src="https://video.wixstatic.com/video/0a4725_068c91dd8ebb4c28a6039e4e1493a756/1080p/mp4/file.mp4"
-              allowFullScreen
+              src="https://player.vimeo.com/video/1115184610?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
               className="w-full h-full"
-            />
+              title="mdip-technology-feasibility"
+            ></iframe>
           </AspectRatio>
         </div>
         <div>
