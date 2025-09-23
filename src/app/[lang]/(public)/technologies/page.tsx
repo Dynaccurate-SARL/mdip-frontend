@@ -41,7 +41,7 @@ export default function TechnologiesPage() {
 
               <p className="section-p">
                 Within the Medications Data Interoperability Project (MDIP), we
-                are focussing on the following technology areas:
+                focused on the following technology areas:
               </p>
 
               <ul className="list-decimal ml-8 pl-5 text-sm md:text-base text-justify text-gray-700">
@@ -114,7 +114,7 @@ export default function TechnologiesPage() {
                         <p className="section-p">Public authorities</p>
                       </li>
                       <li>
-                        <p className="section-p">Researchers and Start Up</p>
+                        <p className="section-p">Researchers and Start Ups</p>
                       </li>
                       <li>
                         <p className="section-p">Businesses</p>
@@ -152,7 +152,7 @@ export default function TechnologiesPage() {
                       <span className="font-semibold">
                         Interoperability and Standardisation
                       </span>{" "}
-                      refers to how data (it can also refer to physical objects,
+                       -Refers to how data (it can also refer to physical objects,
                       such as spare parts) can be introduced and used by other
                       systems. The more specific the data is to one system,
                       typically the more difficult it is to make it
@@ -170,7 +170,7 @@ export default function TechnologiesPage() {
                       <span className="font-semibold">
                         New Internet Technology
                       </span>{" "}
-                      can refer to either completely new technologies, or
+                       - Can refer to either completely new technologies, or
                       innovative combinations of existing innovative
                       technologies into a new stack. We are using the latter
                       approach, by combing AI, Blockchain and interoperability

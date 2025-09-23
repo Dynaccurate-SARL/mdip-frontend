@@ -2,6 +2,14 @@ import { BlogPostProps } from "@/components/ui/blog-post";
 
 export const mdipBlogArticles = [
   {
+    href: "/blog/video-mdip-final-video",
+    title: "Video: MDIP final video",
+    description: "Short tutorial video for those who want to use our project deliverables.",
+    date: "Jul 10, 2025",
+    readTime: "1 min read",
+    imageSrc: "/assets/blog/maddi.png",
+  },
+  {
     href: "/blog/video-adverse-drug-reactions",
     title: "Video: Adverse Drug Reactions",
     description: "Learn more about ADRS in a short video presentation by MADDI.",

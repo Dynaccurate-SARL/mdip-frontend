@@ -56,9 +56,6 @@ export default function PharmacogenomicsPage() {
                 a higher or lower amount of the drug than most people, or you
                 might need a different drug.
               </p>
-              <div className="hidden lg:block text-xs md:text-sm text-justify text-gray-700">
-                (Image courtesy of CDC)
-              </div>
             </div>
             <div className="w-full lg:w-2/3">
               <Image
@@ -68,7 +65,7 @@ export default function PharmacogenomicsPage() {
                 height={400}
               />
               <p className="text-xs md:text-sm text-center w-full text-gray-700 mt-2">
-                (Image courtesy of CDC)
+                <i>(Image courtesy of CDC)</i>
               </p>
             </div>
           </div>
@@ -90,9 +87,6 @@ export default function PharmacogenomicsPage() {
                 removed from the cells too quickly, they might not have time to
                 act.
               </p>
-              <p className="hidden lg:block text-xs md:text-sm text-justify text-gray-700">
-                (Image courtesy of CDC)
-              </p>
             </div>
             <div className="w-full lg:w-2/3">
               <Image
@@ -102,7 +96,7 @@ export default function PharmacogenomicsPage() {
                 height={400}
               />
               <p className="text-xs md:text-sm text-center w-full text-gray-700 mt-2">
-                (Image courtesy of CDC)
+                <i>(Image courtesy of CDC)</i>
               </p>
             </div>
           </div>
@@ -121,9 +115,6 @@ export default function PharmacogenomicsPage() {
                 or a different drug. If your body breaks the drug down more
                 slowly, you might need less of the drug.
               </p>
-              <p className="hidden lg:block text-xs md:text-sm text-justify text-gray-700">
-                (Image courtesy of CDC)
-              </p>
             </div>
             <div className="w-full lg:w-2/3">
               <Image
@@ -133,7 +124,7 @@ export default function PharmacogenomicsPage() {
                 height={400}
               />
               <p className="text-xs md:text-sm text-center w-full text-gray-700 mt-2">
-                (Image courtesy of CDC)
+                <i>(Image courtesy of CDC)</i>
               </p>
             </div>
           </div>
