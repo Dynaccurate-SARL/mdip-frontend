@@ -218,8 +218,8 @@ export function MedicationSearchForm() {
           does not mean that you are suffering from any pharmacogenomic effect.
           Only a pharmacogenomic test can establish if you have such a
           vulnerability. The database contains data for the EU (not including
-          Germany, Greece or Cyprus due as these regulators do not provide
-          access to complete datasets), US, Canada and the UK.
+          Germany or Greece as these regulators do not provide access to
+          complete datasets), US, Canada and the UK.
         </p>
       </div>
     </section>
