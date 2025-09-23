@@ -83,21 +83,19 @@ export default function Home() {
         <div className="container space-y-8">
           <div className="prose max-w-none">
             <p>
-              The Medications Data Interoperability Project (MDIP) is funded
-              project conducted by Dynaccurate and Pillcheck to create a large
-              scale database of linked medications sourced from the EU, Canada,
-              UK and USA which will flag medications associated with potential
-              pharmacogenomic impacts.
+              The Medications Data Interoperability Project (MDIP) was a Horizon
+              funded project conducted by Dynaccurate and Pillcheck to create a
+              large scale database of linked medications sourced from the EU,
+              Canada, UK and USA that flagged medications associated with
+              potential pharmacogenomic impacts.
             </p>
             <p>
-              Our project began in January 2025 and we are already gathering
-              medications data from across the target countries in the EU, UK,
-              USA and Canada. Behind the scenes we are building up our
-              medications database, which will be released here in a
-              user-friendly, searchable website. For now, while we build our
-              technology, we will be posting updates here for all stakeholders.
-              We will also be expanding this website, so feel free to check back
-              here regularly.
+              Our project began in January 2025 and concluded in September 2025.
+              We gathered close to one million medications references from
+              across the target countries and now display those which have a
+              pharmacogenomic flag in a searchable database. Make sure to visit
+              our <a href="https://github.com/Dynaccurate-SARL">GitHub</a> if
+              you want to reuse any of the deliverables from this project.
             </p>
           </div>
 
@@ -113,18 +111,19 @@ export default function Home() {
               </CardHeader>
               <CardContent>
                 <p>
-                  Using AI for Interoperability and Blockchain to combine open
-                  source medications data into a user-friendly database.
+                  <i>
+                    Using AI for Interoperability and Blockchain to combine open
+                    source medications data into a user-friendly database.
+                  </i>
                 </p>
                 <p className="mt-4">
-                  We will be using AI technologies to achieve Semantic
-                  Interoperability between different medications datasets
-                  published or provided by public authorities, such as
-                  regulators, terminology severs, medicines agencies or pharma
-                  industry bodies.
+                  We use AI technologies to achieve Semantic Interoperability
+                  between different medications datasets published or provided
+                  by public authorities, such as regulators, terminology severs,
+                  medicines agencies or pharma industry bodies.
                 </p>
                 <p className="mt-4">
-                  For each individual source, we will write the source to the
+                  For each individual source, we write the metadata to the
                   Blockchain as a demonstration of how to ensure provenance.
                 </p>
               </CardContent>
@@ -137,9 +136,11 @@ export default function Home() {
               </CardHeader>
               <CardContent>
                 <p>
-                  Highlighting medications that may cause an adverse
-                  pharmacogenomic impact, and bring wider attention to this
-                  patient safety area.
+                  <i>
+                    Highlighting medications that may cause an adverse
+                    pharmacogenomic impact, and bring wider attention to this
+                    patient safety area.
+                  </i>
                 </p>
                 <p className="mt-4">
                   Pharmacogenomics refers to the branch of genetics which
@@ -163,9 +164,11 @@ export default function Home() {
               </CardHeader>
               <CardContent>
                 <p>
-                  An exemplar project of linked open source data demonstrating
-                  how new technologies increase trust and reduce costs for
-                  authoritative data.
+                  <i>
+                    An exemplar project of linked open source data demonstrating
+                    how new technologies increase trust and reduce costs for
+                    authoritative data.
+                  </i>
                 </p>
                 <p className="mt-4">
                   An important part of this project is demonstrating to
